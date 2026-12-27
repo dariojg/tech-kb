@@ -1,25 +1,23 @@
 # FastMCP
 
-Librería de Python para crear servidores MCP.
+Biblioteca de Python para crear servidores y clientes MCP con decoradores: escribís funciones normales y FastMCP genera el protocolo.
 
-- **Categoría:** Protocolos (MCP, A2A)
-- **Licencia:** _pendiente_
+- **Categoría:** Protocolos
 
 ## Fuentes oficiales
 - Documentación: https://gofastmcp.com
-- Repositorio: https://github.com/jlowin/fastmcp
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Índice por páginas: https://gofastmcp.com/llms.txt
+- Herramientas: https://gofastmcp.com/docs/servers/tools
+- Recursos: https://gofastmcp.com/docs/servers/resources
+- Prompts: https://gofastmcp.com/docs/servers/prompts
+- Ejecutar el servidor: https://gofastmcp.com/docs/deployment/running-server
+- Cliente: https://gofastmcp.com/docs/clients/client
+- Integración con Claude Code: https://gofastmcp.com/docs/integrations/claude-code
 
 ## Qué es y para qué sirve
-_Pendiente._
+Escribir un servidor MCP a mano implica manejar JSON-RPC, esquemas y transportes. FastMCP lo reduce a esto: una función con tipos y docstring se convierte en una herramienta, con su esquema generado solo.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
-
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/servidor-inventario/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

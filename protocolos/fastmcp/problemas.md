@@ -1,3 +1,22 @@
-# Problemas conocidos
+# Problemas conocidos de FastMCP
 
-_Pendiente. Formato: síntoma · causa · solución · versión · fuente._
+## `Tool.inputSchema` deprecado
+FastMCP 4.2.11 avisa: el campo se llama ahora `input_schema`. Se ve al leer el esquema desde el cliente.
+
+## El servidor stdio "se cuelga" al probarlo a mano
+Es esperado: espera mensajes por stdin. Para probar a mano usá HTTP o el `Client`.
+
+## El estado se pierde
+Variables globales viven en el proceso. Con stdio, el proceso muere con la sesión.
+
+## Validación flexible por defecto
+`"10"` se acepta como `10`. Si importa, `strict_input_validation=True`.
+
+## Llamar al servidor HTTP con `curl` falla sin `initialize`
+`Bad Request: Missing session ID`. Seguí el diálogo de `protocolos/mcp/ejemplos/dialogo-jsonrpc/`.
+
+## El Inspector funciona por stdio
+Según la documentación, `fastmcp dev inspector` usa stdio; para probar HTTP, levantá el servidor aparte y apuntá el Inspector a la URL.
+
+## Una función con `*args` no es herramienta
+No se admiten `*args` ni `**kwargs`.

@@ -1,25 +1,26 @@
 # Skills y AGENTS.md
 
-Formas portables de darle instrucciones y capacidades a un agente.
+Dos formatos abiertos y portables para darle a un agente **conocimiento y capacidades propias**, escritos en Markdown:
 
-- **Categoría:** Agentes y código
-- **Licencia:** _pendiente_
+- **Agent Skills** (`SKILL.md`): capacidades reutilizables que el agente carga cuando las necesita.
+- **AGENTS.md**: las instrucciones permanentes de un proyecto, "un README para agentes".
+
+- **Categoría:** Agentes
 
 ## Fuentes oficiales
-- AGENTS.md: https://agents.md
-- Skills (Claude): https://docs.claude.com/en/docs/claude-code/skills
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Agent Skills, qué son: https://agentskills.io/what-are-skills
+- Especificación de Agent Skills: https://agentskills.io/specification
+- AGENTS.md: https://agents.md/
+- Skills en Claude Code: https://code.claude.com/docs/en/skills
+- CLAUDE.md y AGENTS.md en Claude Code: https://code.claude.com/docs/en/memory
+- Skills en opencode: https://opencode.ai/docs/skills/
 
 ## Qué es y para qué sirve
-_Pendiente._
+Son la forma de que lo que sabés hacer **no quede atado a una herramienta**. Una skill escrita una vez sirve en Claude Code, en opencode y en otros agentes que adoptan el estándar. Un `AGENTS.md` en un proyecto lo leen casi todos.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
+Para este repo son la **ficha de agente** hecha archivo: rol, conocimiento, herramientas y límites, en un texto que cualquier agente entiende.
 
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/skill-ficha-de-problema/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

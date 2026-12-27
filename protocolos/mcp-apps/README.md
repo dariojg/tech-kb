@@ -17,6 +17,8 @@ Una herramienta normal devuelve texto. A veces el texto no alcanza: un selector 
 Para tu diseño de sistemas es la pieza que da **interfaz a un agente**: la persona decide con botones y no con prompts.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/reloj-app/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/reloj-app/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

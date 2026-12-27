@@ -31,8 +31,10 @@ Para sistemas con IA tiene tres usos centrales:
 - **n8n:** punto medio: visual, se puede ejecutar local y permite código puntual en un nodo.
 
 ## Orden de lectura
-1. `conceptos.md`: el modelo mental, con un flujo real.
-2. `ejemplos/flujo-basico/README.md`: importar y ejecutar un flujo paso a paso.
-3. `practica.md`: ejercicios.
-4. `referencia.md`: instalación y comandos.
-5. `problemas.md`: trampas encontradas al instalar y ejecutar.
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`: el modelo mental, con un flujo real.
+3. `ejemplos/flujo-basico/README.md`: importar y ejecutar un flujo paso a paso.
+4. `practica.md`: ejercicios.
+5. `referencia.md`: instalación y comandos.
+6. `problemas.md`: trampas encontradas al instalar y ejecutar.

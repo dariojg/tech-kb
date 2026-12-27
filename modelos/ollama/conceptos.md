@@ -1,5 +1,27 @@
 # Conceptos de Ollama
 
+## 0. El escenario
+Querés usar un modelo de lenguaje sin pagar por uso, sin enviar tus datos a nadie y funcionando aunque no tengas internet. O querés un modelo barato para tareas simples dentro de un flujo (clasificar, extraer datos), reservando el modelo caro para lo difícil. Ollama es un programa que **descarga modelos abiertos y los corre en tu máquina**, exponiendo una API local que otros programas (n8n, opencode, tus scripts) pueden llamar.
+
+La contracara: el modelo es tan bueno como tu computadora lo permita. Un modelo chico corre rápido en una notebook común, pero razona peor que uno grande en la nube.
+
+## 0.1 Cómo funciona por dentro
+```text
+ollama pull modelo ─► descarga los pesos a tu disco
+ollama serve ───────► servidor local en http://localhost:11434
+                          │ carga el modelo en memoria (RAM o placa de video) al recibir la primera llamada
+tu programa ─POST /api/chat─► servidor ─► el modelo genera token a token ─► respuesta
+                          │ pasados unos minutos sin uso, descarga el modelo de la memoria
+```
+Dos procesos: el **servidor** (siempre prendido, atiende pedidos) y el **cliente** (`ollama run`, tu script, n8n). El primer pedido tarda más porque hay que cargar el modelo en memoria. La API es la misma tenga el modelo el tamaño que tenga, por eso cambiar de modelo es cambiar una palabra.
+
+## 0.2 Un recorrido típico
+1. Instalás Ollama y descargás un modelo chico.
+2. Lo probás con `ollama run` en la terminal.
+3. Lo llamás desde código con la API (`ejemplos/api-python/`).
+4. Ajustás el tamaño del contexto si tus textos son largos (la trampa de la sección 4).
+5. Lo conectás a n8n o a opencode como proveedor local.
+
 ## 1. Dos procesos: servidor y cliente
 Ollama tiene un **servidor** que carga modelos en memoria y atiende pedidos, y un **cliente** (la línea de comandos `ollama`, o cualquier programa) que le habla. Por defecto el servidor escucha solo en `127.0.0.1:11434`, es decir, solo tu máquina.
 

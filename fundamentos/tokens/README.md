@@ -3,7 +3,7 @@
 Qué es un token, cómo se construye el vocabulario de un modelo y por qué eso afecta costo, límites, idioma y hasta errores curiosos como no saber contar letras.
 
 - **Categoría:** Fundamentos
-- **Requisitos previos:** *LLM*
+- **Requisitos previos:** *Redes neuronales*
 
 ## Fuentes
 - Sennrich et al., *Neural Machine Translation of Rare Words with Subword Units* (BPE): https://arxiv.org/abs/1508.07909

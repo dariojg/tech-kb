@@ -71,7 +71,7 @@ Los parámetros de una API suelen incluir la temperatura y top-p, y a veces top-
 
 ## Para seguir
 
-Ya sabés cómo se elige cada token. El paso siguiente es cómo escribir el pedido que orienta esas probabilidades, en el tema *Prompting*.
+Ya sabés cómo se elige cada token. El paso siguiente es entender de dónde viene lo que el modelo sabe, en el tema *Entrenamiento*.
 
 ## Ver también
 - [LLM](../llm/README.md)

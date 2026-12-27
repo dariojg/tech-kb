@@ -135,7 +135,7 @@ Una buena práctica es armar un conjunto de preguntas con su respuesta esperada 
 
 ## Para seguir
 
-Para entender por qué un modelo puede inventar incluso con RAG, el tema *Alucinaciones y límites*.
+El tema *Uso de herramientas* generaliza esta idea: la búsqueda de fragmentos es una herramienta más, entre muchas otras que el modelo puede pedir.
 
 ## Ver también
 - [Entrenamiento](../entrenamiento/README.md)

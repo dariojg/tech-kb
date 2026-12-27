@@ -104,7 +104,7 @@ La conclusión es que **la memoria de un sistema con IA es una decisión de dise
 
 ## Para seguir
 
-El tema *Muestreo* explica cómo se elige el siguiente token. Y para ver cómo un agente real administra su contexto, están los conceptos de *Claude Code*.
+Con el contexto claro, el paso siguiente es aprender a escribir el pedido que orienta al modelo, en el tema *Prompting*.
 
 ## Ver también
 - [Tokens y tokenización](../tokens/README.md)

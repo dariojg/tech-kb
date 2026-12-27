@@ -92,7 +92,7 @@ Si tenés miles o millones de vectores, comparar cada uno con la consulta result
 
 ## Para seguir
 
-El tema *Contexto* explica qué ve el modelo en cada llamada y por qué no tiene memoria. Más adelante, el tema *RAG* usa embeddings para traer al contexto solo lo relevante.
+Con los tokens y los embeddings ya tenés las dos piezas de entrada de un modelo de lenguaje. El tema *LLM* explica qué hace el modelo con ellas.
 
 ## Ver también
 - [RAG](../rag/README.md)

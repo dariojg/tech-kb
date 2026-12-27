@@ -3,7 +3,7 @@
 Cómo se convierte texto (o imágenes) en vectores donde **cercanía significa parecido de significado**. Es la base de la búsqueda semántica, de RAG y de cómo el modelo representa cada token por dentro.
 
 - **Categoría:** Fundamentos
-- **Requisitos previos:** *Tokens y tokenización*
+- **Requisitos previos:** *Redes neuronales*, *Tokens y tokenización*
 
 ## Fuentes
 - Mikolov et al., *Efficient Estimation of Word Representations in Vector Space* (word2vec): https://arxiv.org/abs/1301.3781

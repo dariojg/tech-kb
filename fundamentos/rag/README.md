@@ -3,7 +3,7 @@
 *Retrieval-Augmented Generation*: en lugar de que el modelo "sepa" algo, **se busca la información relevante y se pone en el contexto** antes de preguntar. Es la técnica más usada para trabajar con datos propios.
 
 - **Categoría:** Fundamentos
-- **Requisitos previos:** *Contexto*, *Embeddings*
+- **Requisitos previos:** *Embeddings*, *Contexto*, *Alucinaciones y límites*
 
 ## Fuentes
 - Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*: https://arxiv.org/abs/2005.11401

@@ -141,7 +141,7 @@ Las conexiones entre neuronas se organizan de maneras distintas según el tipo d
 | **Perceptrón multicapa (MLP)** | datos tabulares y partes internas de redes mayores | capas completamente conectadas, como en el ejemplo del XOR |
 | **Convolucional (CNN)** | imágenes | filtros pequeños que recorren la imagen buscando patrones locales |
 | **Recurrente (RNN)** | secuencias como texto o audio | procesa en orden, con una "memoria" que pasa de un paso al siguiente |
-| **Transformer** | texto y hoy casi todo lo demás | atención: cada elemento mira a todos los demás a la vez (el tema *LLM* la explica) |
+| **Transformer** | texto y hoy casi todo lo demás | atención: cada elemento mira a todos los demás a la vez (el tema *Transformers* la explica) |
 
 Los LLM actuales son redes neuronales con arquitectura transformer, de decenas de capas y miles de millones de pesos. Lo que viste con 17 parámetros es el mismo mecanismo, a otra escala.
 
@@ -166,7 +166,7 @@ Los LLM actuales son redes neuronales con arquitectura transformer, de decenas d
 
 ## Para seguir
 
-El siguiente tema abre la red que más importa en este repositorio: el *LLM*, una red neuronal de tipo transformer que predice texto.
+El siguiente tema explica con qué unidades lee y escribe un modelo de lenguaje, los *tokens*. Después se ve cómo se representa el significado con números, y recién entonces se abre la red que más importa en este repositorio, el *LLM*.
 
 ## Ver también
 - [LLM](../llm/README.md)

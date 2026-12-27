@@ -1,12 +1,12 @@
 # LLM: conceptos
 
-> Antes de leer esto conviene tener una idea de qué es una red neuronal, porque un LLM es una. Allí se explican los "parámetros" y el "entrenamiento", dos palabras que acá usamos todo el tiempo.
+> Este tema se apoya en tres anteriores: *Redes neuronales* (de ahí vienen los "parámetros" y el "entrenamiento", dos palabras que acá se usan todo el tiempo), *Tokens y tokenización* y *Embeddings*.
 
 Cuando le escribís a un asistente de IA y la respuesta empieza a aparecer palabra por palabra, parece que alguien del otro lado estuviera pensando y escribiendo. Lo que ocurre en realidad es más simple y más extraño a la vez. Este documento lo explica desde cero: qué hace un modelo de lenguaje grande (LLM, por *Large Language Model*), cómo llega a una respuesta, de dónde sale lo que sabe y por qué eso explica tanto sus virtudes como sus errores.
 
 ## 1. Qué hace un LLM: adivinar lo que sigue
 
-Un LLM hace una sola cosa. Recibe un texto y calcula **qué fragmento de texto es más probable que venga a continuación**. A esos fragmentos se los llama *tokens* (cada uno es más o menos una palabra, o un pedazo de palabra; el tema *Tokens y tokenización* los explica en detalle). Todo lo que parece distinto, como responder una pregunta, resumir un informe o escribir un programa, sale de repetir esa misma operación muchas veces.
+Un LLM hace una sola cosa. Recibe un texto y calcula **qué fragmento de texto es más probable que venga a continuación**. A esos fragmentos se los llama *tokens* (cada uno es más o menos una palabra, o un pedazo de palabra, como se vio en el tema *Tokens y tokenización*). Todo lo que parece distinto, como responder una pregunta, resumir un informe o escribir un programa, sale de repetir esa misma operación muchas veces.
 
 Pensá en el autocompletado del teléfono, que sugiere la palabra siguiente mientras escribís. Un LLM funciona con la misma idea, pero con una diferencia enorme de escala: en lugar de mirar las últimas dos palabras, mira todo el texto que tiene delante, y en lugar de una regla simple usa una red neuronal con miles de millones de números ajustados durante el entrenamiento.
 
@@ -49,7 +49,7 @@ Cada paso cumple una función concreta:
 
 1. **Tokenizar.** El texto se corta en fragmentos (tokens).
 2. **Pasar a números.** Cada fragmento tiene un número de identificación en el vocabulario del modelo, porque una red neuronal solo trabaja con números.
-3. **Embeddings.** Cada número se transforma en una lista larga de valores (un *vector*) que funciona como una coordenada en un espacio donde las palabras de significado parecido quedan cerca. El tema *Embeddings* lo desarrolla.
+3. **Embeddings.** Cada número se transforma en una lista larga de valores (un *vector*) que funciona como una coordenada en un espacio donde las palabras de significado parecido quedan cerca, como se explicó en el tema *Embeddings*.
 4. **Capas del transformer.** Es el núcleo del modelo. En decenas de capas, los fragmentos se relacionan entre sí (esto es la atención) y se procesa lo que juntaron.
 5. **Puntajes.** Sale un puntaje por cada fragmento posible del vocabulario.
 6. **Probabilidades.** Los puntajes se convierten en porcentajes que suman 100.
@@ -174,7 +174,7 @@ Entender el mecanismo tiene consecuencias directas sobre cómo conviene trabajar
 
 ## Para seguir
 
-Con esto tenés la idea completa. El tema *Transformers* abre la arquitectura por dentro y explica la atención en más detalle. El tema *Tokens y tokenización* explica cómo se corta el texto en los fragmentos con los que trabaja el modelo.
+Con esto tenés la idea completa. El tema *Transformers* abre la arquitectura por dentro y explica la atención en más detalle.
 
 ## Ver también
 - [Redes neuronales](../redes-neuronales/README.md)

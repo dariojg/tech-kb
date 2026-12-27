@@ -117,7 +117,7 @@ La calidad del modelo depende de los datos con los que se entrenó:
 
 ## Para seguir
 
-El tema *RAG* explica cómo darle conocimiento propio a un modelo sin reentrenarlo.
+Sabiendo cómo aprendió el modelo, el paso siguiente es ver qué es lo que tiene delante cuando responde y por qué no recuerda nada entre llamadas, en el tema *Contexto*.
 
 ## Ver también
 - [Redes neuronales](../redes-neuronales/README.md)

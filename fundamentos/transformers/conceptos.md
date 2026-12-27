@@ -164,7 +164,7 @@ Cuatro propiedades explican su éxito:
 
 ## Para seguir
 
-El tema *Tokens y tokenización* explica cómo se parte el texto antes de entrar a esta arquitectura.
+Ya sabés cómo se calculan las probabilidades del siguiente token. El tema *Muestreo* explica cómo se elige uno entre ellas.
 
 ## Ver también
 - [Embeddings](../embeddings/README.md)

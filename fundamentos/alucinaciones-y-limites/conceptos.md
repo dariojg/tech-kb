@@ -118,7 +118,7 @@ Todo lo que pegás en un servicio externo sale de tu control. Conviene leer las 
 
 ## Para seguir
 
-Las herramientas son la manera principal de evitar que el modelo adivine. El tema *Uso de herramientas* las explica.
+La defensa principal contra las invenciones es darle al modelo la información correcta. El tema *RAG* explica cómo hacerlo con conocimiento propio, y el tema *Uso de herramientas* cómo evitar que el modelo adivine.
 
 ## Ver también
 - [LLM](../llm/README.md)

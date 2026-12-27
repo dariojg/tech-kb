@@ -137,7 +137,7 @@ Salida: {…}
 
 ## Para seguir
 
-Hasta acá, el modelo usa lo que aprendió y lo que le das en el pedido. Para entender de dónde viene lo que aprendió, el tema *Entrenamiento*.
+Con un buen pedido, el modelo igual puede equivocarse con seguridad. El tema *Alucinaciones y límites* explica por qué y cómo se maneja.
 
 ## Ver también
 - [LLM](../llm/README.md)

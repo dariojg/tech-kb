@@ -3,7 +3,7 @@
 Por qué un modelo inventa con aplomo, cómo detectarlo y reducirlo, y qué otras cosas hace mal de forma sistemática (cuentas, hechos recientes, sesgos, seguridad básica).
 
 - **Categoría:** Fundamentos
-- **Requisitos previos:** *LLM*, *Contexto*, *Entrenamiento*
+- **Requisitos previos:** *LLM*, *Entrenamiento*, *Contexto*, *Prompting*
 
 ## Fuentes
 - Ji et al., *Survey of Hallucination in Natural Language Generation*: https://arxiv.org/abs/2202.03629

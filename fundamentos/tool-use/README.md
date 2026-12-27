@@ -3,7 +3,7 @@
 Cómo un modelo que solo produce texto logra "hacer cosas": pide una acción en un formato estructurado y un programa la ejecuta. Es el puente entre un modelo y un agente.
 
 - **Categoría:** Fundamentos
-- **Requisitos previos:** *Prompting*, *Contexto*
+- **Requisitos previos:** *Prompting*, *Contexto*, *Alucinaciones y límites*
 
 ## Fuentes
 - Schick et al., *Toolformer*: https://arxiv.org/abs/2302.04761

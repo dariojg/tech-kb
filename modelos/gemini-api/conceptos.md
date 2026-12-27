@@ -1,28 +1,23 @@
 # Conceptos de la API de Gemini
 
-## 0. El escenario
-Querés usar un modelo de Google desde tu propio programa, o desde n8n u opencode, con una clave de API y sin pagar de entrada (hay un nivel gratuito con límites, que cambia: consultá la página de precios). A diferencia de usar el chat en un navegador, acá **vos controlás la conversación desde código**: qué se envía, con qué instrucciones y qué se hace con la respuesta.
+## 1. El problema que resuelve
+Querés usar un modelo de Google desde tu propio programa, desde n8n o desde opencode, con una clave de API y, para empezar, sin pagar (hay un nivel gratuito con límites). A diferencia de usar el chat en un navegador, acá **vos controlás la conversación desde código**: qué se envía, con qué instrucciones, con qué herramientas, y qué se hace con la respuesta.
 
-## 0.1 Cómo funciona por dentro
+Es una pieza útil de un sistema con varios proveedores: un modelo gratuito como plan B o para tareas de volumen, frente a uno de pago para lo difícil.
+
+## 2. Cómo funciona por dentro
 ```text
 tu programa ──HTTPS POST (clave + modelo + mensajes + herramientas)──► API de Gemini
-tu programa ◄───────────── respuesta (texto y/o pedidos de herramienta) ──────┘
+tu programa ◄───────── respuesta (texto y/o pedidos de herramienta + conteo de tokens) ─────┘
 ```
-- Cada llamada es **independiente**: la API no recuerda nada. Si querés una conversación, tu programa reenvía los mensajes anteriores en cada llamada (el mismo principio que explica `../../fundamentos/contexto/`).
-- Si el modelo decide usar una herramienta, la respuesta no trae texto sino un **pedido de llamada**; tu programa la ejecuta y envía el resultado en la llamada siguiente (el bucle de `../../fundamentos/tool-use/`).
-- Hay dos caminos para llamar: la API propia de Gemini y una ruta **compatible con OpenAI**. La segunda permite reutilizar clientes y herramientas hechos para OpenAI cambiando solo la dirección base y la clave: es lo que usa el ejemplo.
+- Cada llamada es **independiente**: la API no recuerda nada entre una y otra. Si querés una conversación, tu programa reenvía los mensajes anteriores (el mismo principio de `../../fundamentos/contexto/`).
+- Si el modelo decide usar una herramienta, la respuesta no trae texto final sino un **pedido de llamada**; tu programa la ejecuta y envía el resultado en la llamada siguiente (el bucle de `../../fundamentos/tool-use/`).
+- Hay **dos caminos** para llamar: la API propia de Gemini y una ruta **compatible con OpenAI** (sección 4).
 
-## 0.2 Un recorrido típico
-1. Obtenés una clave en el sitio de Google AI y la guardás en una variable de entorno.
-2. Elegís un modelo (los nombres cambian: consultá la lista vigente).
-3. Enviás un mensaje con el cliente compatible con OpenAI.
-4. Agregás una herramienta y comprobás el bucle: pedido, ejecución, resultado.
-5. Controlás el consumo contra los límites de tu plan.
+## 3. Obtener acceso
+Una clave de API se crea en Google AI Studio (https://aistudio.google.com/apikey). Las bibliotecas la leen de `GEMINI_API_KEY` o `GOOGLE_API_KEY` (si están las dos, gana `GOOGLE_API_KEY`). Una clave recién creada puede tardar cerca de un minuto en activarse: un 401 inmediato se resuelve esperando. La clave es un secreto: variable de entorno, nunca en el código.
 
-## 1. Obtener acceso
-Una clave de API se crea en Google AI Studio (https://aistudio.google.com/apikey). Las bibliotecas la leen de `GEMINI_API_KEY` o `GOOGLE_API_KEY` (si están las dos, gana `GOOGLE_API_KEY`). Una clave recién creada puede tardar cerca de un minuto en activarse: un 401 inmediato se resuelve esperando.
-
-## 2. Dos formas de llamarla
+## 4. Dos formas de llamarla
 **La API nativa.** La documentación actual está centrada en la *Interactions API*:
 ```bash
 curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
@@ -40,7 +35,7 @@ print(interaction.output_text)
 ```
 La respuesta es un objeto `Interaction` con `status`, `usage` y una lista de `steps`; el texto está en los pasos de tipo `model_output`.
 
-**Cuidado con los tutoriales viejos.** Mucho material describe la forma anterior (`generateContent`, `candidates`, `parts`, `usageMetadata`). Las páginas actuales no la documentan: verificá cuál usa el SDK que instalaste.
+**Cuidado con los tutoriales viejos.** Mucho material describe la forma anterior (`generateContent`, `candidates`, `parts`, `usageMetadata`). Las páginas actuales no la documentan: verificá cuál usa el SDK que instalaste antes de copiar un ejemplo de internet.
 
 **La ruta compatible con OpenAI.** Es la que usa `ejemplos/cliente-compatible-openai/`:
 ```python
@@ -50,32 +45,34 @@ client.chat.completions.create(model="gemini-helium", messages=[...])
 ```
 Soporta chat, transmisión, llamado a funciones, entrada de imágenes, salida estructurada y embeddings; la documentación la describe como "en beta".
 
-## 3. Por qué la ruta compatible importa en tu diseño
-El mismo código sirve para Gemini, para `modelos/ollama/` (que ofrece `/v1/`) y para otros. Cambiar de proveedor es cambiar `base_url`, `api_key` y `model`. Es una forma concreta de la **portabilidad**: el plan B no requiere reescribir nada. Esto se vio en el ejemplo: el mismo cliente habló con un servidor que imitaba la ruta de Gemini.
+## 5. Por qué la ruta compatible importa en tu diseño
+El mismo código sirve para Gemini, para Ollama (`../ollama/`, que ofrece `/v1/`) y para otros proveedores. **Cambiar de proveedor es cambiar tres valores**: `base_url`, `api_key` y `model`. Es una forma concreta de **portabilidad**: el plan B no requiere reescribir nada. Se vio en el ejemplo: el mismo cliente habló con un servidor que imitaba la ruta de Gemini.
 
-## 4. Herramientas
-Se declaran con nombre, descripción y esquema; el modelo devuelve un pedido de llamada con nombre y argumentos, y tu código la ejecuta y devuelve el resultado. Es el mismo ciclo que en `../claude-api/conceptos.md`. En la ruta compatible, el formato es el de OpenAI: `tools` con `type: "function"`, y la respuesta trae `tool_calls`. Probado: el cliente leyó `stock {'sku': 'silla'}` de un pedido de herramienta.
+Criterio: usá la ruta compatible cuando valoras la portabilidad y tu caso es chat con herramientas; usá la API nativa cuando necesitás funciones propias de Gemini que la ruta compatible no expone.
+
+## 6. Herramientas
+Se declaran con nombre, descripción y esquema; el modelo devuelve un pedido de llamada con nombre y argumentos, y tu código la ejecuta y devuelve el resultado. Es el mismo ciclo de `../claude-api/conceptos.md`, sección 5. En la ruta compatible, el formato es el de OpenAI: `tools` con `type: "function"`, y la respuesta trae `tool_calls`. Probado: el cliente leyó `stock {'sku': 'silla'}` de un pedido de herramienta.
 
 En la API nativa, la respuesta trae un paso `function_call` y el resultado se devuelve como un paso `function_result`; las declaraciones de herramientas **no se guardan** con la interacción, hay que reenviarlas en cada llamada.
 
-## 5. Salida estructurada
-En la API nativa, `response_format` va en el nivel superior del pedido:
+## 7. Salida estructurada
+Para que la respuesta sea datos y no prosa. En la API nativa, `response_format` va en el nivel superior del pedido:
 ```json
 "response_format": { "type": "text", "mime_type": "application/json", "schema": { } }
 ```
-y en Python se valida con Pydantic (`Receta.model_json_schema()` y `model_validate_json`).
+y en Python se valida con Pydantic (`Receta.model_json_schema()` y `model_validate_json`). Es lo que permite usar el modelo como un paso confiable dentro de un flujo.
 
-## 6. El nivel gratuito y lo que cuesta
+## 8. El nivel gratuito y lo que implica
 Existe un nivel gratuito. Tres cosas que hay que saber (verificalas en la página de precios y límites, porque cambian):
 1. **Límites:** por proyecto, no por clave, medidos en peticiones por minuto, tokens por minuto y peticiones por día, con tablas por modelo. Algunos modelos no tienen nivel gratuito.
-2. **Datos:** en la tabla de precios, el contenido enviado en el nivel gratuito figura como **usado para mejorar los productos de Google**; en el nivel de pago, no. **No envíes por el nivel gratuito datos de terceros ni confidenciales.**
+2. **Datos:** en la tabla de precios, el contenido enviado en el nivel gratuito figura como **usado para mejorar los productos de Google**; en el nivel de pago, no. **No envíes por el nivel gratuito datos de terceros ni confidenciales.** Es la decisión de privacidad más importante de esta ficha.
 3. Los proyectos adicionales pueden requerir verificación para usar el nivel gratuito.
 
-## 7. Embeddings
-Hay dos modelos de embeddings: uno multimodal (texto, imagen, video, audio, PDF) y uno solo de texto. Se pueden reducir las dimensiones con `output_dimensionality`. Es la base de `fundamentos/embeddings/` y de `fundamentos/rag/`.
+## 9. Embeddings
+Hay dos modelos de embeddings: uno multimodal (texto, imagen, video, audio, PDF) y uno solo de texto. Se pueden reducir las dimensiones con `output_dimensionality`. Es la base de `../../fundamentos/embeddings/` y de `../../fundamentos/rag/`.
 
-## 8. Modelos
-Los nombres cambian con rapidez y la documentación marca reenrutamientos y bajas. Consultá la página de modelos; usá los alias (`gemini-flash-latest`) con cuidado, porque cambian de modelo sin avisarte.
+## 10. Modelos
+Los nombres cambian con rapidez y la documentación marca reenrutamientos y bajas. Consultá la página de modelos; usá los alias (`gemini-flash-latest`) con cuidado, porque cambian de modelo **sin avisarte** y tu flujo puede empezar a comportarse distinto un día.
 
 ## Siguiente paso
-`ejemplos/cliente-compatible-openai/`.
+`ejemplos/cliente-compatible-openai/` y `practica.md`.

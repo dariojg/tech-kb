@@ -1,25 +1,23 @@
 # A2A (Agent2Agent)
 
-Protocolo para que agentes de distintos proveedores colaboren entre sí.
+Protocolo abierto para que agentes de distintos fabricantes o equipos se descubran y colaboren entre sí.
 
-- **Categoría:** Protocolos (MCP, A2A)
-- **Licencia:** _pendiente_
+- **Categoría:** Protocolos
+- **Versión de la especificación:** 1.0.0 (también existen 0.3.0, 0.2.6 y 0.1.0)
 
 ## Fuentes oficiales
-- Sitio: https://a2a-protocol.org
-- Repositorio: https://github.com/a2aproject/A2A
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Documentación: https://a2a-protocol.org/latest/
+- Qué es A2A: https://a2a-protocol.org/latest/topics/what-is-a2a/
+- Conceptos clave: https://a2a-protocol.org/latest/topics/key-concepts/
+- Descubrimiento de agentes: https://a2a-protocol.org/latest/topics/agent-discovery/
+- A2A y MCP: https://a2a-protocol.org/latest/topics/a2a-and-mcp/
+- Especificación: https://a2a-protocol.org/latest/specification/
+- Tutorial de Python: https://a2a-protocol.org/latest/tutorials/python/1-introduction/
 
 ## Qué es y para qué sirve
-_Pendiente._
+MCP conecta un agente con **herramientas**. A2A conecta un agente con **otros agentes**: sistemas autónomos, con su propio razonamiento y estado, que no tienen por qué compartir código, framework ni proveedor. Un agente cliente le delega una tarea a un agente remoto y lo trata como una caja negra.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
-
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/agente-resumen/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

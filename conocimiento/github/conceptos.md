@@ -35,7 +35,7 @@ El ejemplo `ejemplos/flujo-local/` recorre el ciclo completo con un remoto local
 ## 6. Lo que agrega GitHub
 - **Pull request:** propuesta de integrar una rama, con revisión y comentarios.
 - **Issues:** tareas y problemas.
-- **Actions:** automatizaciones que corren ante eventos (ver sección 6).
+- **Actions:** automatizaciones que corren ante eventos (ver sección 9).
 - **Permisos:** quién lee, quién escribe.
 
 ## 7. Autenticarte

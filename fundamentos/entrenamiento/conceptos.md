@@ -1,116 +1,123 @@
-# Entrenamiento · Conceptos
+# Entrenamiento: conceptos
+
+Un modelo recién creado no sabe nada. Este documento explica por qué etapas pasa hasta convertirse en el asistente que usás en un chat, qué hace cada una, qué lugar ocupa el *fine-tuning* que podés hacer vos y cómo decidir entre un buen prompt, RAG y fine-tuning.
 
 ## 1. La pregunta
-Un modelo recién creado tiene sus parámetros al azar y no sabe nada. ¿Cómo llega a responder una pregunta, seguir una instrucción o negarse a algo peligroso? Pasando por **etapas de entrenamiento**, cada una con un objetivo distinto.
 
-```
- MODELO AL AZAR
-      │
-      ▼
- 1. PREENTRENAMIENTO     aprender el lenguaje y el mundo (predecir el siguiente token)
-      │                  → un "predictor de texto" que sabe mucho pero no conversa
-      ▼
- 2. AJUSTE POR INSTRUCCIONES   aprender a seguir pedidos (ejemplos de pedido → buena respuesta)
-      │
-      ▼
- 3. APRENDIZAJE POR PREFERENCIAS   aprender qué respuestas prefiere la gente (RLHF y similares)
-      │
-      ▼
- ASISTENTE (lo que usás en un chat)
-      │
-      ▼ (opcional, lo hacés vos)
- 4. FINE-TUNING          especializarlo en tu tarea o estilo
-```
+Un modelo recién creado tiene sus parámetros al azar. ¿Cómo llega a responder una pregunta, seguir una instrucción o negarse a algo peligroso? Pasando por **etapas de entrenamiento**, cada una con un objetivo distinto.
 
-## 2. Etapa 1: preentrenamiento
-**Objetivo:** que el modelo prediga el siguiente token en cantidades enormes de texto (libros, sitios web, código, artículos…).
+![Las etapas del entrenamiento: preentrenamiento, ajuste por instrucciones y aprendizaje por preferencias dan un asistente; el fine-tuning es una etapa opcional posterior](diagramas/etapas.png)
 
-El ciclo es el de *Redes neuronales*: dar un fragmento, predecir el token siguiente, medir el error (cuánta probabilidad le dio al token correcto) y ajustar los pesos para equivocarse menos. Se repite sobre billones de tokens. Con esto aprende, sin que nadie se lo enseñe explícitamente: gramática, hechos, estilos, programación, patrones de razonamiento. **No hay etiquetas humanas**: el propio texto contiene la "respuesta" (la palabra que sigue). Eso se llama *aprendizaje autosupervisado*, y es lo que permite usar cantidades de datos imposibles de etiquetar a mano.
+Las tres primeras las hace quien crea el modelo. La cuarta, opcional, la podés hacer vos.
 
-Podés ver el principio en miniatura:
+## 2. Etapa 1: el preentrenamiento
+
+**Objetivo:** que el modelo aprenda a predecir el siguiente token sobre cantidades enormes de texto (libros, sitios web, código, artículos).
+
+El ciclo es el que explica el tema *Redes neuronales*: se le da un fragmento, el modelo predice el token siguiente, se mide el error (cuánta probabilidad le dio al token correcto) y se ajustan los pesos para equivocarse menos. Se repite sobre billones de tokens. Con eso aprende, sin que nadie se lo enseñe de forma explícita, gramática, hechos, estilos, programación y patrones de razonamiento.
+
+Un detalle clave es que **no hay etiquetas humanas**. El propio texto contiene la respuesta, que es la palabra que sigue. Esto se llama *aprendizaje autosupervisado*, y es lo que permite usar cantidades de datos que serían imposibles de etiquetar a mano.
+
+El principio se puede ver en miniatura con un modelo de dos parámetros:
+
 ```bash
 python3 ejemplos/descenso_gradiente.py
 ```
+
+![El error baja de 41 a menos de 0,02 en cien pasos de entrenamiento](diagramas/descenso.png)
+
 ```text
  paso        w        b     error
     0    0.000    0.000   41.1329
+   20    2.001    0.581    0.2281
    40    2.001    0.838    0.0577
+   60    2.001    0.951    0.0245
+   80    2.001    1.001    0.0180
   100    2.001    1.024    0.0167
 ```
-El error baja porque los parámetros se van ajustando. Con 2 parámetros y 11 datos, en un instante. Con miles de millones de parámetros y billones de tokens, meses de cómputo en miles de GPU.
 
-**Resultado del preentrenamiento:** un *modelo base*. Sabe muchísimo, pero se comporta como un **continuador de texto**: si le escribís "¿Cuál es la capital de Francia?", puede continuar con otra pregunta de examen en lugar de contestar, porque en sus datos las preguntas suelen ir seguidas de más preguntas.
+El error baja porque los parámetros se ajustan: `w` y `b` terminan cerca de 2 y de 1, que son los valores con los que se generaron los datos. Con dos parámetros y once datos, esto toma un instante. Con miles de millones de parámetros y billones de tokens, lleva meses de cómputo en miles de GPU.
 
-### La escala importa (leyes de escala)
-Kaplan et al. encontraron que el rendimiento mejora de forma **bastante predecible** al aumentar parámetros, datos y cómputo. Hoffmann et al. (Chinchilla) mostraron que, para un presupuesto de cómputo dado, conviene **balancear** el tamaño del modelo con la cantidad de datos: muchos modelos estaban "sub-entrenados" (demasiado grandes para sus datos). Es una guía general, no una ley exacta.
+**El resultado del preentrenamiento es un *modelo base*.** Sabe muchísimo, pero se comporta como un **continuador de texto**: si le escribís "¿Cuál es la capital de Francia?", puede continuar con otra pregunta de examen en lugar de contestar, porque en sus datos las preguntas suelen estar seguidas de más preguntas.
 
-## 3. Etapa 2: ajuste por instrucciones (SFT)
-**Objetivo:** que el modelo base pase de "continuar texto" a **responder lo que se le pide**.
+### La escala importa
 
-Se lo entrena con un conjunto más pequeño de **pares escritos por humanos**: *instrucción → buena respuesta*. Es el mismo mecanismo (ajustar pesos), pero con datos mucho más chicos y cuidados. Ahora, ante "¿Cuál es la capital de Francia?", la continuación que aprendió es **"París."**
+Kaplan et al. encontraron que el rendimiento mejora de manera bastante predecible al aumentar los parámetros, los datos y el cómputo. Después, Hoffmann et al. (con el modelo Chinchilla) mostraron que, para un presupuesto de cómputo dado, conviene **equilibrar** el tamaño del modelo con la cantidad de datos, y que muchos modelos estaban "sub-entrenados": eran demasiado grandes para los datos con que se los había entrenado. Es una guía general, no una ley exacta.
 
-## 4. Etapa 3: aprendizaje por preferencias (RLHF y variantes)
-**Problema:** hay muchas respuestas "correctas" y es difícil escribir una única respuesta ideal para todo. Pero a las personas les resulta fácil **comparar**: "esta respuesta es mejor que esa".
+## 3. Etapa 2: el ajuste por instrucciones
 
-**RLHF** (*Reinforcement Learning from Human Feedback*, aprendizaje por refuerzo con retroalimentación humana), en esencia:
+**Objetivo:** que el modelo base pase de continuar texto a **responder lo que se le pide**.
+
+Se lo entrena con un conjunto más pequeño de pares escritos por personas: una instrucción y su buena respuesta. El mecanismo es el mismo (ajustar pesos), pero los datos son muchos menos y están mucho más cuidados. Después de esta etapa, ante "¿Cuál es la capital de Francia?" la continuación que aprendió es "París."
+
+## 4. Etapa 3: el aprendizaje por preferencias
+
+**El problema:** hay muchas respuestas correctas para un mismo pedido, y es difícil escribir una única respuesta ideal para todo. En cambio, a las personas les resulta fácil **comparar**: decir "esta respuesta es mejor que aquella".
+
+**RLHF** (*Reinforcement Learning from Human Feedback*, aprendizaje por refuerzo con retroalimentación humana) aprovecha eso. En esencia, funciona así:
+
 1. El modelo genera varias respuestas a un mismo pedido.
-2. Personas las **ordenan** de mejor a peor.
-3. Con esos órdenes se entrena un **modelo de recompensa** que predice "cuánto le gustaría esta respuesta a una persona".
-4. Se ajusta el modelo principal para que produzca respuestas con **recompensa alta**.
+2. Personas las ordenan de mejor a peor.
+3. Con esos órdenes se entrena un **modelo de recompensa**, que predice cuánto le gustaría una respuesta a una persona.
+4. Se ajusta el modelo principal para que produzca respuestas con recompensa alta.
 
-Es lo que volvió a los modelos **útiles, educados y que rechazan pedidos dañinos** (InstructGPT, 2022). Variantes:
-- **DPO:** aprende directamente de las comparaciones, sin entrenar un modelo de recompensa aparte.
-- **IA constitucional:** parte de las preferencias las da **otro modelo** siguiendo una lista de principios escritos.
+Esta etapa fue la que volvió a los modelos útiles, educados y capaces de rechazar pedidos dañinos (InstructGPT, 2022). Existen variantes:
+
+- **DPO** aprende directamente de las comparaciones, sin entrenar un modelo de recompensa aparte.
+- **La IA constitucional** deja que parte de las preferencias las dé otro modelo, siguiendo una lista de principios escritos.
 
 ### Una consecuencia que conviene conocer
-Optimizar lo que "le gusta a la gente" puede producir **complacencia**: tendencia a darte la razón o a decir lo que querés oír (*sicofancia*). El modelo fue premiado por agradar. Es una de las razones para pedirle explícitamente que cuestione y verifique.
 
-## 5. Etapa 4: fine-tuning (lo que hacés vos)
-**Fine-tuning** es **seguir entrenando** un modelo ya hecho con **tus propios ejemplos** para que se especialice (un estilo, un formato, un vocabulario de tu área).
+Optimizar lo que "le gusta a la gente" puede producir **complacencia**, es decir, la tendencia a darte la razón o a decirte lo que querés oír. El modelo fue premiado por agradar. Es una de las razones para pedirle de forma explícita que cuestione y verifique.
 
-- **Completo:** se ajustan todos los pesos. Caro y pesado.
-- **Eficiente (por ejemplo, LoRA):** se congelan los pesos originales y se entrena un **pequeño añadido** de pocos parámetros. Mucho más barato y los resultados suelen ser buenos.
+## 5. Etapa 4: el fine-tuning
+
+**Fine-tuning** significa seguir entrenando un modelo ya hecho con **tus propios ejemplos**, para que se especialice en un estilo, un formato o el vocabulario de tu área. Hay dos maneras de hacerlo:
+
+- **Completo:** se ajustan todos los pesos. Es caro y pesado.
+- **Eficiente** (por ejemplo, LoRA): se congelan los pesos originales y se entrena un pequeño añadido, de pocos parámetros. Es mucho más barato y los resultados suelen ser buenos.
 
 ### Qué sí y qué no hace el fine-tuning
-| Sirve para | No sirve (bien) para |
+
+| Sirve para | No sirve bien para |
 |---|---|
-| fijar un **estilo o tono** | agregar **conocimiento factual** que cambie seguido |
-| respetar un **formato rígido** | que "memorice" documentos para citarlos con exactitud |
-| mejorar una **tarea muy específica y repetida** | corregir un dato puntual |
-| achicar el modelo necesario (un modelo chico especializado) | reemplazar un buen prompt |
+| Fijar un estilo o un tono | Agregar conocimiento factual que cambia seguido |
+| Respetar un formato rígido | Que el modelo "memorice" documentos para citarlos con exactitud |
+| Mejorar una tarea muy específica y repetida | Corregir un dato puntual |
+| Achicar el modelo necesario (un modelo chico especializado) | Reemplazar un buen prompt |
 
 ## 6. El corte de conocimiento
-El entrenamiento termina en una fecha: la **fecha de corte**. Lo que pasó después **no está en los pesos**. Además, el modelo sabe mejor lo que aparece mucho en los datos y peor lo escaso o reciente. Por eso conviene **darle en el contexto** lo reciente o lo específico (ver el tema *Contexto* y *RAG*).
 
-## 7. Árbol de decisión: ¿prompt, RAG o fine-tuning?
+El entrenamiento termina en una fecha, la **fecha de corte**, y lo que pasó después no está en los pesos. Además, el modelo sabe mejor lo que aparece mucho en sus datos y peor lo que es escaso o reciente. Por eso conviene darle en el contexto lo reciente o lo muy específico, como explican los temas *Contexto* y *RAG*.
 
-```text
-¿Un buen prompt (con instrucciones y ejemplos) resuelve la tarea?
-   └─ SÍ → listo. Es lo más barato y lo más fácil de cambiar.
-   └─ NO → ¿falta CONOCIMIENTO (datos propios, recientes, que cambian)?
-             └─ SÍ → RAG: traer el conocimiento al contexto (../rag/)
-             └─ NO → ¿falta un ESTILO, FORMATO o comportamiento muy consistente?
-                       └─ SÍ → considerá fine-tuning
-                       └─ NO → revisá el modelo elegido o descomponé la tarea
-```
-Regla de oro: **probá en este orden: prompt → RAG → fine-tuning.** Cada paso cuesta más y es más difícil de deshacer.
+## 7. ¿Prompt, RAG o fine-tuning?
 
-## 8. Datos: la parte menos visible
-La calidad del modelo depende de sus datos:
-- **Qué texto entró** determina qué sabe y qué sesgos tiene (ver el tema *Alucinaciones y límites*).
-- **Derechos y consentimiento:** el uso de obras protegidas para entrenar es un tema legal y ético abierto, con litigios en curso.
-- **Contaminación de evaluaciones:** si los exámenes con que se mide al modelo estaban en sus datos de entrenamiento, los resultados se inflan.
-- **Datos sintéticos:** parte del entrenamiento actual usa texto generado por otros modelos.
+Para decidir qué hacer cuando un modelo no resuelve bien una tarea, este árbol ordena las preguntas:
 
-## 9. Lo que tenés que recordar
-1. **Tres etapas hacen un asistente:** preentrenar (saber), ajustar por instrucciones (obedecer), aprender preferencias (agradar y ser seguro).
-2. **El conocimiento se fija en el entrenamiento;** el corte de fecha es real.
-3. **Fine-tuning especializa comportamiento, no es una buena forma de agregar hechos.**
-4. **Orden de intentos: prompt, luego RAG, luego fine-tuning.**
-5. **El modelo hereda lo que hay en sus datos,** incluidos sesgos.
+![Árbol de decisión: si un buen prompt resuelve la tarea, listo; si falta conocimiento, RAG; si falta estilo o formato consistente, fine-tuning; si no, revisar el modelo o descomponer la tarea](diagramas/decision.png)
+
+La regla de oro es probar en este orden: **primero el prompt, después RAG y por último fine-tuning**. Cada paso cuesta más y es más difícil de deshacer.
+
+## 8. Los datos: la parte menos visible
+
+La calidad del modelo depende de los datos con los que se entrenó:
+
+- **Qué texto entró** determina qué sabe y qué sesgos tiene (el tema *Alucinaciones y límites* los trata).
+- **Los derechos y el consentimiento** sobre las obras usadas para entrenar son un tema legal y ético abierto, con litigios en curso.
+- **La contaminación de las evaluaciones** ocurre cuando los exámenes con que se mide al modelo estaban entre sus datos de entrenamiento, y entonces los resultados salen inflados.
+- **Los datos sintéticos** son texto generado por otros modelos, y parte del entrenamiento actual los usa.
+
+## 9. Qué conviene recordar
+
+1. Tres etapas hacen un asistente: preentrenar (saber), ajustar por instrucciones (obedecer) y aprender preferencias (agradar y ser seguro).
+2. El conocimiento se fija durante el entrenamiento, y la fecha de corte es real.
+3. El fine-tuning especializa el comportamiento, pero no es una buena forma de agregar hechos.
+4. El orden de intentos es prompt, luego RAG y luego fine-tuning.
+5. El modelo hereda lo que hay en sus datos, sesgos incluidos.
 
 ## Para seguir
-*RAG*: cómo darle conocimiento propio sin reentrenarlo.
+
+El tema *RAG* explica cómo darle conocimiento propio a un modelo sin reentrenarlo.
 
 ## Ver también
 - [Redes neuronales](../redes-neuronales/README.md)

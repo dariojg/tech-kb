@@ -1,0 +1,12 @@
+flowchart TB
+  A(["Modelo recién creado<br/>parámetros al azar"]) --> B["<b>1. Preentrenamiento</b><br/>aprender el lenguaje y el mundo<br/>(predecir el siguiente token)"]
+  B -->|"modelo base: sabe mucho pero<br/>solo continúa texto"| C["<b>2. Ajuste por instrucciones</b><br/>aprender a responder lo que se pide"]
+  C --> D["<b>3. Aprendizaje por preferencias</b><br/>aprender qué respuestas prefiere la gente<br/>(RLHF y variantes)"]
+  D --> E(["Asistente<br/>lo que usás en un chat"])
+  E -. "opcional, lo hacés vos" .-> F["<b>4. Fine-tuning</b><br/>especializarlo en tu tarea o estilo"]
+  classDef a fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef e fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  classDef o fill:#fff4d6,stroke:#c58b00,color:#12202e
+  class B,C,D a
+  class A,E e
+  class F o

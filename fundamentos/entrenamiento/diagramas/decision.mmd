@@ -1,0 +1,12 @@
+flowchart TB
+  Q1{"¿Un buen prompt, con instrucciones<br/>y ejemplos, resuelve la tarea?"}
+  Q1 -->|Sí| R1(["Listo. Es lo más barato y<br/>lo más fácil de cambiar"])
+  Q1 -->|No| Q2{"¿Falta conocimiento: datos propios,<br/>recientes o que cambian?"}
+  Q2 -->|Sí| R2(["RAG: traer el conocimiento<br/>al contexto"])
+  Q2 -->|No| Q3{"¿Falta un estilo, un formato o un<br/>comportamiento muy consistente?"}
+  Q3 -->|Sí| R3(["Considerá fine-tuning"])
+  Q3 -->|No| R4(["Revisá el modelo elegido<br/>o descomponé la tarea"])
+  classDef q fill:#fff4d6,stroke:#c58b00,color:#12202e
+  classDef r fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  class Q1,Q2,Q3 q
+  class R1,R2,R3,R4 r

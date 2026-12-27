@@ -18,6 +18,8 @@ Biblioteca de Python para crear servidores y clientes MCP con decoradores: escri
 Escribir un servidor MCP a mano implica manejar JSON-RPC, esquemas y transportes. FastMCP lo reduce a esto: una función con tipos y docstring se convierte en una herramienta, con su esquema generado solo.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/servidor-inventario/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/servidor-inventario/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

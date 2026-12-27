@@ -13,4 +13,4 @@ Falta el token: usá la URL completa que imprimió el programa.
 Necesitan `--webhook-url` o un túnel (ver `interfaces/cloudflare-tunnel`).
 
 ## Versión alfa
-La versión probada es una `alpha`: puede haber cambios entre versiones.
+La versión disponible es una `alpha`: puede haber cambios entre versiones.

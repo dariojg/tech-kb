@@ -3,7 +3,7 @@
 Agente de programación y automatización de terminal, de código abierto y **independiente del proveedor de modelos**: se conecta a Claude, a ChatGPT, a Gemini o a un modelo local.
 
 - **Categoría:** Agentes
-- **Paquete:** `@opencode/cli` (versión probada: 2.6.7)
+- **Paquete:** `@opencode/cli` (2.6.7)
 - **Sitio:** https://opencode.ai
 
 ## Fuentes oficiales

@@ -1,24 +1,20 @@
 # Kokoro
 
-Modelo de síntesis de voz liviano, ejecutable en local.
+Modelo de síntesis de voz (texto a voz) pequeño, de pesos abiertos, que corre en tu máquina.
 
-- **Categoría:** Modelos e IA especializada
-- **Licencia:** _pendiente_
+- **Categoría:** Modelos
+- **Licencia de los pesos:** Apache 2.0
+- **Tamaño:** 82 millones de parámetros
 
 ## Fuentes oficiales
-- Repositorio: https://github.com/hexgrad/kokoro
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Ficha del modelo: https://huggingface.co/hexgrad/Kokoro-82M
+- Lista de voces: https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md
+- Empaquetado ONNX usado en el ejemplo: https://github.com/thewh1teagle/kokoro-onnx
 
 ## Qué es y para qué sirve
-_Pendiente._
+Convierte texto en voz sin enviar nada a la nube y sin costo por uso. Es la salida de voz de un sistema propio. Es el par de `modelos/whisper/`.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
-
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/sintetizar/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

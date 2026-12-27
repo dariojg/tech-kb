@@ -1,24 +1,19 @@
-# Telegram Bot API
+# Telegram (bots)
 
-API para crear bots en Telegram.
+Canal de mensajería con una API abierta para crear **bots**: programas que reciben y envían mensajes como si fueran una persona. Es la forma más simple de darle a tu sistema una interfaz que la gente ya tiene en el celular.
 
-- **Categoría:** Interfaces y canales
-- **Licencia:** _pendiente_
+- **Categoría:** Interfaces
 
 ## Fuentes oficiales
-- Documentación: https://core.telegram.org/bots
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Bot API: https://core.telegram.org/bots/api
+- Funciones de los bots (BotFather): https://core.telegram.org/bots/features
+- Nodo Telegram Trigger de n8n: https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.telegramtrigger/
+- Credenciales de Telegram en n8n: https://docs.n8n.io/integrations/builtin/credentials/telegram/
 
 ## Qué es y para qué sirve
-_Pendiente._
+Tu agente puede recibir una consigna por mensaje ("armame el resumen de la semana"), responder, pedir una aprobación con botones y enviar archivos, desde el teléfono y sin construir una app. Es el canal natural para la **persona en el medio**.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
-
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/bot-eco/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

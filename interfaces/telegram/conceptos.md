@@ -1,5 +1,28 @@
 # Conceptos de bots de Telegram
 
+## 0. El escenario
+Querés darle una orden a tu sistema desde el celular ("armame el resumen de la semana") y que te responda ahí mismo, o que te avise cuando algo requiere tu aprobación, con dos botones. No querés construir una aplicación móvil. Telegram ya está instalado en tu teléfono y ofrece una API abierta para **bots**: cuentas controladas por un programa. Es la interfaz más barata para sistemas con persona en el medio.
+
+## 0.1 Cómo funciona por dentro
+```text
+Vos (Telegram) ─► servidores de Telegram ─► [cola de novedades "updates"]
+                                                    │
+        ┌───────────────────────────────────────────┴──────────────────────┐
+  sondeo: tu programa pregunta                              webhook: Telegram llama
+  "getUpdates ¿hay algo?"                                   a tu URL HTTPS pública
+        └───────────────────────────────────────────┬──────────────────────┘
+                                                    ▼
+                                  tu programa procesa y responde con sendMessage
+```
+Tu bot nunca "está conectado" como una persona: **Telegram guarda las novedades y vos las recogés** (sondeo) o **Telegram te las empuja** (webhook). Eso explica casi todos los problemas: si tu programa está apagado, con sondeo las novedades esperan hasta 24 horas; con webhook se pierden o se reintentan.
+
+## 0.2 Un recorrido típico
+1. Hablás con BotFather, creás el bot y recibís el token.
+2. Le escribís al bot desde tu cuenta.
+3. Tu programa llama `getUpdates`, recibe tu mensaje (con el `chat.id` de la conversación).
+4. Responde con `sendMessage`, a veces con botones.
+5. Si apretás un botón, llega un `callback_query` y el programa lo contesta con `answerCallbackQuery`.
+
 ## 1. Un bot es una cuenta con un token
 Se crea hablando con **@BotFather** dentro de Telegram: `/newbot`, un nombre y un nombre de usuario que **termina en "bot"**. BotFather entrega un **token** con esta forma:
 ```text

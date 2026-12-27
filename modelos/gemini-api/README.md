@@ -23,6 +23,8 @@ Interfaz programática para los modelos de Google, con un **nivel gratuito**. Es
 Hace lo mismo que `../claude-api/`: recibe una conversación y devuelve texto, con herramientas y salida estructurada. Dos razones para tenerla en tu repertorio: el nivel gratuito, y que se puede usar con el mismo código que otros proveedores mediante la **ruta compatible con OpenAI**.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/cliente-compatible-openai/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/cliente-compatible-openai/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

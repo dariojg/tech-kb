@@ -13,5 +13,4 @@ Qué convierte a un modelo en un agente. El modelo solo predice texto; el **harn
 ## Cómo estudiar este tema
 1. `conceptos.md`.
 2. `ejemplos/mini_agente.py` (`python3 ejemplos/mini_agente.py`).
-3. `practica.md`.
-4. `problemas.md`.
+3. `problemas.md`.

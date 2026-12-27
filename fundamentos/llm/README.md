@@ -14,5 +14,4 @@ Abre la caja: qué hace realmente un modelo de lenguaje cuando le escribís, pas
 ## Cómo estudiar este tema
 1. `conceptos.md` (entender).
 2. `ejemplos/mini_modelo.py` (ver funcionando: `python3 ejemplos/mini_modelo.py`).
-3. `practica.md` (hacerlo vos y autoevaluarte).
-4. `problemas.md` (mitos y errores comunes).
+3. `problemas.md` (mitos y errores comunes).

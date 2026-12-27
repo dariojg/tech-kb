@@ -15,5 +15,4 @@ Cómo un modelo que solo produce texto logra "hacer cosas": pide una acción en 
 ## Cómo estudiar este tema
 1. `conceptos.md`.
 2. `ejemplos/tool_use_simulado.py` (`python3 ejemplos/tool_use_simulado.py`).
-3. `practica.md`.
-4. `problemas.md`.
+3. `problemas.md`.

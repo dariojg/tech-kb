@@ -12,5 +12,4 @@ El concepto que más afecta cómo usás un modelo en la práctica: qué ve en ca
 ## Cómo estudiar este tema
 1. `conceptos.md`.
 2. `ejemplos/simulador_contexto.py` (`python3 ejemplos/simulador_contexto.py`).
-3. `practica.md`.
-4. `problemas.md`.
+3. `problemas.md`.

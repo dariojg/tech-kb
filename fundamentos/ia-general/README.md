@@ -14,4 +14,3 @@ Qué se entiende por inteligencia artificial general, en qué se diferencia de l
 
 ## Cómo estudiar este tema
 1. `conceptos.md`.
-2. `practica.md`.

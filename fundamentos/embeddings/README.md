@@ -15,5 +15,4 @@ Cómo se convierte texto (o imágenes) en vectores donde **cercanía significa p
 ## Cómo estudiar este tema
 1. `conceptos.md`.
 2. `ejemplos/embeddings_juguete.py` (`python3 ejemplos/embeddings_juguete.py`).
-3. `practica.md`.
-4. `problemas.md`.
+3. `problemas.md`.

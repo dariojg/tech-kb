@@ -14,4 +14,3 @@ El prompt es lo único que controlás directamente. Este tema explica por qué f
 ## Cómo estudiar este tema
 1. `conceptos.md`.
 2. `ejemplos/armar_prompt.py` (`python3 ejemplos/armar_prompt.py`).
-3. `practica.md`.

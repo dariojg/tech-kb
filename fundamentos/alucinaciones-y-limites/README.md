@@ -14,4 +14,3 @@ Por qué un modelo inventa con aplomo, cómo detectarlo y reducirlo, y qué otra
 ## Cómo estudiar este tema
 1. `conceptos.md`.
 2. `ejemplos/chequeo_fundamentado.py` (`python3 ejemplos/chequeo_fundamentado.py`).
-3. `practica.md`.

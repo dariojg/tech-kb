@@ -12,4 +12,3 @@ El paso final de cada vuelta del modelo: de una lista de probabilidades a **una*
 ## Cómo estudiar este tema
 1. `conceptos.md`.
 2. `ejemplos/muestreo.py` (`python3 ejemplos/muestreo.py`).
-3. `practica.md`.

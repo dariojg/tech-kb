@@ -16,5 +16,4 @@ Las etapas por las que pasa un modelo (preentrenamiento, ajuste por instruccione
 ## Cómo estudiar este tema
 1. `conceptos.md`.
 2. `ejemplos/descenso_gradiente.py` (`python3 ejemplos/descenso_gradiente.py`).
-3. `practica.md`.
-4. `problemas.md`.
+3. `problemas.md`.

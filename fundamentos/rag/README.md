@@ -12,5 +12,4 @@
 ## Cómo estudiar este tema
 1. `conceptos.md`.
 2. `ejemplos/rag_minimo.py` (`python3 ejemplos/rag_minimo.py`).
-3. `practica.md`.
-4. `problemas.md`.
+3. `problemas.md`.

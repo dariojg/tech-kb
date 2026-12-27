@@ -13,5 +13,4 @@ Punto de partida de toda la base de conocimiento. Ubica cada concepto en un mapa
 
 ## Cómo estudiar este tema
 1. `conceptos.md`: el mapa y las ideas.
-2. `practica.md`: ejercicios de clasificación y autoevaluación.
-3. Siguiente tema: `../redes-neuronales/`.
+2. Siguiente tema: `../redes-neuronales/`.

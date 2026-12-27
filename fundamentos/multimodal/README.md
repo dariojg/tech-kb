@@ -14,5 +14,4 @@ Cómo un modelo trabaja con algo que no es texto. Cubre cómo se representan im�
 ## Cómo estudiar este tema
 1. `conceptos.md`.
 2. `ejemplos/imagen_como_numeros.py` (`python3 ejemplos/imagen_como_numeros.py`).
-3. `practica.md`.
-4. `problemas.md`.
+3. `problemas.md`.

@@ -14,5 +14,4 @@ El ladrillo con el que están hechos los modelos de IA actuales: qué es una neu
 ## Cómo estudiar este tema
 1. `conceptos.md`.
 2. `ejemplos/red_xor.py` (`python3 ejemplos/red_xor.py`).
-3. `practica.md`.
-4. `problemas.md`.
+3. `problemas.md`.

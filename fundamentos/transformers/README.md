@@ -15,5 +15,4 @@ Cómo está construido por dentro un transformer: la autoatención en detalle, l
 ## Cómo estudiar este tema
 1. `conceptos.md`.
 2. `ejemplos/atencion.py` (`python3 ejemplos/atencion.py`).
-3. `practica.md`.
-4. `problemas.md`.
+3. `problemas.md`.

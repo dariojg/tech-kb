@@ -14,5 +14,4 @@ Qué es un token, cómo se construye el vocabulario de un modelo y por qué eso 
 ## Cómo estudiar este tema
 1. `conceptos.md`.
 2. `ejemplos/bpe_juguete.py` (`python3 ejemplos/bpe_juguete.py`).
-3. `practica.md`.
-4. `referencia.md` (medir tokens) y `problemas.md` (trampas).
+3. `referencia.md` (medir tokens) y `problemas.md` (trampas).

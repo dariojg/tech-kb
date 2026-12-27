@@ -1,24 +1,16 @@
 # GitHub
 
-Alojamiento de repositorios Git y colaboración.
+Servicio que aloja repositorios Git y agrega colaboración: ramas, pull requests, issues y automatización (Actions). Para tu sistema es el lugar donde **viven y se versionan** tus flujos, skills, MCP y configuraciones, y donde se comparten.
 
-- **Categoría:** Conocimiento y colaboración
-- **Licencia:** _pendiente_
+- **Categoría:** Conocimiento
 
 ## Fuentes oficiales
 - Documentación: https://docs.github.com
-- Changelog / releases: _pendiente_
+- Conectarse por SSH: https://docs.github.com/authentication/connecting-to-github-with-ssh
+- Tokens de acceso personal: https://docs.github.com/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+- GitHub Actions: https://docs.github.com/actions
 
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
-
-## Qué es y para qué sirve
-_Pendiente._
-
-## Alternativas y cuándo conviene cada una
-_Pendiente._
-
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/flujo-local/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

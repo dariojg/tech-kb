@@ -1,0 +1,12 @@
+flowchart LR
+  A(["Texto<br/>«Hola mundo»"]) -->|"tokenizador"| B["Tokens<br/>«Hola» · « mundo»"]
+  B -->|"vocabulario"| C["Números (IDs)<br/>9906 · 1917"]
+  C --> D(["Modelo"])
+  D --> E["IDs de la respuesta"]
+  E -->|"vocabulario<br/>al revés"| F(["Texto de la respuesta"])
+  classDef t fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  classDef c fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef m fill:#fff4d6,stroke:#c58b00,color:#12202e
+  class A,F t
+  class B,C,E c
+  class D m

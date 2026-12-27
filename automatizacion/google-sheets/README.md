@@ -1,24 +1,21 @@
-# Google Sheets (API)
+# Google Sheets en n8n
 
-Hojas de cálculo accesibles por API, usadas como registro de datos.
+Leer y escribir hojas de cálculo de Google desde un flujo de n8n. Es la forma más simple de dar a un sistema **memoria visible y editable por una persona**: un registro, una lista de pedidos, los resultados de una evaluación.
 
 - **Categoría:** Automatización
-- **Licencia:** _pendiente_
+- **Nodo:** Google Sheets (`n8n-nodes-base.googleSheets`)
 
 ## Fuentes oficiales
-- Documentación: https://developers.google.com/workspace/sheets
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Nodo Google Sheets: https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/
+- Operaciones sobre hojas: https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/sheet-operations/
+- Credenciales de Google: https://docs.n8n.io/integrations/builtin/credentials/google/
+- OAuth2 de un solo servicio: https://docs.n8n.io/integrations/builtin/credentials/google/oauth-single-service/
+- Cuenta de servicio: https://docs.n8n.io/integrations/builtin/credentials/google/service-account/
 
 ## Qué es y para qué sirve
-_Pendiente._
+Una hoja es una base de datos que cualquiera sabe editar. Para un sistema con persona en el medio es ideal: el flujo agrega filas y la persona corrige, aprueba o comenta en la misma hoja.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
-
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/registro-de-pedidos/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

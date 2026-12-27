@@ -1,0 +1,49 @@
+{
+  "id": "sheetsRegistro001",
+  "name": "Registro de pedidos en Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Pedido",
+        "formFields": { "values": [
+          { "fieldLabel": "nombre", "requiredField": true },
+          { "fieldLabel": "cantidad", "fieldType": "number", "requiredField": true }
+        ] },
+        "options": { "path": "pedido-hoja" }
+      },
+      "id": "s0000000-0001-4000-8000-000000000001",
+      "name": "Formulario",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [0, 0],
+      "webhookId": "pedido-hoja-0001"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "mode": "id", "value": "REEMPLAZAR_POR_EL_ID_DE_TU_HOJA" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "pedidos" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nombre": "={{ $json.nombre }}",
+            "cantidad": "={{ $json.cantidad }}",
+            "fecha": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "s0000000-0002-4000-8000-000000000002",
+      "name": "Agregar fila",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [220, 0]
+    }
+  ],
+  "connections": {
+    "Formulario": { "main": [[{ "node": "Agregar fila", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

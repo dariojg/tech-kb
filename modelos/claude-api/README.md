@@ -22,6 +22,8 @@ Es lo que está debajo de cualquier agente: una llamada HTTP que recibe mensajes
 **No es lo mismo que la suscripción.** La suscripción a Claude (y a Claude Code) y la API son productos distintos, con facturación distinta. Un flujo de n8n que llama a la API consume crédito de API aunque tengas suscripción. Ver `agentes/claude-code/problemas.md`.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/bucle-de-herramientas/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/bucle-de-herramientas/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

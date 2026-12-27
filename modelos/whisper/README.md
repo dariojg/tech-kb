@@ -13,6 +13,8 @@ Modelo de reconocimiento de voz de código abierto: convierte audio en texto, en
 Transcribe reuniones, entrevistas, notas de voz. Corre **en tu máquina**: el audio no sale de ahí, a diferencia de un servicio en la nube. Con `modelos/kokoro/` (texto a voz) completa la entrada y salida de voz de un sistema.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/transcribir/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/transcribir/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

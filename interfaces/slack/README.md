@@ -4,11 +4,9 @@ API para crear apps y bots en Slack.
 
 - **Categoría:** Interfaces y canales
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Documentación: https://api.slack.com  _(consultado: pendiente)_
+- Documentación: https://api.slack.com
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

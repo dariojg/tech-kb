@@ -4,11 +4,8 @@ Agente de programación de Anthropic para la terminal (también disponible en ID
 
 - **Categoría:** Agentes y código
 - **Licencia:** software propietario de Anthropic _(verificar términos exactos)_
-- **Versión probada:** ninguna todavía
-- **Estado:** leído en la documentación oficial (2026-12-27); **nada probado por mí**. Ver "Estado de verificación".
 
 ## Fuentes oficiales
-Abiertas y leídas el 2026-12-27: how-claude-code-works, features-overview, cli-reference, headless, memory, settings, permissions, hooks y skills. Solo vistas en resultados de búsqueda (sin abrir): llms.txt, overview, setup, changelog y la página de soporte de facturación.
 - Documentación (índice): https://code.claude.com/docs/llms.txt
 - Visión general: https://code.claude.com/docs/en/overview
 - Cómo funciona: https://code.claude.com/docs/en/how-claude-code-works
@@ -35,20 +32,13 @@ Se vuelve realmente útil cuando lo configurás: CLAUDE.md (reglas), skills (pro
 1. `conceptos.md`: el modelo mental. Leelo primero.
 2. `referencia.md`: instalación, flags, rutas y formatos para tener a mano.
 3. `problemas.md`: trampas y límites. Importante antes de automatizar.
-4. `ejemplos/`: cuatro ejemplos chicos (hook, skill, permisos, `-p` estructurado).
+4. `ejemplos/`: cuatro ejemplos con escenario, explicación paso a paso y variaciones (hook, skill, permisos, `-p` estructurado).
+5. `practica.md`: ejercicios en orden y preguntas de autoevaluación para comprobar que lo entendiste.
 
 ## Alternativas y cuándo conviene cada una
 - **opencode** (`../opencode/`): agente de terminal abierto, agnóstico del proveedor del modelo; sirve cuando querés usar un modelo gratuito o local.
 - Los demás agentes de terminal existen pero no los analicé todavía.
 
-## Estado de verificación
-| Parte | Estado |
-|---|---|
-| Conceptos, referencia, problemas | leído en la doc oficial; algunas secciones vía resumen (marcadas) |
-| Ejemplo hook `no-rm.sh` | probado a mano con entradas simuladas; **no** dentro de una sesión real |
-| Ejemplos skill, permisos, `-p` | escritos según la doc; **no probados** |
-| `claude -p` desde n8n | sin probar |
-
 ## Contenido de esta carpeta
-- `conceptos.md`, `referencia.md`, `problemas.md`
+- `conceptos.md`, `referencia.md`, `problemas.md`, `practica.md`
 - `ejemplos/hook-bloquear-rm/`, `ejemplos/skill-resumen-diff/`, `ejemplos/settings-permisos/`, `ejemplos/headless-json/`

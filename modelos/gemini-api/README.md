@@ -4,11 +4,9 @@ API de modelos de Google, con nivel gratuito.
 
 - **Categoría:** Modelos e IA especializada
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Documentación: https://ai.google.dev/gemini-api/docs  _(consultado: pendiente)_
+- Documentación: https://ai.google.dev/gemini-api/docs
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

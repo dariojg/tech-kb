@@ -4,12 +4,10 @@ Protocolo para que agentes de distintos proveedores colaboren entre sí.
 
 - **Categoría:** Protocolos (MCP, A2A)
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Sitio: https://a2a-protocol.org  _(consultado: pendiente)_
-- Repositorio: https://github.com/a2aproject/A2A  _(consultado: pendiente)_
+- Sitio: https://a2a-protocol.org
+- Repositorio: https://github.com/a2aproject/A2A
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

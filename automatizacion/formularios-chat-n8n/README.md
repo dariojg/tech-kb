@@ -4,11 +4,9 @@ Disparadores de n8n que exponen un formulario o un chat a otra persona.
 
 - **Categoría:** Automatización
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Documentación: https://docs.n8n.io  _(consultado: pendiente)_
+- Documentación: https://docs.n8n.io
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

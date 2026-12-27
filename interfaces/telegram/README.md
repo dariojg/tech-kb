@@ -4,11 +4,9 @@ API para crear bots en Telegram.
 
 - **Categoría:** Interfaces y canales
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Documentación: https://core.telegram.org/bots  _(consultado: pendiente)_
+- Documentación: https://core.telegram.org/bots
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

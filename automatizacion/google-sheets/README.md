@@ -4,11 +4,9 @@ Hojas de cálculo accesibles por API, usadas como registro de datos.
 
 - **Categoría:** Automatización
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Documentación: https://developers.google.com/workspace/sheets  _(consultado: pendiente)_
+- Documentación: https://developers.google.com/workspace/sheets
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

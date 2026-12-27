@@ -4,12 +4,10 @@ Plataforma de automatización de flujos con nodos, ejecutable en local.
 
 - **Categoría:** Automatización
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Documentación: https://docs.n8n.io  _(consultado: pendiente)_
-- Repositorio: https://github.com/n8n-io/n8n  _(consultado: pendiente)_
+- Documentación: https://docs.n8n.io
+- Repositorio: https://github.com/n8n-io/n8n
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

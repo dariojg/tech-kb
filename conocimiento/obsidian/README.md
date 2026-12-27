@@ -4,12 +4,10 @@ Editor de notas en Markdown con enlaces entre notas.
 
 - **Categoría:** Conocimiento y colaboración
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Sitio: https://obsidian.md  _(consultado: pendiente)_
-- Ayuda: https://help.obsidian.md  _(consultado: pendiente)_
+- Sitio: https://obsidian.md
+- Ayuda: https://help.obsidian.md
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

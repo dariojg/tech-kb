@@ -4,11 +4,9 @@ API de modelos de Anthropic (incluye Haiku).
 
 - **Categoría:** Modelos e IA especializada
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Documentación: https://docs.claude.com  _(consultado: pendiente)_
+- Documentación: https://docs.claude.com
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

@@ -1,3 +1,3 @@
 # Conceptos
 
-_Pendiente. Cada afirmación importante lleva su fuente y se marca como (doc) si viene de la documentación oficial o (probado) si la verifiqué yo, con versión y fecha._
+_Pendiente. Cada afirmación importante lleva su fuente y distingue lo que viene de la documentación oficial de lo que verifiqué yo (con versión)._

@@ -4,12 +4,10 @@ Formas portables de darle instrucciones y capacidades a un agente.
 
 - **Categoría:** Agentes y código
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- AGENTS.md: https://agents.md  _(consultado: pendiente)_
-- Skills (Claude): https://docs.claude.com/en/docs/claude-code/skills  _(consultado: pendiente)_
+- AGENTS.md: https://agents.md
+- Skills (Claude): https://docs.claude.com/en/docs/claude-code/skills
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

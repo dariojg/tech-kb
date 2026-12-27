@@ -4,12 +4,10 @@ Ejecuta modelos de lenguaje en local.
 
 - **Categoría:** Modelos e IA especializada
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Sitio: https://ollama.com  _(consultado: pendiente)_
-- Repositorio: https://github.com/ollama/ollama  _(consultado: pendiente)_
+- Sitio: https://ollama.com
+- Repositorio: https://github.com/ollama/ollama
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

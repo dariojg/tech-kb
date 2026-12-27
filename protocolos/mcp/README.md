@@ -4,11 +4,9 @@ Protocolo para que un agente use herramientas, recursos y prompts externos.
 
 - **Categoría:** Protocolos (MCP, A2A)
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Sitio y especificación: https://modelcontextprotocol.io  _(consultado: pendiente)_
+- Sitio y especificación: https://modelcontextprotocol.io
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

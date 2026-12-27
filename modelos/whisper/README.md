@@ -4,11 +4,9 @@ Modelo de transcripción de voz a texto, ejecutable en local.
 
 - **Categoría:** Modelos e IA especializada
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Repositorio: https://github.com/openai/whisper  _(consultado: pendiente)_
+- Repositorio: https://github.com/openai/whisper
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

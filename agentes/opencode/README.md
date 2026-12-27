@@ -4,12 +4,10 @@ Agente de programación open source, agnóstico de proveedor de modelo.
 
 - **Categoría:** Agentes y código
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Sitio: https://opencode.ai  _(consultado: pendiente)_
-- Documentación: https://opencode.ai/docs  _(consultado: pendiente)_
+- Sitio: https://opencode.ai
+- Documentación: https://opencode.ai/docs
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

@@ -4,11 +4,9 @@ Extensión de MCP para devolver interfaces interactivas.
 
 - **Categoría:** Protocolos (MCP, A2A)
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Sitio: https://modelcontextprotocol.io  _(consultado: pendiente)_
+- Sitio: https://modelcontextprotocol.io
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

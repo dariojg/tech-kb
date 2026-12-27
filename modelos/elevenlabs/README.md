@@ -4,11 +4,9 @@ Servicio de síntesis y clonación de voz.
 
 - **Categoría:** Modelos e IA especializada
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Documentación: https://elevenlabs.io/docs  _(consultado: pendiente)_
+- Documentación: https://elevenlabs.io/docs
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

@@ -4,11 +4,9 @@ Herramienta para probar agentes A2A y sus Agent Cards.
 
 - **Categoría:** Protocolos (MCP, A2A)
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Repositorio: https://github.com/a2aproject/a2a-inspector  _(consultado: pendiente)_
+- Repositorio: https://github.com/a2aproject/a2a-inspector
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

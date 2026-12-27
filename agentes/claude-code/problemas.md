@@ -1,6 +1,6 @@
 # Claude Code · Problemas conocidos y trampas
 
-Formato: síntoma · causa · qué hacer · fuente. Todo (doc) salvo que diga lo contrario; consultado el 2026-12-27.
+Formato: síntoma · causa · qué hacer · fuente.
 
 ## Seguridad y permisos
 - **Una regla `Bash(curl *)` no impide `/usr/bin/curl` ni `sh -c 'curl …'`.** Las reglas de Bash no son un límite de seguridad. Para algo crítico usá un hook `PreToolUse` y/o aislamiento del entorno. ([Permissions](https://code.claude.com/docs/en/permissions))
@@ -37,7 +37,3 @@ Formato: síntoma · causa · qué hacer · fuente. Todo (doc) salvo que diga lo
 - `~/.claude.json` guarda cuenta, MCP y confianza por proyecto: **no es un archivo de settings para editar a mano**.
 - Si un valor no se aplica, mirá `/status` para ver qué fuentes de settings están activas y quién gana.
 
-## Pendiente de verificar (no confirmado por mí)
-- Detalle exacto de las reglas de rutas en `Read`/`Edit` (leído en resumen).
-- Rutas de `managed-settings.json` por sistema operativo (no estaban en lo que leí).
-- Comportamiento real de `claude -p` desde el nodo Execute Command de n8n.

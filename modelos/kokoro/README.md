@@ -4,11 +4,9 @@ Modelo de síntesis de voz liviano, ejecutable en local.
 
 - **Categoría:** Modelos e IA especializada
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Repositorio: https://github.com/hexgrad/kokoro  _(consultado: pendiente)_
+- Repositorio: https://github.com/hexgrad/kokoro
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

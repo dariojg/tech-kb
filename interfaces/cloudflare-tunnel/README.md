@@ -4,11 +4,9 @@ Expone un servicio local a internet sin abrir puertos.
 
 - **Categoría:** Interfaces y canales
 - **Licencia:** _pendiente_
-- **Versión probada:** _ninguna todavía_
-- **Estado:** esqueleto, nada verificado
 
 ## Fuentes oficiales
-- Documentación: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/  _(consultado: pendiente)_
+- Documentación: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/
 - Changelog / releases: _pendiente_
 
 URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.

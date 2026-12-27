@@ -1,8 +1,8 @@
 # Claude Code · Referencia
 
-Fuente: documentación oficial en code.claude.com, consultada el 2026-12-27. **(doc)** = leído en la doc; **(resumen)** = lo leí a través de un resumen, conviene confirmar en la página. Nada está probado por mí todavía. Las versiones cambian rápido: verificá con `claude --version`.
+Fuente: documentación oficial en code.claude.com. Las versiones cambian rápido: verificá con `claude --version`.
 
-## Instalación (doc: [Setup](https://code.claude.com/docs/en/setup))
+## Instalación ([Setup](https://code.claude.com/docs/en/setup))
 ```bash
 # macOS, Linux, WSL (instalador nativo, recomendado)
 curl -fsSL https://claude.ai/install.sh | bash
@@ -17,7 +17,7 @@ brew install --cask claude-code
 - Se actualiza solo en segundo plano. Fijar versión: `bash -s 2.1.89` (ejemplo de la doc).
 - Hay paquetes apt/dnf/apk. En Alpine hay que instalar dependencias extra.
 
-## Comandos principales (doc: [CLI reference](https://code.claude.com/docs/en/cli-reference))
+## Comandos principales ([CLI reference](https://code.claude.com/docs/en/cli-reference))
 | Comando | Qué hace |
 |---|---|
 | `claude` | sesión interactiva |
@@ -32,7 +32,7 @@ brew install --cask claude-code
 | `claude mcp add\|login\|logout` | administrar servidores MCP |
 | `claude plugin`, `claude agents` | plugins y agentes |
 
-## Flags clave de `-p` / modo headless (doc)
+## Flags clave de `-p` / modo headless
 | Flag | Efecto |
 |---|---|
 | `--output-format` | `text` (default), `json`, `stream-json` |
@@ -62,7 +62,7 @@ brew install --cask claude-code
 
 **`--dangerously-skip-permissions`** equivale a `--permission-mode bypassPermissions`. Evitalo salvo en entornos aislados.
 
-### Cómo funciona `-p` (doc: [Headless](https://code.claude.com/docs/en/headless))
+### Cómo funciona `-p` ([Headless](https://code.claude.com/docs/en/headless))
 - El prompt puede venir por argumento o por stdin: `cat error.txt | claude -p 'explicá la causa' > salida.txt` (stdin tope 10 MB).
 - Salida `json`: un objeto con `result`, `session_id`, `is_error`, `subtype`, `total_cost_usd` y `structured_output` (si usaste `--json-schema`). **Revisá `is_error` antes de usar `result`.**
 - `stream-json`: JSON por línea (eventos `system/init`, `system/api_retry`, `result`, …).
@@ -74,13 +74,13 @@ brew install --cask claude-code
 - Los comandos de barra funcionan si el prompt empieza con `/nombre-de-skill`; los exclusivos de terminal (`/login`) no.
 - Códigos de salida: 0 éxito, distinto de 0 falla. Algunas fallas dentro de la corrida (por ej. falta de autenticación) se imprimen como resultado en stdout.
 
-### Permisos en headless (doc)
+### Permisos en headless
 - `--allowedTools "Bash(git commit *)"`: el espacio antes de `*` importa (no matchea `git commit-tree`).
 - En modo Manual con `-p`, todo lo que necesite aprobación se **deniega**, salvo que un hook `PermissionRequest` o `--permission-prompt-tool` lo apruebe.
 - `acceptEdits` aprueba ediciones y comandos simples de archivos; el resto del shell y la red siguen necesitando una regla `allow`.
 - Para corridas sin supervisión: `--permission-mode auto` + `--permission-prompts none`.
 
-## CLAUDE.md (doc: [Memory](https://code.claude.com/docs/en/memory))
+## CLAUDE.md ([Memory](https://code.claude.com/docs/en/memory))
 | Ámbito | Ruta |
 |---|---|
 | Gestionado | Linux/WSL `/etc/claude-code/CLAUDE.md`; macOS `/Library/Application Support/ClaudeCode/CLAUDE.md` |
@@ -94,9 +94,9 @@ brew install --cask claude-code
 - **Imports:** `@ruta/al/archivo` (relativa al archivo que importa). Recursivo hasta 4 niveles. Se ignoran dentro de bloques de código.
 - **`.claude/rules/*.md`:** se cargan al inicio con la misma prioridad que `.claude/CLAUDE.md`. Con frontmatter `paths:` solo cuando se tocan archivos que coinciden.
 - **AGENTS.md:** por defecto Claude lo lee **solo si no existe ningún CLAUDE.md**. Para tener ambos, poné `@AGENTS.md` al principio de tu `CLAUDE.md` (o un symlink, con la salvedad de que Edit/Write no escriben a través del link). Requiere v2.1.277+.
-- **Memoria automática:** tipos `user`, `feedback`, `project`, `reference`; índice en `MEMORY.md` (se cargan las primeras 200 líneas o 25 KB). Se administra con `/memory`. (parte en resumen)
+- **Memoria automática:** tipos `user`, `feedback`, `project`, `reference`; índice en `MEMORY.md` (se cargan las primeras 200 líneas o 25 KB). Se administra con `/memory`.
 
-## Settings (doc: [Settings](https://code.claude.com/docs/en/settings))
+## Settings ([Settings](https://code.claude.com/docs/en/settings))
 | Ámbito | Archivo |
 |---|---|
 | Usuario | `~/.claude/settings.json` |
@@ -109,15 +109,15 @@ brew install --cask claude-code
 - JSON estricto (sin comentarios ni comas finales). Se recarga al cambiar el archivo.
 - `/status` muestra las fuentes de settings en uso. `$schema`: `https://json.schemastore.org/claude-code-settings.json`.
 
-## Permisos (doc: [Permissions](https://code.claude.com/docs/en/permissions))
+## Permisos ([Permissions](https://code.claude.com/docs/en/permissions))
 - Formato: `Herramienta` o `Herramienta(especificador)`. Nombre solo = todos los usos.
 - **Orden de evaluación: deny → ask → allow. Gana la primera coincidencia.** Un deny amplio pisa un allow más específico.
 - Ejemplos: `Bash(npm run *)`, `Read(./.env)`, `WebFetch(domain:example.com)`, `mcp__servidor__herramienta`, `mcp__servidor__*`.
 - `Bash(ls *)` matchea `ls` pero no `lsof`; `Bash(ls*)` matchea ambos.
-- Rutas en Read/Edit (resumen): `//ruta` absoluta, `~/ruta` home, `ruta` relativa al directorio actual.
+- Rutas en Read/Edit: `//ruta` absoluta, `~/ruta` home, `ruta` relativa al directorio actual.
 - Otras claves: `defaultMode`, `permissions.additionalDirectories`.
 
-## Hooks (doc: [Hooks](https://code.claude.com/docs/en/hooks))
+## Hooks ([Hooks](https://code.claude.com/docs/en/hooks))
 - Se configuran en cualquier archivo de settings, en `hooks/hooks.json` de un plugin, o en el frontmatter de una skill/subagente. Se combinan entre niveles.
 - Estructura: `hooks` → evento → lista de grupos con `matcher` → lista de handlers.
 - Tipos de handler: `command`, `http`, `mcp_tool`, `prompt`, `agent`.
@@ -129,7 +129,7 @@ brew install --cask claude-code
 - **Salida JSON:** `continue`, `stopReason`, `systemMessage`, `decision`/`reason`; en `PreToolUse`, `permissionDecision` = `allow`/`deny`/`ask`/`defer`.
 - Ejemplo completo en `ejemplos/hook-bloquear-rm/`.
 
-## Skills (doc: [Skills](https://code.claude.com/docs/en/skills))
+## Skills ([Skills](https://code.claude.com/docs/en/skills))
 | Ámbito | Ruta |
 |---|---|
 | Personal | `~/.claude/skills/<nombre>/SKILL.md` |

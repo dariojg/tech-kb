@@ -1,5 +1,27 @@
 # Conceptos de formularios y chat en n8n
 
+## 0. El escenario
+Hiciste un flujo que calcula un pedido y lo registra. Pero lo único que lo activa es que vos aprietes un botón. Para que sea útil, **otra persona** tiene que poder usarlo: un cliente completa un pedido, una compañera le habla al asistente. Podrías construir una página web y una ventana de chat; en cambio, n8n las genera por vos con dos nodos disparadores que traen la interfaz incluida.
+
+## 0.1 Cómo funciona por dentro
+```text
+persona ─► página que n8n sirve (/form/pedido  ó  /webhook/<id>/chat)
+              │  la persona envía los datos
+              ▼
+        n8n arranca una ejecución con esos datos como primer item
+              │  nodos...
+              ▼
+        respuesta: "gracias" al enviar (formulario)  ó  el campo "output" del último nodo (chat)
+```
+Por dentro, ambos son **webhooks**: direcciones HTTP que esperan una llamada (ver `../n8n/conceptos.md`). La diferencia es que n8n les agrega una página web (el formulario) o un protocolo de conversación (el chat), de modo que no tengas que escribir ninguno de los dos. Por eso heredan lo mismo que el Webhook: URL de prueba y de producción, y la necesidad de publicar el flujo.
+
+## 0.2 Un recorrido típico
+1. Importás y publicás `formulario-pedido.json`.
+2. Abrís `http://localhost:5688/form/pedido` en el navegador y completás nombre y cantidad.
+3. n8n arranca una ejecución: un nodo calcula el total y otro registra `Ana;3;4500`.
+4. Lo mismo desde la terminal con `curl`, para ver qué viaja realmente.
+5. Importás y publicás el chat de eco y le hablás: la respuesta es el campo `output` del último nodo.
+
 ## 1. Un disparador que además tiene cara
 Un Webhook espera que un programa lo llame. Estos dos nodos son webhooks con una **interfaz incluida**:
 - **Form Trigger:** genera una página con los campos que definas; al enviarla, arranca el flujo con los datos.

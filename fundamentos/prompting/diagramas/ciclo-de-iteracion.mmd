@@ -1,0 +1,7 @@
+flowchart LR
+  A["<b>1. Escribir</b><br/>una primera versión"] --> B["<b>2. Probar</b><br/>con varios casos,<br/>incluidos los difíciles"] --> C["<b>3. Mirar dónde falla</b><br/>y agregar la pieza que<br/>lo evita: regla o ejemplo"] --> D["<b>4. Guardar</b><br/>la versión que funciona"]
+  D -. "repetir" .-> B
+  classDef c fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef k fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  class A,B,C c
+  class D k

@@ -16,6 +16,8 @@ Resuelve lo que los modelos locales (`modelos/kokoro/`, `modelos/whisper/`) hace
 Para tu sistema es también el caso típico de un **MCP puente**: una IA especializada, hecha por otro, expuesta como herramienta para que tus agentes la usen.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/voz-con-api/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/voz-con-api/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

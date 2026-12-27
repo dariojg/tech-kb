@@ -84,9 +84,13 @@ En n8n, el nodo **Execute Command** corre el comando en tu máquina. Ponés el `
 3. Poné `--max-turns` o `--max-budget-usd` como tope para que un error no gaste de más.
 
 ## Para scripts reproducibles: `--bare`
-`--bare` hace que Claude arranque **sin** leer hooks, skills, MCP ni CLAUDE.md del directorio. Es más rápido y el resultado no depende de la configuración de cada máquina. La contra: en ese modo **no usa el login de tu suscripción** y necesita `ANTHROPIC_API_KEY`. Detalle en `../../problemas.md`.
+`--bare` hace que Claude arranque **sin** leer hooks, skills, MCP ni CLAUDE.md del directorio. Es más rápido y el resultado no depende de la configuración de cada máquina. La contra: en ese modo **no usa el login de tu suscripción** y necesita `ANTHROPIC_API_KEY`. Detalle en los problemas conocidos de *Claude Code*.
 
 ## Qué aprendiste con este ejemplo
 `-p` convierte a Claude Code en **un comando**; `--json-schema` convierte su respuesta en **un dato con forma garantizada**; y `is_error` es lo primero que se revisa. Con eso, un agente pasa de ser un chat a ser **una pieza de un sistema**.
 
-Basado en: [Headless](https://code.claude.com/docs/en/headless) y [CLI reference](https://code.claude.com/docs/en/cli-reference). Concepto completo en `../../conceptos.md`, sección 11.
+Basado en: [Headless](https://code.claude.com/docs/en/headless) y [CLI reference](https://code.claude.com/docs/en/cli-reference). Concepto completo en los conceptos de *Claude Code*, sección 11.
+
+## Ver también
+- [Los problemas conocidos de Claude Code](../../problemas.md)
+- [Los conceptos de Claude Code](../../conceptos.md)

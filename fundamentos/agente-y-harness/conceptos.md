@@ -27,8 +27,8 @@ El modelo **por sí solo** no puede tocar nada, no recuerda, y responde una sola
                                   MODELO
 ```
 
-1. **Armar el contexto.** El modelo no tiene memoria (`../contexto/`): el harness decide qué texto le muestra en cada vuelta (instrucciones, historial, archivos, resultados) y lo recorta o resume cuando se llena.
-2. **Ofrecer herramientas.** Describe al modelo qué puede pedir (`../tool-use/`).
+1. **Armar el contexto.** El modelo no tiene memoria (*Contexto*): el harness decide qué texto le muestra en cada vuelta (instrucciones, historial, archivos, resultados) y lo recorta o resume cuando se llena.
+2. **Ofrecer herramientas.** Describe al modelo qué puede pedir (*Uso de herramientas (tool use)*).
 3. **Ejecutar.** Cuando el modelo pide una herramienta, el harness la corre de verdad.
 4. **Aplicar permisos.** Decide qué se ejecuta solo, qué requiere aprobación y qué se bloquea. **El modelo no puede saltearse esto**, porque no es él quien ejecuta.
 5. **Repetir el bucle.** Devuelve el resultado al modelo y vuelve a empezar hasta que el modelo responde sin pedir más herramientas, o se alcanza un límite.
@@ -77,12 +77,12 @@ El "modelo" del ejemplo es falso (reglas fijas), pero el harness es real: **pidi
 | **Límites** | máximo de pasos, tiempo, costo | evitar bucles y gastos |
 | **Registro** | qué se pidió y qué se hizo | auditar y depurar |
 
-En `../../agentes/claude-code/conceptos.md` cada una de estas piezas aparece con configuración real: permisos, hooks, skills, subagentes, CLAUDE.md y modo no interactivo.
+En los conceptos de *Claude Code* cada una de estas piezas aparece con configuración real: permisos, hooks, skills, subagentes, CLAUDE.md y modo no interactivo.
 
 ## 5. Por qué el harness pesa tanto
 El **mismo modelo** puede rendir de forma muy distinta según el harness:
 - Si el harness **le muestra mal el contexto** (archivos equivocados, historial recortado sin criterio), el modelo razona sobre información pobre.
-- Si **sus descripciones de herramientas son ambiguas**, las usa mal (`../tool-use/`).
+- Si **sus descripciones de herramientas son ambiguas**, las usa mal (*Uso de herramientas (tool use)*).
 - Si **no verifica los resultados**, errores chicos se acumulan.
 - Si **no tiene límites**, puede dar vueltas sin fin y gastar.
 
@@ -123,4 +123,11 @@ Patrones frecuentes de flujo: encadenar pasos; enrutar según el tipo de pedido;
 5. **Probá primero la solución más simple:** flujo antes que agente.
 
 ## Para seguir
-Para ver un harness real y configurable: `../../agentes/claude-code/`. Para el debate sobre hasta dónde pueden llegar estos sistemas: `../ia-general/`.
+Para ver un harness real y configurable: *Claude Code*. Para el debate sobre hasta dónde pueden llegar estos sistemas: *IA general (AGI)*.
+
+## Ver también
+- [Contexto](../contexto/README.md)
+- [Uso de herramientas (tool use)](../tool-use/README.md)
+- [Los conceptos de Claude Code](../../agentes/claude-code/conceptos.md)
+- [Claude Code](../../agentes/claude-code/README.md)
+- [IA general (AGI)](../ia-general/README.md)

@@ -1,7 +1,7 @@
 # Inspeccionar el agente de resumen
 
 ## Escenario
-Tenés el agente de `protocolos/a2a/ejemplos/agente-resumen/` y querés comprobar su tarjeta y su comportamiento antes de conectarlo a otro agente.
+Tenés el agente de el ejemplo «agente-resumen» de *A2A (Agent2Agent)* y querés comprobar su tarjeta y su comportamiento antes de conectarlo a otro agente.
 
 ## Pasos
 ```bash
@@ -27,3 +27,6 @@ Abrí esa URL completa en el navegador.
 - Editá la petición en la pestaña de tráfico y cambiá el método a `message/send`: verás `Method not found`.
 - Detené el agente y observá cómo informa el error de conexión.
 - Probá con `--a2a-version 0.3` contra un agente de esa versión.
+
+## Ver también
+- [El ejemplo «agente-resumen» de A2A (Agent2Agent)](../../../a2a/ejemplos/agente-resumen/README.md)

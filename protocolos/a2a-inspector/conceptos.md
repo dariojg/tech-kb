@@ -1,7 +1,7 @@
 # Conceptos del A2A Inspector
 
 ## 1. El problema que resuelve
-Construiste un agente que resume documentos y lo publicaste para que otros agentes lo usen (ver `../a2a/`). Un compañero lo prueba desde su sistema y no funciona. ¿Falla tu agente? ¿Falla el cliente de tu compañero? ¿Está mal la tarjeta? ¿Hablan versiones distintas del protocolo? Sin una herramienta que muestre **qué se dijeron realmente**, es adivinar.
+Construiste un agente que resume documentos y lo publicaste para que otros agentes lo usen (ver *A2A (Agent2Agent)*). Un compañero lo prueba desde su sistema y no funciona. ¿Falla tu agente? ¿Falla el cliente de tu compañero? ¿Está mal la tarjeta? ¿Hablan versiones distintas del protocolo? Sin una herramienta que muestre **qué se dijeron realmente**, es adivinar.
 
 El A2A Inspector es un **cliente de prueba con ventanas a todo lo que pasa**. Hace de agente cliente, pero en lugar de decidir solo, te deja mirar cada paso y escribir a mano lo que envía. Es para A2A lo que el MCP Inspector es para MCP: sacar al modelo de la ecuación y mirar el protocolo desnudo. Responde tres preguntas:
 1. ¿La **tarjeta** del agente es válida y dice lo que yo creo?
@@ -27,7 +27,7 @@ a2a-inspector -a localhost:9999
 También hay binarios en la página de releases y una imagen de Docker.
 
 ## 3. Un recorrido típico
-1. Levantás el agente de ejemplo (`../a2a/ejemplos/agente-resumen/`).
+1. Levantás el agente de ejemplo (el ejemplo «agente-resumen» de *A2A (Agent2Agent)*).
 2. Abrís el Inspector hacia él. Ves la **tarjeta** y si valida contra la especificación: nombre, interfaces, capacidades y skills.
 3. Mandás "resumí esto: ..." desde el chat y ves la respuesta del agente, con los estados por los que pasó la tarea.
 4. En la **pestaña de tráfico** mirás la petición real. Si tu compañero falla, comparás su petición con esta. Casi siempre la diferencia está en la **versión del protocolo** (`message/send` de la 0.3 contra `SendMessage` de la 1.0) o en la **autenticación**.
@@ -61,4 +61,8 @@ Todas: `a2a-inspector --help`.
 Cada vez que construís o conectás un agente A2A: **antes** de que otro agente lo use, para verificar tarjeta y respuestas; **cuando algo falla**, para ver el tráfico real. Es la misma disciplina que con MCP: probar la pieza sola antes de culpar al sistema.
 
 ## Siguiente paso
-`ejemplos/` y `practica.md`; el agente a inspeccionar está en `../a2a/ejemplos/agente-resumen/`.
+`ejemplos/` y `practica.md`; el agente a inspeccionar está en el ejemplo «agente-resumen» de *A2A (Agent2Agent)*.
+
+## Ver también
+- [A2A (Agent2Agent)](../a2a/README.md)
+- [El ejemplo «agente-resumen» de A2A (Agent2Agent)](../a2a/ejemplos/agente-resumen/README.md)

@@ -3,7 +3,7 @@
 Cómo un modelo trabaja con algo que no es texto. Cubre cómo se representan imágenes y sonido como números, cómo "ven" los modelos de visión y cómo generan imágenes los modelos de difusión.
 
 - **Categoría:** Fundamentos
-- **Requisitos previos:** `../redes-neuronales/`, `../transformers/`, `../embeddings/`
+- **Requisitos previos:** *Redes neuronales*, *Transformers*, *Embeddings*
 
 ## Fuentes
 - Dosovitskiy et al., *An Image is Worth 16x16 Words* (Vision Transformer): https://arxiv.org/abs/2010.11929
@@ -15,3 +15,8 @@ Cómo un modelo trabaja con algo que no es texto. Cubre cómo se representan im�
 1. `conceptos.md`.
 2. `ejemplos/imagen_como_numeros.py` (`python3 ejemplos/imagen_como_numeros.py`).
 3. `problemas.md`.
+
+## Ver también
+- [Redes neuronales](../redes-neuronales/README.md)
+- [Transformers](../transformers/README.md)
+- [Embeddings](../embeddings/README.md)

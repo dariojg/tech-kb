@@ -16,7 +16,7 @@ El último nodo no tiene un campo `output` o `text`.
 Cada mensaje es una ejecución: una conversación de 10 mensajes son 10.
 
 ## Execute Command no existe
-Desde n8n 2.0 está deshabilitado: `NODES_EXCLUDE='[]'`. Ver `../n8n/problemas.md`.
+Desde n8n 2.0 está deshabilitado: `NODES_EXCLUDE='[]'`. Ver los problemas conocidos de *n8n*.
 
 ## Inyección de comandos
 Texto de una persona dentro de un comando de shell. No lo hagas con datos externos.
@@ -26,3 +26,6 @@ Se eliminan `script`, `style`, `input`, `form` y `button`.
 
 ## Cookies y formularios detrás de un proxy con autenticación
 La página corre en un entorno aislado y no envía cookies al enviar: usá un nombre de host aparte.
+
+## Ver también
+- [Los problemas conocidos de n8n](../n8n/problemas.md)

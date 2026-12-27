@@ -70,7 +70,7 @@ El tokenizador se **entrena junto con el modelo y es parte de él**. Consecuenci
 Los proveedores **cobran por token** (los de entrada y los de salida suelen tener precio distinto). Un texto que se parte en más tokens cuesta más y es más lento de procesar. Los precios cambian: consultá siempre la página de precios del proveedor.
 
 ### Límites
-La **ventana de contexto** se mide en tokens (ver `../contexto/`). Lo que entra en ella depende de cuántos tokens ocupa tu texto, no de cuántas palabras.
+La **ventana de contexto** se mide en tokens (ver *Contexto*). Lo que entra en ella depende de cuántos tokens ocupa tu texto, no de cuántas palabras.
 
 ### Idioma
 Los tokenizadores se entrenaron con más texto de unos idiomas que de otros. En general, **idiomas menos representados necesitan más tokens por la misma cantidad de palabras**. Un texto en español suele usar más tokens que su equivalente en inglés en muchos tokenizadores; la diferencia exacta depende del modelo y hay que **medirla**, no suponerla.
@@ -95,4 +95,8 @@ Regla práctica: **si la tarea depende de letras individuales o de aritmética e
 Para textos en inglés, una regla común es que **un token son unas 3-4 letras, o unas tres cuartas partes de una palabra**. Para español suele haber **más tokens por palabra**. Usalo solo para estimar presupuestos grosso modo; para decisiones que importan, **medí con el tokenizador del proveedor** (ver `referencia.md`).
 
 ## 8. Para seguir
-Ya sabés con qué unidades trabaja el modelo. Ahora: cómo se representa el significado de cada una con números. Siguiente: `../embeddings/`.
+Ya sabés con qué unidades trabaja el modelo. Ahora: cómo se representa el significado de cada una con números. Siguiente: *Embeddings*.
+
+## Ver también
+- [Contexto](../contexto/README.md)
+- [Embeddings](../embeddings/README.md)

@@ -10,13 +10,13 @@ Dos rasgos que la hacen peligrosa:
 ## 2. Por qué ocurre: tres causas que se combinan
 
 ### a) El modelo optimiza lo plausible, no lo verdadero
-Como vimos en `../llm/`, en cada paso el modelo elige un token **probable**. Entrenarlo para predecir texto lo hace excelente en producir **texto que se parece al texto real**, y eso no es lo mismo que **texto verdadero**. Cuando no sabe, el siguiente token más plausible sigue siendo algo que **suena bien**.
+Como vimos en *LLM*, en cada paso el modelo elige un token **probable**. Entrenarlo para predecir texto lo hace excelente en producir **texto que se parece al texto real**, y eso no es lo mismo que **texto verdadero**. Cuando no sabe, el siguiente token más plausible sigue siendo algo que **suena bien**.
 
 ### b) Siempre tiene que decir algo
-El modelo debe producir un token tras otro; no tiene un mecanismo confiable interno que diga "esto no lo sé, me detengo". Las etapas de ajuste (`../entrenamiento/`) enseñan a veces a decir "no sé", pero la tendencia a completar sigue.
+El modelo debe producir un token tras otro; no tiene un mecanismo confiable interno que diga "esto no lo sé, me detengo". Las etapas de ajuste (*Entrenamiento*) enseñan a veces a decir "no sé", pero la tendencia a completar sigue.
 
 ### c) Su conocimiento es difuso y con huecos
-El saber está repartido en los pesos, no en una tabla de hechos (`../llm/`). Para datos **raros** (poco frecuentes en el entrenamiento), **recientes** (posteriores al corte) o **muy específicos** (tu empresa, tu ciudad), hay poca o ninguna señal, así que **rellena por analogía**.
+El saber está repartido en los pesos, no en una tabla de hechos (*LLM*). Para datos **raros** (poco frecuentes en el entrenamiento), **recientes** (posteriores al corte) o **muy específicos** (tu empresa, tu ciudad), hay poca o ninguna señal, así que **rellena por analogía**.
 
 ## 3. Dónde alucina más (zonas de riesgo)
 
@@ -28,15 +28,15 @@ El saber está repartido en los pesos, no en una tabla de hechos (`../llm/`). Pa
 | **Personas poco conocidas, lugares chicos, datos locales** | poca presencia en los datos |
 | **Preguntas con premisa falsa** ("¿en qué año ganó X el premio que nunca ganó?") | tiende a seguir la premisa |
 | **Cuando lo presionás** ("seguro que sí, pensalo bien") | puede ceder o inventar para complacer |
-| **Textos y contextos muy largos** | pierde información del medio (`../contexto/`) |
+| **Textos y contextos muy largos** | pierde información del medio (*Contexto*) |
 
 ## 4. Cómo reducirlas (de más a menos efectivo)
 
-1. **Darle la información en el contexto** y exigirle que se ciña a ella: es la defensa principal (`../rag/`). El modelo es mucho más fiable resumiendo un texto que tiene delante que recordando de memoria.
-2. **Darle herramientas** para lo que no debe adivinar: una calculadora para las cuentas, un buscador para lo reciente, una base de datos para lo exacto (`../tool-use/`).
-3. **Permitirle decir "no sé":** una instrucción explícita y legítima (`../prompting/`).
+1. **Darle la información en el contexto** y exigirle que se ciña a ella: es la defensa principal (*RAG*). El modelo es mucho más fiable resumiendo un texto que tiene delante que recordando de memoria.
+2. **Darle herramientas** para lo que no debe adivinar: una calculadora para las cuentas, un buscador para lo reciente, una base de datos para lo exacto (*Uso de herramientas (tool use)*).
+3. **Permitirle decir "no sé":** una instrucción explícita y legítima (*Prompting*).
 4. **Pedir la fuente o el fragmento** de donde sale cada afirmación y verificarlo.
-5. **Bajar la temperatura** para tareas factuales (`../muestreo/`).
+5. **Bajar la temperatura** para tareas factuales (*Muestreo*).
 6. **Verificar con una segunda pasada:** otro pedido que contraste la respuesta con la fuente, o que otro modelo la revise.
 7. **Revisión humana** para todo lo que importe.
 
@@ -57,19 +57,19 @@ La respuesta tenía una afirmación respaldada y dos inventadas; el chequeo las 
 ## 5. Otros límites sistemáticos
 
 ### Aritmética y conteo
-Los números largos y las letras se parten en tokens (`../tokens/`), y el modelo no calcula: predice. Para cuentas exactas, **usá una herramienta**.
+Los números largos y las letras se parten en tokens (*Tokens y tokenización*), y el modelo no calcula: predice. Para cuentas exactas, **usá una herramienta**.
 
 ### Razonamiento frágil
-Puede resolver problemas difíciles y fallar en variantes simples; es sensible a cómo está redactado el problema. Pedir razonamiento paso a paso ayuda (`../prompting/`), pero no es garantía.
+Puede resolver problemas difíciles y fallar en variantes simples; es sensible a cómo está redactado el problema. Pedir razonamiento paso a paso ayuda (*Prompting*), pero no es garantía.
 
 ### Sesgos
-El modelo hereda los **sesgos de sus datos** (qué se escribió más, desde qué perspectivas, en qué idiomas) y de las preferencias humanas con que se ajustó (`../entrenamiento/`). Puede reproducir estereotipos, sobrerrepresentar ciertas culturas o dar respuestas distintas según el nombre, el género o el idioma del pedido. No es un detalle: **revisá las salidas que afectan a personas.**
+El modelo hereda los **sesgos de sus datos** (qué se escribió más, desde qué perspectivas, en qué idiomas) y de las preferencias humanas con que se ajustó (*Entrenamiento*). Puede reproducir estereotipos, sobrerrepresentar ciertas culturas o dar respuestas distintas según el nombre, el género o el idioma del pedido. No es un detalle: **revisá las salidas que afectan a personas.**
 
 ### Sicofancia (complacencia)
 Tiende a darte la razón y a validar tu idea. Si buscás una crítica real, pedila explícitamente ("buscá los tres puntos más débiles").
 
 ### Inconsistencia
-La misma pregunta puede dar respuestas distintas (`../muestreo/`), y pequeñas diferencias de redacción pueden cambiar el resultado.
+La misma pregunta puede dar respuestas distintas (*Muestreo*), y pequeñas diferencias de redacción pueden cambiar el resultado.
 
 ### Sin acceso a la realidad
 Por sí solo no sabe qué día es, no ve tu pantalla ni tus archivos, ni puede comprobar nada fuera de su contexto.
@@ -96,4 +96,14 @@ Todo lo que pegás en un servicio externo **sale de tu control**: leé las condi
 5. **Diseñá para el fallo:** ¿qué pasa si esta respuesta es falsa?
 
 ## Para seguir
-Las herramientas son la forma principal de evitar que el modelo adivine: `../tool-use/`.
+Las herramientas son la forma principal de evitar que el modelo adivine: *Uso de herramientas (tool use)*.
+
+## Ver también
+- [LLM](../llm/README.md)
+- [Entrenamiento](../entrenamiento/README.md)
+- [Contexto](../contexto/README.md)
+- [RAG](../rag/README.md)
+- [Uso de herramientas (tool use)](../tool-use/README.md)
+- [Prompting](../prompting/README.md)
+- [Muestreo](../muestreo/README.md)
+- [Tokens y tokenización](../tokens/README.md)

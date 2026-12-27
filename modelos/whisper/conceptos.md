@@ -18,10 +18,10 @@ espectrograma: una "foto" de qué frecuencias suenan en cada instante
    ▼
 segmentos con texto, inicio y fin, y el idioma detectado
 ```
-Por dentro es un modelo del tipo **codificador-decodificador** (ver `../../fundamentos/transformers/`). La idea central: la parte de generar texto es igual que en un modelo de lenguaje, solo que lo que la guía no es un prompt sino el audio.
+Por dentro es un modelo del tipo **codificador-decodificador** (ver *Transformers*). La idea central: la parte de generar texto es igual que en un modelo de lenguaje, solo que lo que la guía no es un prompt sino el audio.
 
 Dos consecuencias importantes de esto:
-- **Puede inventar texto.** Es un modelo generativo: ante silencio, ruido o música puede escribir palabras que nadie dijo (ver `../../fundamentos/alucinaciones-y-limites/`). Siempre revisá.
+- **Puede inventar texto.** Es un modelo generativo: ante silencio, ruido o música puede escribir palabras que nadie dijo (ver *Alucinaciones y límites*). Siempre revisá.
 - **Decide la puntuación y las mayúsculas.** No son parte del audio; las infiere. Por eso dos modelos pueden dar el mismo texto con puntuación distinta.
 
 ## 3. Tamaños: la decisión principal
@@ -59,10 +59,10 @@ print(model.transcribe("audio.mp3")["text"])
 modelo = WhisperModel("tiny", device="cpu", compute_type="int8")
 segmentos, info = modelo.transcribe("frase.wav", language="es")
 ```
-`compute_type="int8"` cuantiza los pesos (ver cuantización en `../ollama/conceptos.md`): corre en CPU con menos memoria y algo menos de precisión.
+`compute_type="int8"` cuantiza los pesos (ver cuantización en los conceptos de *Ollama*): corre en CPU con menos memoria y algo menos de precisión.
 
 ## 6. Un recorrido concreto
-1. Se sintetizó la frase `"Hola. Este es un sistema inteligente que habla en español."` con Kokoro (`../kokoro/`).
+1. Se sintetizó la frase `"Hola. Este es un sistema inteligente que habla en español."` con Kokoro (*Kokoro*).
 2. Se transcribió con `tiny` y con `base`:
 ```text
 idioma: es (probabilidad 1.00) | duracion 3.4 s
@@ -73,7 +73,7 @@ idioma: es (probabilidad 1.00) | duracion 3.4 s
 Esta cadena (voz sintetizada → transcripción) es además una forma barata de **verificar que una voz es inteligible** sin escucharla.
 
 ## 7. Qué no hace
-- **No separa quién habla** (eso es *diarización*): Whisper solo transcribe. Para identificar hablantes hay que usar otra herramienta, o un servicio como `../elevenlabs/`.
+- **No separa quién habla** (eso es *diarización*): Whisper solo transcribe. Para identificar hablantes hay que usar otra herramienta, o un servicio como *ElevenLabs*.
 - **No entiende el contenido**: transcribir no es resumir ni analizar. Eso lo hace un modelo de lenguaje con el texto ya transcripto.
 - **No es infalible con nombres propios y términos técnicos**: "Panadería Luna" puede salir "Panadería Luna" o "panadería luna". Revisá lo que importe.
 
@@ -81,7 +81,15 @@ Esta cadena (voz sintetizada → transcripción) es además una forma barata de 
 ```text
 voz ─► Whisper ─► texto ─► agente (resume, extrae tareas, clasifica) ─► texto ─► Kokoro ─► voz
 ```
-Sirve para dictar tareas al sistema, transcribir reuniones, procesar notas de voz recibidas por Telegram (`../../interfaces/telegram/`) o subtitular. Como corre local, es adecuado para audio con datos de clientes.
+Sirve para dictar tareas al sistema, transcribir reuniones, procesar notas de voz recibidas por Telegram (*Telegram (bots)*) o subtitular. Como corre local, es adecuado para audio con datos de clientes.
 
 ## Siguiente paso
 `ejemplos/transcribir/` y `practica.md`.
+
+## Ver también
+- [Transformers](../../fundamentos/transformers/README.md)
+- [Alucinaciones y límites](../../fundamentos/alucinaciones-y-limites/README.md)
+- [Los conceptos de Ollama](../ollama/conceptos.md)
+- [Kokoro](../kokoro/README.md)
+- [ElevenLabs](../elevenlabs/README.md)
+- [Telegram (bots)](../../interfaces/telegram/README.md)

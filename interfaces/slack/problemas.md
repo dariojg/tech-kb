@@ -22,4 +22,7 @@ Caduca a las 12 horas y rompe n8n. No se puede desactivar una vez activada.
 Tu receptor debe devolver el valor de `challenge` tal cual, en texto.
 
 ## Sin URL pública
-Usá Socket Mode, o un túnel (`../cloudflare-tunnel/`).
+Usá Socket Mode, o un túnel (*Cloudflare Tunnel*).
+
+## Ver también
+- [Cloudflare Tunnel](../cloudflare-tunnel/README.md)

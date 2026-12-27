@@ -42,4 +42,7 @@ GEMINI_BASE_URL=http://localhost:11434/v1/ GEMINI_API_KEY=ollama MODELO=llama3.2
 ## Variaciones
 - Completá el bucle: devolvé el resultado de `stock` con un mensaje de rol `tool` y leé la respuesta final.
 - Pedí salida estructurada con `response_format`.
-- Comparalo con `modelos/claude-api/ejemplos/bucle-de-herramientas/`: ¿qué cambia en el formato?
+- Comparalo con el ejemplo «bucle-de-herramientas» de *API de Claude*: ¿qué cambia en el formato?
+
+## Ver también
+- [El ejemplo «bucle-de-herramientas» de API de Claude](../../../claude-api/ejemplos/bucle-de-herramientas/README.md)

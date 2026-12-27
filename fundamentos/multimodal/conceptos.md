@@ -1,11 +1,11 @@
 # Multimodal · Conceptos
 
 ## 1. La idea de fondo: todo se puede convertir en números
-Una red neuronal solo procesa números (`../redes-neuronales/`). Lo que hicimos con el texto (partirlo en tokens y convertirlos en vectores) se puede hacer con **cualquier tipo de dato**, siempre que se lo transforme en números de una forma útil. Un modelo es **multimodal** si maneja más de una **modalidad** (texto, imagen, audio, video).
+Una red neuronal solo procesa números (*Redes neuronales*). Lo que hicimos con el texto (partirlo en tokens y convertirlos en vectores) se puede hacer con **cualquier tipo de dato**, siempre que se lo transforme en números de una forma útil. Un modelo es **multimodal** si maneja más de una **modalidad** (texto, imagen, audio, video).
 
 | Modalidad | Cómo se convierte en números |
 |---|---|
-| **Texto** | tokens → IDs → embeddings (`../tokens/`) |
+| **Texto** | tokens → IDs → embeddings (*Tokens y tokenización*) |
 | **Imagen** | una grilla de píxeles; cada píxel tiene valores de color |
 | **Audio** | una secuencia de valores de presión sonora en el tiempo, o su espectrograma |
 | **Video** | una secuencia de imágenes (y audio) |
@@ -31,7 +31,7 @@ Una forma de usar un transformer con imágenes es **cortarla en parches** (por e
 ```text
 imagen ──▶ cortar en parches ──▶ cada parche → un vector (embedding) ──▶ transformer
 ```
-El paper se llama justamente *An Image is Worth 16x16 Words*. A partir de ahí, la atención (`../transformers/`) relaciona parches entre sí: un parche de "ojo" se vincula con el de "nariz". El ejemplo muestra el corte:
+El paper se llama justamente *An Image is Worth 16x16 Words*. A partir de ahí, la atención (*Transformers*) relaciona parches entre sí: un parche de "ojo" se vincula con el de "nariz". El ejemplo muestra el corte:
 ```text
 == 2. Parches de 4x4: cada parche es como un 'token visual' ==
   9 parches de 4x4 (16 números cada uno)
@@ -39,7 +39,7 @@ El paper se llama justamente *An Image is Worth 16x16 Words*. A partir de ahí, 
 **Resultado:** el mismo transformer que procesa texto sirve para imágenes.
 
 ## 4. Unir texto e imagen: el espacio compartido (CLIP)
-Para que un modelo relacione "un perro en la playa" con una foto de un perro en la playa, hace falta **representar ambos en el mismo espacio de significado** (`../embeddings/`).
+Para que un modelo relacione "un perro en la playa" con una foto de un perro en la playa, hace falta **representar ambos en el mismo espacio de significado** (*Embeddings*).
 
 **CLIP** (Radford et al.) entrena dos redes —una para imágenes y otra para texto— con millones de pares (foto, descripción), de modo que **foto y descripción correcta queden cerca** y las incorrectas lejos.
 
@@ -58,9 +58,9 @@ Un asistente al que le subís una foto y le preguntás "¿qué dice este cartel?
 3. El modelo de lenguaje responde en texto.
 
 Consecuencias prácticas:
-- Una imagen **ocupa contexto** (`../contexto/`), a menudo el equivalente a cientos o miles de tokens: consultá cómo la cuenta tu proveedor.
+- Una imagen **ocupa contexto** (*Contexto*), a menudo el equivalente a cientos o miles de tokens: consultá cómo la cuenta tu proveedor.
 - Puede **fallar en detalles finos** (texto muy chico, contar objetos, relaciones espaciales precisas), igual que el texto falla contando letras.
-- **Puede alucinar** lo que "ve" (`../alucinaciones-y-limites/`): verificá lo importante.
+- **Puede alucinar** lo que "ve" (*Alucinaciones y límites*): verificá lo importante.
 
 ## 6. Generar imágenes: modelos de difusión
 Los generadores actuales de imágenes y video suelen ser **modelos de difusión**.
@@ -89,7 +89,7 @@ Como cada paso se puede **orientar con un texto** (vía vectores del estilo de C
 
 ### Detalles que importan
 - **Modelo de difusión latente** (Stable Diffusion): en lugar de trabajar sobre los píxeles, trabaja sobre una **versión comprimida** de la imagen, lo que lo hace mucho más rápido.
-- **Semilla:** el ruido inicial viene de un número aleatorio; **la misma semilla y el mismo pedido dan la misma imagen** (control de repetibilidad, análogo al muestreo de texto, `../muestreo/`).
+- **Semilla:** el ruido inicial viene de un número aleatorio; **la misma semilla y el mismo pedido dan la misma imagen** (control de repetibilidad, análogo al muestreo de texto, *Muestreo*).
 - **Guía (*guidance*):** un parámetro que controla **cuánto debe obedecer el texto**: alto = fiel al pedido pero menos natural; bajo = más libre.
 - **Prompt negativo:** en algunos sistemas, lo que querés evitar.
 - Hay también modelos **autorregresivos** de imágenes (generan por parches, como el texto) y enfoques que mezclan ambos.
@@ -103,8 +103,19 @@ Como cada paso se puede **orientar con un texto** (vía vectores del estilo de C
 1. **Una imagen son tokens de contexto:** cuestan y compiten con el texto.
 2. **Verificá lo que dice que ve,** sobre todo detalles y texto en imágenes.
 3. **La misma semilla y el mismo pedido dan resultados repetibles** en difusión; cambiar un detalle cambia mucho.
-4. **El pedido de imagen es prompting** (`../prompting/`): sujeto, estilo, composición, luz, formato.
+4. **El pedido de imagen es prompting** (*Prompting*): sujeto, estilo, composición, luz, formato.
 5. **Cuestiones legales y éticas:** datos de entrenamiento y derechos de autor, imitación de estilos y personas, **deepfakes**, procedencia del contenido. No son detalles: son parte de usar estas herramientas con criterio.
 
 ## Para seguir
-`../agente-y-harness/`: cómo se arma un agente que combina un modelo, herramientas (incluidas las que ven o generan imágenes) y un bucle.
+*Agente y harness*: cómo se arma un agente que combina un modelo, herramientas (incluidas las que ven o generan imágenes) y un bucle.
+
+## Ver también
+- [Redes neuronales](../redes-neuronales/README.md)
+- [Tokens y tokenización](../tokens/README.md)
+- [Transformers](../transformers/README.md)
+- [Embeddings](../embeddings/README.md)
+- [Contexto](../contexto/README.md)
+- [Alucinaciones y límites](../alucinaciones-y-limites/README.md)
+- [Muestreo](../muestreo/README.md)
+- [Prompting](../prompting/README.md)
+- [Agente y harness](../agente-y-harness/README.md)

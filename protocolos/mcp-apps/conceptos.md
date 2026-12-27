@@ -14,7 +14,7 @@ herramienta ──(_meta.ui.resourceUri)──► recurso ui://...  ──► HT
      └────────── la interfaz llama herramientas (postMessage) ◄─┘
 ```
 1. Una **herramienta** declara en su `_meta.ui.resourceUri` qué interfaz le corresponde.
-2. Esa URI, que empieza con `ui://`, es un **recurso** MCP (ver `../mcp/`, sección 4) cuyo contenido es un documento HTML.
+2. Esa URI, que empieza con `ui://`, es un **recurso** MCP (ver *MCP (Model Context Protocol)*, sección 4) cuyo contenido es un documento HTML.
 3. La aplicación anfitriona busca el recurso y lo muestra en un **iframe aislado**.
 
 El tipo de contenido del recurso es `text/html;profile=mcp-app`; en el paquete está como `RESOURCE_MIME_TYPE`. Esa etiqueta le dice al anfitrión "esto es una interfaz de MCP Apps, no una página cualquiera".
@@ -85,3 +85,6 @@ El README de `ext-apps` menciona clientes como Claude (web y escritorio), VS Cod
 
 ## Siguiente paso
 `ejemplos/reloj-app/`.
+
+## Ver también
+- [MCP (Model Context Protocol)](../mcp/README.md)

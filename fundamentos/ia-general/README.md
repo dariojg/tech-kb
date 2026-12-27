@@ -3,7 +3,7 @@
 Qué se entiende por inteligencia artificial general, en qué se diferencia de lo que existe hoy, por qué es un término discutido y qué debates (técnicos, sociales y de seguridad) la rodean.
 
 - **Categoría:** Fundamentos
-- **Requisitos previos:** `../ia-generativa/`, `../llm/`, `../agente-y-harness/`
+- **Requisitos previos:** *IA generativa*, *LLM*, *Agente y harness*
 
 ## Fuentes
 - Morris et al., *Levels of AGI: Operationalizing Progress on the Path to AGI* (Google DeepMind): https://arxiv.org/abs/2311.02462
@@ -14,3 +14,8 @@ Qué se entiende por inteligencia artificial general, en qué se diferencia de l
 
 ## Cómo estudiar este tema
 1. `conceptos.md`.
+
+## Ver también
+- [IA generativa](../ia-generativa/README.md)
+- [LLM](../llm/README.md)
+- [Agente y harness](../agente-y-harness/README.md)

@@ -1,7 +1,7 @@
 # Conceptos de FastMCP
 
 ## 1. El problema que resuelve
-Tenés una función de Python que consulta el stock de un producto. Querés que cualquier agente (Claude Code, opencode, n8n) la pueda usar. El protocolo para eso es MCP (ver `../mcp/`), pero implementarlo a mano exige manejar mensajes JSON-RPC, hacer el handshake `initialize`, responder `tools/list` con un esquema exacto, validar los argumentos y empaquetar los resultados y errores en el formato correcto. Es mucho código que no tiene nada que ver con tu inventario.
+Tenés una función de Python que consulta el stock de un producto. Querés que cualquier agente (Claude Code, opencode, n8n) la pueda usar. El protocolo para eso es MCP (ver *MCP (Model Context Protocol)*), pero implementarlo a mano exige manejar mensajes JSON-RPC, hacer el handshake `initialize`, responder `tools/list` con un esquema exacto, validar los argumentos y empaquetar los resultados y errores en el formato correcto. Es mucho código que no tiene nada que ver con tu inventario.
 
 FastMCP es una biblioteca de Python que **hace todo eso a partir de tu función**. Le ponés un decorador y la función queda publicada como herramienta MCP. Vos escribís la lógica; la biblioteca habla el protocolo.
 
@@ -80,7 +80,7 @@ def reporte(sku: str) -> str:
 ```
 Si devolvés `str`, es un mensaje de usuario; con una lista de `Message` armás una conversación.
 
-Recordatorio de quién decide: la herramienta la usa **el modelo**, el recurso lo agrega **la aplicación**, el prompt lo elige **la persona** (ver `../mcp/conceptos.md`, sección 4).
+Recordatorio de quién decide: la herramienta la usa **el modelo**, el recurso lo agrega **la aplicación**, el prompt lo elige **la persona** (ver los conceptos de *MCP (Model Context Protocol)*, sección 4).
 
 ## 6. Dos formas de servirlo
 ```python
@@ -135,7 +135,13 @@ Para el modo HTTP consultá `claude mcp add --help`. Una vez agregado, Claude Co
 Un servidor stdio vive lo que dura la sesión del cliente. En el ejemplo, `STOCK` es un diccionario en memoria: **se reinicia cuando se reinicia el servidor**. Si el estado importa (un inventario real), guardalo en un archivo o una base de datos, y pensá qué pasa si dos clientes llaman a la vez.
 
 ## 12. Cuándo FastMCP y cuándo el SDK de TypeScript
-Si el resto de tu proyecto está en Python, FastMCP: el esquema sale de los tipos y es poco código. Si está en TypeScript, el SDK oficial (`../mcp-typescript-sdk/`), donde el esquema se escribe explícitamente con Zod. El protocolo es el mismo; un cliente no distingue en qué lenguaje está hecho el servidor.
+Si el resto de tu proyecto está en Python, FastMCP: el esquema sale de los tipos y es poco código. Si está en TypeScript, el SDK oficial (*SDK de TypeScript para MCP*), donde el esquema se escribe explícitamente con Zod. El protocolo es el mismo; un cliente no distingue en qué lenguaje está hecho el servidor.
 
 ## Siguiente paso
-Corré `ejemplos/servidor-inventario/` y probalo con `../mcp-inspector/`.
+Corré `ejemplos/servidor-inventario/` y probalo con *MCP Inspector*.
+
+## Ver también
+- [MCP (Model Context Protocol)](../mcp/README.md)
+- [Los conceptos de MCP (Model Context Protocol)](../mcp/conceptos.md)
+- [SDK de TypeScript para MCP](../mcp-typescript-sdk/README.md)
+- [MCP Inspector](../mcp-inspector/README.md)

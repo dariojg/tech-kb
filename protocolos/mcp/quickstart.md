@@ -29,4 +29,7 @@ ss -ltnp | grep ':8765'     # buscá el PID y hacé kill <PID>
 ```
 
 ## Siguiente paso
-`conceptos.md`; para construir tu propio servidor, `../fastmcp/quickstart.md`.
+`conceptos.md`; para construir tu propio servidor, el quick start de *FastMCP*.
+
+## Ver también
+- [El quick start de FastMCP](../fastmcp/quickstart.md)

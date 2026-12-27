@@ -1,7 +1,7 @@
 # Muestreo · Conceptos
 
 ## 1. Qué entrega el modelo y qué falta decidir
-Como vimos en `../llm/`, en cada paso el modelo entrega **un puntaje por cada token posible** del vocabulario. Esos puntajes se llaman **logits**. Todavía no hay una elección: hay que **convertirlos en probabilidades y elegir uno**. Ese último tramo es el **muestreo** (*sampling*), y es el único lugar donde entra el azar.
+Como vimos en *LLM*, en cada paso el modelo entrega **un puntaje por cada token posible** del vocabulario. Esos puntajes se llaman **logits**. Todavía no hay una elección: hay que **convertirlos en probabilidades y elegir uno**. Ese último tramo es el **muestreo** (*sampling*), y es el único lugar donde entra el azar.
 
 ```text
 logits  →  softmax (con temperatura)  →  probabilidades  →  filtros (top-k, top-p)  →  elegir
@@ -60,7 +60,12 @@ Los parámetros de una API suelen incluir temperatura y top-p (y a veces top-k).
 ## 7. Mitos
 - **"Temperatura 0 = determinista"**: es mucho más repetible, pero no siempre idéntico: el cálculo en hardware real puede introducir pequeñas diferencias numéricas que, con empates o casi-empates entre tokens, cambian la elección.
 - **"Más temperatura = más creatividad"**: más temperatura da **más variedad y más errores**. La creatividad útil suele venir de un buen pedido, no de subir el azar.
-- **"Temperatura alta hace que alucine más"**: aumenta la chance de elegir tokens improbables, lo que contribuye a errores, pero el modelo también inventa con temperatura 0 (ver `../alucinaciones-y-limites/`).
+- **"Temperatura alta hace que alucine más"**: aumenta la chance de elegir tokens improbables, lo que contribuye a errores, pero el modelo también inventa con temperatura 0 (ver *Alucinaciones y límites*).
 
 ## Para seguir
-Ya sabés cómo se elige cada token. Ahora, cómo escribir el pedido que orienta esas probabilidades: `../prompting/`.
+Ya sabés cómo se elige cada token. Ahora, cómo escribir el pedido que orienta esas probabilidades: *Prompting*.
+
+## Ver también
+- [LLM](../llm/README.md)
+- [Alucinaciones y límites](../alucinaciones-y-limites/README.md)
+- [Prompting](../prompting/README.md)

@@ -13,7 +13,7 @@ persona ─► página que n8n sirve (/form/pedido  ó  /webhook/<id>/chat)
               ▼
         respuesta: "gracias" al enviar (formulario)  ó  el campo "output" del último nodo (chat)
 ```
-Por dentro, ambos son **webhooks**: direcciones HTTP que esperan una llamada (ver `../n8n/conceptos.md`). La diferencia es que n8n les agrega una página web (el formulario) o un protocolo de conversación (el chat), de modo que no tengas que escribir ninguno de los dos. Por eso heredan lo mismo que el Webhook: URL de prueba y de producción, y la necesidad de publicar el flujo.
+Por dentro, ambos son **webhooks**: direcciones HTTP que esperan una llamada (ver los conceptos de *n8n*). La diferencia es que n8n les agrega una página web (el formulario) o un protocolo de conversación (el chat), de modo que no tengas que escribir ninguno de los dos. Por eso heredan lo mismo que el Webhook: URL de prueba y de producción, y la necesidad de publicar el flujo.
 
 ## 3. Un recorrido típico
 1. Importás y publicás `formulario-pedido.json`.
@@ -78,14 +78,14 @@ El nodo devuelve al chat el campo llamado **`output`** (o `text`) del último no
 `sessionId` identifica la conversación. "Cargar sesión previa" requiere un nodo de memoria; sin memoria, cada mensaje se procesa sin el historial. El nodo de memoria y el agente deben compartir configuración de sesión.
 
 ### Chat + agente
-Normalmente el Chat Trigger va conectado a un **AI Agent** (ver `../n8n/conceptos.md`, sección 6). En el ejemplo se reemplazó el agente por un nodo simple para no depender de un modelo: lo que importa acá es el circuito de entrada y salida.
+Normalmente el Chat Trigger va conectado a un **AI Agent** (ver los conceptos de *n8n*, sección 6). En el ejemplo se reemplazó el agente por un nodo simple para no depender de un modelo: lo que importa acá es el circuito de entrada y salida.
 
 ## 7. Seguridad: lo que cambia al exponer
 Un flujo disparado por una persona **ya no es tuyo solamente**. Pensá:
 - ¿Quién puede enviar? Autenticación o enlace secreto.
 - ¿Qué puede provocar? Un formulario que termina en un nodo que ejecuta comandos con datos de la persona es una **inyección** en potencia. En el ejemplo, el nombre se pasa a un comando de shell: es aceptable en una prueba local y peligroso con el público.
 - ¿Cuánto cuesta? Un agente con un modelo de pago detrás de un chat público es un riesgo de gasto.
-- Si lo exponés fuera de tu red, ver `../../interfaces/cloudflare-tunnel/`.
+- Si lo exponés fuera de tu red, ver *Cloudflare Tunnel*.
 
 ## Decisiones y trampas de diseño
 - **Cuándo responder.** Un formulario que responde "gracias" al enviar es simple y robusto. Si hacés que espere el resultado del flujo, la persona queda mirando una pantalla: sirve solo si el flujo es rápido y no falla seguido.
@@ -97,3 +97,7 @@ Un flujo disparado por una persona **ya no es tuyo solamente**. Pensá:
 
 ## Siguiente paso
 `ejemplos/pedido-y-chat/`.
+
+## Ver también
+- [Los conceptos de n8n](../n8n/conceptos.md)
+- [Cloudflare Tunnel](../../interfaces/cloudflare-tunnel/README.md)

@@ -1,7 +1,7 @@
 # Servidor de inventario en TypeScript
 
 ## Escenario
-El mismo inventario de `protocolos/fastmcp/ejemplos/servidor-inventario/`, ahora en TypeScript. Sirve para comparar los dos enfoques con el mismo problema.
+El mismo inventario de el ejemplo «servidor-inventario» de *FastMCP*, ahora en TypeScript. Sirve para comparar los dos enfoques con el mismo problema.
 
 ## Archivos
 - `src/servidor.ts`: servidor por stdio con `stock` y `reponer`.
@@ -34,3 +34,6 @@ Respuesta: `{"result":{"content":[{"type":"text","text":"3"}]},"jsonrpc":"2.0","
 - Agregá `outputSchema` y devolvé `structuredContent`.
 - Agregá un recurso con `registerResource`.
 - Sumá una tercera herramienta `vender`.
+
+## Ver también
+- [El ejemplo «servidor-inventario» de FastMCP](../../../fastmcp/ejemplos/servidor-inventario/README.md)

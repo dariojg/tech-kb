@@ -38,9 +38,12 @@ lo que recibio la API: [('/api/chat.postMessage', 'Bearer xoxb-token-de-prueba',
    export SLACK_SIGNING_SECRET=...
    python3 slack_eventos.py        # escucha en 127.0.0.1:3001
    ```
-4. Exponé el puerto (`../../../cloudflare-tunnel/`) y pegá la URL en "Event Subscriptions". Slack enviará el desafío.
+4. Exponé el puerto (*Cloudflare Tunnel*) y pegá la URL en "Event Subscriptions". Slack enviará el desafío.
 
 ## Variaciones
 - Ante `app_mention`, respondé con `publicar(...)` en un hilo (`thread_ts`).
 - Cambiá a Socket Mode para no necesitar URL pública.
 - Procesá el evento en un hilo aparte para que el 200 salga antes de trabajar.
+
+## Ver también
+- [Cloudflare Tunnel](../../../cloudflare-tunnel/README.md)

@@ -18,7 +18,7 @@ El **transformer** (Vaswani et al., 2017, *Attention Is All You Need*) eliminó 
 Para cada token del texto, la autoatención calcula **una versión enriquecida de sí mismo**, mezclando información de los demás según relevancia.
 
 ### Paso 1: tres vistas de cada token
-A cada token (representado por su embedding, `../embeddings/`) se lo multiplica por **tres matrices aprendidas** y se obtienen tres vectores:
+A cada token (representado por su embedding, *Embeddings*) se lo multiplica por **tres matrices aprendidas** y se obtienen tres vectores:
 
 | Vector | Pregunta que representa | Analogía (búsqueda en una biblioteca) |
 |---|---|---|
@@ -99,7 +99,7 @@ Un transformer es **un mismo bloque repetido muchas veces** (decenas de capas). 
 ```
 
 - **Autoatención:** *comunicación* entre tokens (cada uno mira a los otros).
-- **Red de avance (MLP):** *cómputo* individual: una red neuronal (`../redes-neuronales/`) aplicada a cada token. Se cree que ahí se almacena buena parte del conocimiento factual.
+- **Red de avance (MLP):** *cómputo* individual: una red neuronal (*Redes neuronales*) aplicada a cada token. Se cree que ahí se almacena buena parte del conocimiento factual.
 - **Conexión residual:** la entrada del bloque se **suma** a su salida. Permite que la información fluya sin degradarse a través de muchas capas y facilita el entrenamiento de redes profundas.
 - **Normalización:** mantiene los números en un rango estable.
 
@@ -111,7 +111,7 @@ tokens → embeddings + posición → [bloque × N] → vector final del último
        → capa de salida (un puntaje por cada token del vocabulario)
        → softmax → probabilidades → muestreo (../muestreo/)
 ```
-Es exactamente el recorrido de `../llm/` visto desde adentro.
+Es exactamente el recorrido de *LLM* visto desde adentro.
 
 ## 8. Variantes de arquitectura
 
@@ -136,13 +136,13 @@ Por eso las ventanas de contexto largas son caras y hay mucha investigación en 
 Al generar token por token, recalcular la atención de todo el texto anterior en cada paso sería un desperdicio. Se **guardan las K y V ya calculadas** de los tokens previos (*KV cache*) y en cada paso solo se calcula lo del token nuevo. Ventajas y costos:
 - **Más rápido**, porque no se repite trabajo.
 - **Ocupa memoria de la GPU** que crece con la longitud del contexto, y es una de las razones por las que los contextos largos y muchas conversaciones simultáneas son costosos.
-- La **caché de prompts** de las APIs (`../contexto/`) se apoya en esta misma idea.
+- La **caché de prompts** de las APIs (*Contexto*) se apoya en esta misma idea.
 
 ## 10. Por qué escala (y por qué mandó)
 1. **Paralelizable:** todos los tokens se procesan a la vez durante el entrenamiento.
 2. **Camino directo entre cualquier par de tokens:** sin olvido por distancia.
-3. **Simple y repetible:** el mismo bloque, apilado y ensanchado, mejora de forma bastante regular con más datos y cómputo (`../entrenamiento/`).
-4. **Sirve para otros datos:** si convertís una imagen en parches (`../multimodal/`), un transformer también la procesa. Por eso hoy lo mismo se usa en texto, imagen, audio y video.
+3. **Simple y repetible:** el mismo bloque, apilado y ensanchado, mejora de forma bastante regular con más datos y cómputo (*Entrenamiento*).
+4. **Sirve para otros datos:** si convertís una imagen en parches (*Multimodal*), un transformer también la procesa. Por eso hoy lo mismo se usa en texto, imagen, audio y video.
 
 ## 11. Lo que tenés que recordar
 1. **Atención = cada token consulta a los demás y mezcla lo relevante** (Q, K, V).
@@ -153,4 +153,13 @@ Al generar token por token, recalcular la atención de todo el texto anterior en
 6. **Las matrices Q, K, V no se programan: se aprenden.**
 
 ## Para seguir
-`../tokens/`: cómo se parte el texto antes de entrar a esta arquitectura.
+*Tokens y tokenización*: cómo se parte el texto antes de entrar a esta arquitectura.
+
+## Ver también
+- [Embeddings](../embeddings/README.md)
+- [Redes neuronales](../redes-neuronales/README.md)
+- [LLM](../llm/README.md)
+- [Contexto](../contexto/README.md)
+- [Entrenamiento](../entrenamiento/README.md)
+- [Multimodal](../multimodal/README.md)
+- [Tokens y tokenización](../tokens/README.md)

@@ -11,7 +11,7 @@ Herramienta web para inspeccionar, depurar y validar agentes A2A.
 - Protocolo: https://a2a-protocol.org/latest/
 
 ## Qué es y para qué sirve
-Es el equivalente de `../mcp-inspector/` para A2A. Cuando dos agentes no se entienden, el Inspector te deja hablar con uno de ellos "a mano": ver su tarjeta y si cumple la especificación, mandarle mensajes y mirar el tráfico crudo.
+Es el equivalente de *MCP Inspector* para A2A. Cuando dos agentes no se entienden, el Inspector te deja hablar con uno de ellos "a mano": ver su tarjeta y si cumple la especificación, mandarle mensajes y mirar el tráfico crudo.
 
 ## Orden de lectura
 
@@ -19,3 +19,6 @@ Es el equivalente de `../mcp-inspector/` para A2A. Cuando dos agentes no se enti
 2. `conceptos.md`
 3. `ejemplos/inspeccionar-agente/README.md`
 4. `practica.md`, `referencia.md`, `problemas.md`
+
+## Ver también
+- [MCP Inspector](../mcp-inspector/README.md)

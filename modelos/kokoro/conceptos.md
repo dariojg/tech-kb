@@ -3,7 +3,7 @@
 ## 1. El problema que resuelve
 Tu sistema genera un resumen diario y querés que te lo lea una voz mientras desayunás. O necesitás audio para accesibilidad, o notas de voz para un prototipo. No querés mandar el texto a ningún servicio de internet, ni pagar por cada frase. Eso es **síntesis de voz local** (TTS, *text-to-speech*): entra texto, sale audio, todo en tu máquina.
 
-Kokoro es un modelo de síntesis de voz **chico**: según su documentación tiene 82 millones de parámetros, órdenes de magnitud menos que un modelo de lenguaje, lo que le permite correr en una CPU común. La contracara es que ofrece menos expresividad y menos voces que un servicio de pago (ver `../elevenlabs/`). Es la opción de privacidad y costo cero; no la de máxima calidad.
+Kokoro es un modelo de síntesis de voz **chico**: según su documentación tiene 82 millones de parámetros, órdenes de magnitud menos que un modelo de lenguaje, lo que le permite correr en una CPU común. La contracara es que ofrece menos expresividad y menos voces que un servicio de pago (ver *ElevenLabs*). Es la opción de privacidad y costo cero; no la de máxima calidad.
 
 ## 2. Cómo funciona por dentro
 ```text
@@ -51,7 +51,7 @@ sf.write("frase.wav", muestras, frecuencia)      # 24000 Hz
 ## 5. Un recorrido concreto y cómo verificar sin escuchar
 1. Texto: "Hola. Este es un sistema inteligente que habla en español."
 2. Se sintetizó con la voz `ef_dora` y `lang="es"`: salieron **3,4 segundos** de audio a 24000 Hz.
-3. Para comprobar que se entiende **sin escucharlo**, se pasó por Whisper (`../whisper/`) y devolvió el mismo texto.
+3. Para comprobar que se entiende **sin escucharlo**, se pasó por Whisper (*Whisper*) y devolvió el mismo texto.
 
 Esa cadena (voz sintetizada → transcripción → comparar texto) es un método de prueba automática útil: si un sistema genera audio, podés verificar su inteligibilidad con código.
 
@@ -60,8 +60,12 @@ Los pesos del modelo son Apache 2.0, de uso libre. Pero `espeak-ng` y `phonemize
 
 ## 7. Cuándo conviene y cuándo no
 - **Sí:** prototipos, notas de voz, accesibilidad, sistemas que no pueden enviar texto afuera, volumen alto de audio simple.
-- **Considerá otra opción** si necesitás voces con mucha expresividad, emociones o **clonar una voz**: ver `../elevenlabs/`.
+- **Considerá otra opción** si necesitás voces con mucha expresividad, emociones o **clonar una voz**: ver *ElevenLabs*.
 - **Decisión típica en un sistema:** Kokoro para lo cotidiano y privado; un servicio para la pieza final donde la voz importa.
 
 ## Siguiente paso
 `ejemplos/sintetizar/`.
+
+## Ver también
+- [ElevenLabs](../elevenlabs/README.md)
+- [Whisper](../whisper/README.md)

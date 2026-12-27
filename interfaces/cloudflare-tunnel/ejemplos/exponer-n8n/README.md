@@ -37,5 +37,8 @@ Estos pasos requieren una cuenta y un dominio en Cloudflare; no se ejecutaron en
 4. ¿Cuándo lo vas a apagar?
 
 ## Variaciones
-- Hacé que el flujo valide la cabecera `X-Telegram-Bot-Api-Secret-Token` (ver `../../../telegram/`).
+- Hacé que el flujo valide la cabecera `X-Telegram-Bot-Api-Secret-Token` (ver *Telegram (bots)*).
 - Probá la comprobación de salud: `cloudflared tunnel ready`.
+
+## Ver también
+- [Telegram (bots)](../../../telegram/README.md)

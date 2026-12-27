@@ -94,7 +94,7 @@ Una expresión puede mezclarse con texto fijo: `echo "{{ $json.texto }} tiene {{
 | Manual Trigger | Probar el flujo a mano. |
 | Schedule Trigger | Disparar por horario (cada lunes, cada hora). |
 | Webhook | Que otro programa dispare el flujo con una llamada HTTP. |
-| Form Trigger / Chat Trigger | Una persona dispara el flujo con un formulario o un chat (ver `../formularios-chat-n8n/`). |
+| Form Trigger / Chat Trigger | Una persona dispara el flujo con un formulario o un chat (ver *Formularios y chat con n8n*). |
 | Edit Fields (Set) | Agregar, renombrar o calcular campos. |
 | IF / Switch | Bifurcar según una condición. |
 | Code | Un poco de JavaScript cuando los nodos no alcanzan. |
@@ -112,10 +112,10 @@ Cada Webhook tiene dos URLs. La de **prueba** solo existe mientras estás escuch
 ### Execute Command
 Corre un comando en el shell de la máquina donde está n8n. Solo existe en instalaciones propias, no en la nube. **Desde n8n 2.0 viene desactivado.** Sin habilitarlo, un flujo que lo usa falla con `Unrecognized node type: n8n-nodes-base.executeCommand`; con la variable `NODES_EXCLUDE='[]'` funciona. Detalle en `referencia.md`.
 
-Por qué es el nodo clave de este repositorio: permite que n8n llame a otros programas de tu máquina (por ejemplo `claude -p` o un script propio), que es cómo un flujo delega trabajo complejo a un agente. Y por qué está desactivado por defecto: ejecuta comandos con el poder de tu usuario, así que nunca debe recibir texto armado por un tercero sin cuidado (ver el riesgo de inyección en `../formularios-chat-n8n/conceptos.md`).
+Por qué es el nodo clave de este repositorio: permite que n8n llame a otros programas de tu máquina (por ejemplo `claude -p` o un script propio), que es cómo un flujo delega trabajo complejo a un agente. Y por qué está desactivado por defecto: ejecuta comandos con el poder de tu usuario, así que nunca debe recibir texto armado por un tercero sin cuidado (ver el riesgo de inyección en los conceptos de *Formularios y chat con n8n*).
 
 ### AI Agent
-Recibe un **modelo de chat** y **al menos una herramienta**. Para cada consigna, el agente decide qué herramienta llamar, observa el resultado y repite hasta terminar, con un máximo de iteraciones (10 por defecto) para que no gire sin fin. La memoria **no persiste entre sesiones** por defecto. La idea general de agente está en `../../fundamentos/agente-y-harness/`.
+Recibe un **modelo de chat** y **al menos una herramienta**. Para cada consigna, el agente decide qué herramienta llamar, observa el resultado y repite hasta terminar, con un máximo de iteraciones (10 por defecto) para que no gire sin fin. La memoria **no persiste entre sesiones** por defecto. La idea general de agente está en *Agente y harness*.
 
 ## 7. Persona en el medio
 Un flujo automático puede equivocarse. Para las decisiones que no querés delegar, hay dos formas documentadas de incluir a una persona:
@@ -126,13 +126,13 @@ Un flujo automático puede equivocarse. Para las decisiones que no querés deleg
 Patrón de diseño: **automatizá lo reversible y poné una persona delante de lo irreversible** (enviar un correo a un cliente, pagar, borrar).
 
 ## 8. Credenciales
-Son datos de autenticación (claves de API, tokens, acceso OAuth) guardados **aparte** del flujo. Se crean una vez, y cada nodo elige la suya de una lista. Al guardarla, n8n la prueba. La consecuencia importante: **el archivo del flujo no contiene secretos**, así que se puede exportar, versionar en git y compartir. Al importarlo en otra instalación hay que volver a asignar las credenciales (ver `../google-sheets/problemas.md`).
+Son datos de autenticación (claves de API, tokens, acceso OAuth) guardados **aparte** del flujo. Se crean una vez, y cada nodo elige la suya de una lista. Al guardarla, n8n la prueba. La consecuencia importante: **el archivo del flujo no contiene secretos**, así que se puede exportar, versionar en git y compartir. Al importarlo en otra instalación hay que volver a asignar las credenciales (ver los problemas conocidos de *Google Sheets en n8n*).
 
 ## 9. n8n y MCP
 - **MCP Client Tool:** conecta un agente a un servidor MCP externo. La documentación describe un endpoint SSE; no menciona stdio.
 - **MCP Server Trigger:** expone herramientas de n8n a clientes MCP, con SSE y HTTP en streaming. **No soporta stdio.**
 
-Consecuencia de diseño: un servidor MCP propio pensado para usarse desde n8n debe ofrecerse **por HTTP**, no por stdio (ver `../../protocolos/mcp/`).
+Consecuencia de diseño: un servidor MCP propio pensado para usarse desde n8n debe ofrecerse **por HTTP**, no por stdio (ver *MCP (Model Context Protocol)*).
 
 ## 10. Cómo se guarda un flujo
 Un flujo es un archivo JSON con una lista `nodes` (nombre, tipo, versión, posición, parámetros) y un objeto `connections` indexado por el nombre del nodo de origen:
@@ -154,4 +154,11 @@ Eso significa que un flujo **es un documento**: se exporta, se compara, se versi
 ## 12. Cómo seguir
 1. Corré `ejemplos/flujo-basico/` y mirá, nodo por nodo, qué entra y qué sale.
 2. Hacé `practica.md`.
-3. Seguí con los disparadores que exponen un flujo a otras personas: `../formularios-chat-n8n/`.
+3. Seguí con los disparadores que exponen un flujo a otras personas: *Formularios y chat con n8n*.
+
+## Ver también
+- [Formularios y chat con n8n](../formularios-chat-n8n/README.md)
+- [Los conceptos de Formularios y chat con n8n](../formularios-chat-n8n/conceptos.md)
+- [Agente y harness](../../fundamentos/agente-y-harness/README.md)
+- [Los problemas conocidos de Google Sheets en n8n](../google-sheets/problemas.md)
+- [MCP (Model Context Protocol)](../../protocolos/mcp/README.md)

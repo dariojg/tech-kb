@@ -12,7 +12,7 @@ Con Inspector:  vos    ───────────► Inspector     ──
 Con eso aislás el problema: si el servidor falla ahí, el problema es del servidor; si anda ahí y falla con el agente, el problema es **cómo el agente lo usa** (casi siempre, la descripción de la herramienta).
 
 ## 2. Cómo funciona por dentro
-El Inspector hace el mismo diálogo que cualquier cliente MCP (ver `../mcp/`, sección 5):
+El Inspector hace el mismo diálogo que cualquier cliente MCP (ver *MCP (Model Context Protocol)*, sección 5):
 ```text
 Inspector ──initialize──────────────► servidor      (acuerdan versión y capacidades)
 Inspector ──notifications/initialized►
@@ -62,3 +62,6 @@ Antes de conectar un servidor nuevo a Claude Code, opencode o n8n, hacé `tools/
 
 ## Siguiente paso
 `ejemplos/inspeccionar-inventario/` y `practica.md`.
+
+## Ver también
+- [MCP (Model Context Protocol)](../mcp/README.md)

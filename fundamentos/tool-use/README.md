@@ -3,7 +3,7 @@
 Cómo un modelo que solo produce texto logra "hacer cosas": pide una acción en un formato estructurado y un programa la ejecuta. Es el puente entre un modelo y un agente.
 
 - **Categoría:** Fundamentos
-- **Requisitos previos:** `../prompting/`, `../contexto/`
+- **Requisitos previos:** *Prompting*, *Contexto*
 
 ## Fuentes
 - Schick et al., *Toolformer*: https://arxiv.org/abs/2302.04761
@@ -16,3 +16,7 @@ Cómo un modelo que solo produce texto logra "hacer cosas": pide una acción en 
 1. `conceptos.md`.
 2. `ejemplos/tool_use_simulado.py` (`python3 ejemplos/tool_use_simulado.py`).
 3. `problemas.md`.
+
+## Ver también
+- [Prompting](../prompting/README.md)
+- [Contexto](../contexto/README.md)

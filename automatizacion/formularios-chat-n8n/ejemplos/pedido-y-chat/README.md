@@ -8,7 +8,7 @@ Un negocio quiere recibir pedidos por un formulario y que el equipo pueda hablar
 - `chat-eco.json`: Chat Trigger público → Edit Fields (arma el campo `output`).
 
 ## Requisitos
-n8n instalado (ver `../../../n8n/referencia.md`) y `NODES_EXCLUDE='[]'` para habilitar Execute Command.
+n8n instalado (ver la referencia de *n8n*) y `NODES_EXCLUDE='[]'` para habilitar Execute Command.
 
 ## Correrlo
 ```bash
@@ -43,5 +43,9 @@ Resultado: `{"output":"Recibi: hola equipo (sesion sesion-1)"}`.
 
 ## Variaciones
 - Cambiá el nodo "Armar respuesta" por un AI Agent con un modelo local (`modelos/ollama/`).
-- En el formulario, reemplazá Execute Command por el nodo de Google Sheets (`../../../google-sheets/`).
+- En el formulario, reemplazá Execute Command por el nodo de Google Sheets (*Google Sheets en n8n*).
 - Agregá autenticación Basic al formulario y probá con `curl -u`.
+
+## Ver también
+- [La referencia de n8n](../../../n8n/referencia.md)
+- [Google Sheets en n8n](../../../google-sheets/README.md)

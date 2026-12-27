@@ -1,7 +1,7 @@
 # Problemas conocidos de la API de Claude
 
 ## Suscripción no es API
-Tener una suscripción no da crédito de API. Un flujo automatizado que llama a la API se factura aparte. Ver `agentes/claude-code/problemas.md` para el caso de `claude -p`.
+Tener una suscripción no da crédito de API. Un flujo automatizado que llama a la API se factura aparte. Ver los problemas conocidos de *Claude Code* para el caso de `claude -p`.
 
 ## Bucle de herramientas sin tope
 Un error en la herramienta puede hacer que el modelo la reintente indefinidamente y consuma crédito. Poné un máximo de vueltas y un presupuesto.
@@ -23,3 +23,6 @@ Los modelos se deprecan. No fijes un identificador viejo en producción sin una 
 
 ## Clave en el repositorio
 Revocala y generá otra. Usá variables de entorno.
+
+## Ver también
+- [Los problemas conocidos de Claude Code](../../agentes/claude-code/problemas.md)

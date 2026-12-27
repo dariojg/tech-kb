@@ -19,7 +19,7 @@ Agente de programación y automatización de terminal, de código abierto y **in
 - CLI: https://opencode.ai/docs/cli/
 
 ## Qué es y para qué sirve
-Hace lo mismo que Claude Code en lo esencial (leer y editar archivos, ejecutar comandos, usar MCP, subagentes, reglas del proyecto), pero **el modelo es intercambiable**. Es la pieza que da independencia: si una suscripción se acaba o cambian las condiciones, cambiás una línea de configuración y seguís con otro proveedor o con un modelo local de `modelos/ollama`.
+Hace lo mismo que Claude Code en lo esencial (leer y editar archivos, ejecutar comandos, usar MCP, subagentes, reglas del proyecto), pero **el modelo es intercambiable**. Es la pieza que da independencia: si una suscripción se acaba o cambian las condiciones, cambiás una línea de configuración y seguís con otro proveedor o con un modelo local de *Ollama*.
 
 ## Cuidado con la versión
 El paquete `opencode-ai` de npm (1.19.6) y el paquete `@opencode/cli` (2.6.7) son generaciones distintas, con configuración diferente. Esta ficha describe la **V2**. Mucho material de internet describe la V1 (`permission`, `bash`, claves de MCP directamente bajo `mcp`).
@@ -30,3 +30,6 @@ El paquete `opencode-ai` de npm (1.19.6) y el paquete `@opencode/cli` (2.6.7) so
 2. `conceptos.md`
 3. `ejemplos/proyecto-con-agente/README.md`
 4. `practica.md`, `referencia.md`, `problemas.md`
+
+## Ver también
+- [Ollama](../../modelos/ollama/README.md)

@@ -21,5 +21,8 @@ MCP solo define cómo intercambiar contexto; no define cómo la aplicación usa 
 1. `quickstart.md` (instalar y hacer andar el hola mundo)
 2. `conceptos.md`
 3. `ejemplos/dialogo-jsonrpc/README.md` (los mensajes crudos)
-4. `../fastmcp/` para construir un servidor
+4. *FastMCP* para construir un servidor
 5. `practica.md`, `referencia.md`, `problemas.md`
+
+## Ver también
+- [FastMCP](../fastmcp/README.md)

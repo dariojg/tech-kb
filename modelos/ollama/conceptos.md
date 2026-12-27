@@ -40,7 +40,7 @@ Un modelo se identifica como `nombre:etiqueta`, por ejemplo `llama3.2:latest`. L
 
 **`/api/generate`:** un prompt suelto, una respuesta.
 
-**`/api/chat`:** una lista de mensajes con roles (`system`, `user`, `assistant`, `tool`). Es el que se usa casi siempre, porque refleja cómo funciona una conversación (ver `../../fundamentos/contexto/`).
+**`/api/chat`:** una lista de mensajes con roles (`system`, `user`, `assistant`, `tool`). Es el que se usa casi siempre, porque refleja cómo funciona una conversación (ver *Contexto*).
 
 ```bash
 curl http://localhost:11434/api/chat -d '{
@@ -54,14 +54,14 @@ curl http://localhost:11434/api/chat -d '{
 Por defecto `stream` es `true`: la respuesta llega en muchas líneas JSON, una por fragmento, cada una con un campo `done`. Es lo que permite mostrar el texto mientras se genera. Con `"stream": false` llega un solo objeto. Para scripts y flujos, `false` es más simple.
 
 ### Opciones de muestreo
-Van en `options`: `temperature`, `top_k`, `top_p`, `seed`, `num_predict`, `num_ctx`. Son las perillas de `../../fundamentos/muestreo/`:
+Van en `options`: `temperature`, `top_k`, `top_p`, `seed`, `num_predict`, `num_ctx`. Son las perillas de *Muestreo*:
 ```json
 { "options": { "temperature": 0, "seed": 42 } }
 ```
 Para tareas de extracción o clasificación, `temperature: 0` hace la respuesta más predecible; para escritura creativa, un valor mayor.
 
 ## 5. Contexto: la trampa del tamaño
-`num_ctx` es cuántos tokens entran en la conversación (ver `../../fundamentos/contexto/`). Lo que no cabe, **se descarta sin avisar**: el modelo "se olvida" del principio de tu texto y responde como si no existiera. Es la causa más común de "el modelo local no entendió mi documento".
+`num_ctx` es cuántos tokens entran en la conversación (ver *Contexto*). Lo que no cabe, **se descarta sin avisar**: el modelo "se olvida" del principio de tu texto y responde como si no existiera. Es la causa más común de "el modelo local no entendió mi documento".
 
 La documentación indica que el valor por defecto depende de la memoria de video: con menos de 24 GiB da 4000 tokens aproximadamente. Para agentes y herramientas recomienda al menos 64000. La página de preguntas frecuentes menciona 4096, lo que no coincide: **verificá con `ollama ps`**, que muestra el contexto real que está usando.
 
@@ -94,7 +94,7 @@ El campo `format` acepta un esquema JSON y **obliga** al modelo a responder con 
 Esto es lo que vuelve usable un modelo local **dentro de un flujo**: la respuesta se puede leer como datos (`{"categoria": "queja", "urgente": true}`), no como prosa que habría que interpretar. Ejemplo en `ejemplos/api-python/cliente.py`.
 
 ## 8. Herramientas
-En `/api/chat` se pasa `tools` con nombre, descripción y esquema de parámetros. Si el modelo decide usar una, la respuesta trae `message.tool_calls`. Tu programa la ejecuta y devuelve el resultado con un mensaje de rol `tool`, y el modelo continúa. Es el ciclo de `../../fundamentos/tool-use/`.
+En `/api/chat` se pasa `tools` con nombre, descripción y esquema de parámetros. Si el modelo decide usar una, la respuesta trae `message.tool_calls`. Tu programa la ejecuta y devuelve el resultado con un mensaje de rol `tool`, y el modelo continúa. Es el ciclo de *Uso de herramientas (tool use)*.
 
 **No todos los modelos soportan herramientas**, y los chicos las usan peor que los grandes: probalo con tu caso antes de construir encima.
 
@@ -115,4 +115,10 @@ Por defecto solo es local. Con `OLLAMA_HOST=0.0.0.0:11434` escucha en toda la re
 - **Mezcla (lo habitual en un sistema bien diseñado):** el modelo local para lo simple y frecuente, el de la nube para lo difícil y raro. Es una decisión de **costo y privacidad por tarea**, no una elección para todo el sistema.
 
 ## Siguiente paso
-Corré `ejemplos/api-python/` y hacé `practica.md`. Para usarlo desde un flujo, ver `../../automatizacion/n8n/`.
+Corré `ejemplos/api-python/` y hacé `practica.md`. Para usarlo desde un flujo, ver *n8n*.
+
+## Ver también
+- [Contexto](../../fundamentos/contexto/README.md)
+- [Muestreo](../../fundamentos/muestreo/README.md)
+- [Uso de herramientas (tool use)](../../fundamentos/tool-use/README.md)
+- [N8n](../../automatizacion/n8n/README.md)

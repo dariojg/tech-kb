@@ -102,4 +102,7 @@ context: fork
 ## Qué aprendiste con este ejemplo
 Una skill es **un procedimiento guardado**. Se carga solo cuando lo necesitás, puede traer **datos frescos** del sistema con `` !`comando` ``, y `disable-model-invocation` decide si la dispara Claude o la disparás vos.
 
-Basado en: [Skills](https://code.claude.com/docs/en/skills). Concepto completo en `../../conceptos.md`, sección 7.
+Basado en: [Skills](https://code.claude.com/docs/en/skills). Concepto completo en los conceptos de *Claude Code*, sección 7.
+
+## Ver también
+- [Los conceptos de Claude Code](../../conceptos.md)

@@ -26,7 +26,10 @@ Con tu propio texto:
 ```
 
 ## 3. Comprobar sin escuchar
-Pasá `frase.wav` por Whisper (`../whisper/quickstart.md`): debe devolver el mismo texto.
+Pasá `frase.wav` por Whisper (el quick start de *Whisper*): debe devolver el mismo texto.
 
 ## Siguiente paso
 `conceptos.md` y `practica.md`.
+
+## Ver también
+- [El quick start de Whisper](../whisper/quickstart.md)

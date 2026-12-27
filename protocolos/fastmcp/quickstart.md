@@ -51,7 +51,10 @@ Resultado: `['saludar']` y `Hola, Ana`.
 ```bash
 .venv/bin/fastmcp run hola.py --transport http --port 8765
 ```
-Endpoint: `http://127.0.0.1:8765/mcp`. Probalo con el Inspector (`../mcp-inspector/quickstart.md`).
+Endpoint: `http://127.0.0.1:8765/mcp`. Probalo con el Inspector (el quick start de *MCP Inspector*).
 
 ## Siguiente paso
 `conceptos.md` y `ejemplos/servidor-inventario/`.
+
+## Ver también
+- [El quick start de MCP Inspector](../mcp-inspector/quickstart.md)

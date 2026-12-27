@@ -2,8 +2,8 @@
 
 ## 1. El problema
 Querés que un modelo conteste preguntas sobre **tus** documentos: el manual de tu empresa, tus notas, un contrato. Tres obstáculos:
-1. **No los conoce:** no estaban en su entrenamiento (`../entrenamiento/`).
-2. **No entran todos en el contexto:** tenés cientos de páginas (`../contexto/`).
+1. **No los conoce:** no estaban en su entrenamiento (*Entrenamiento*).
+2. **No entran todos en el contexto:** tenés cientos de páginas (*Contexto*).
 3. **Pegar todo es caro y empeora la respuesta** ("perdido en el medio").
 
 ## 2. La idea
@@ -31,7 +31,7 @@ documentos ──▶ 1. LIMPIAR ──▶ 2. FRAGMENTAR ──▶ 3. EMBEBER ─
                                   (chunks)       (vectores)      (base de vectores)
 ```
 1. **Fragmentar (chunking):** partir los documentos en trozos de tamaño manejable. Es una decisión clave (ver sección 4).
-2. **Embeber:** convertir cada fragmento en un vector (`../embeddings/`).
+2. **Embeber:** convertir cada fragmento en un vector (*Embeddings*).
 3. **Guardar:** en un índice que permita buscar por cercanía.
 
 ### Fase B: responder (cada pregunta)
@@ -121,9 +121,16 @@ Un RAG falla en dos lugares distintos, y hay que medirlos por separado:
 Armá un conjunto de **preguntas con su respuesta esperada y el fragmento donde está**, y probá cada vez que cambies algo.
 
 ## 9. Variantes (nombres que vas a encontrar)
-- **RAG agéntico:** el modelo decide **cuándo y qué buscar**, con la búsqueda como una herramienta (ver `../tool-use/`).
+- **RAG agéntico:** el modelo decide **cuándo y qué buscar**, con la búsqueda como una herramienta (ver *Uso de herramientas (tool use)*).
 - **Búsqueda con herramientas en lugar de índice:** para código, a veces alcanza con buscar archivos por nombre y contenido en tiempo real.
 - **Grafos de conocimiento:** guardar relaciones entre entidades para consultar conexiones.
 
 ## Para seguir
-Para entender por qué incluso con RAG puede inventar: `../alucinaciones-y-limites/`.
+Para entender por qué incluso con RAG puede inventar: *Alucinaciones y límites*.
+
+## Ver también
+- [Entrenamiento](../entrenamiento/README.md)
+- [Contexto](../contexto/README.md)
+- [Embeddings](../embeddings/README.md)
+- [Uso de herramientas (tool use)](../tool-use/README.md)
+- [Alucinaciones y límites](../alucinaciones-y-limites/README.md)

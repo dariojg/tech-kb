@@ -46,5 +46,8 @@ Con el nombre viejo `message/send` el servidor responde `Method not found` (cód
 
 ## Variaciones
 - Pasá `streaming=True` en el cliente y en la tarjeta para recibir los estados a medida que ocurren.
-- Cambiá el ejecutor para llamar a un modelo (por ejemplo `modelos/ollama`).
+- Cambiá el ejecutor para llamar a un modelo (por ejemplo *Ollama*).
 - Hacé que el agente pida más información con `TASK_STATE_INPUT_REQUIRED`.
+
+## Ver también
+- [Ollama](../../../../modelos/ollama/README.md)

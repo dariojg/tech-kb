@@ -140,4 +140,7 @@ Leelo como una narración: "nació la tarea", "estoy trabajando", "acá está el
 - **Quizá no:** si ambos "agentes" están en el mismo programa y comparten código, una llamada directa o un subagente es más simple. A2A paga su complejidad cuando hay **límites reales** (otro equipo, otro proveedor, otra máquina).
 
 ## Siguiente paso
-Corré `ejemplos/agente-resumen/` y mirá la conversación con `../a2a-inspector/`.
+Corré `ejemplos/agente-resumen/` y mirá la conversación con *A2A Inspector*.
+
+## Ver también
+- [A2A Inspector](../a2a-inspector/README.md)

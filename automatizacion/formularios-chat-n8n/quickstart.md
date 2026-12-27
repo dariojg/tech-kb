@@ -3,7 +3,7 @@
 Objetivo: tener un formulario web y un chat funcionando en tu n8n local.
 
 ## Requisitos
-n8n instalado y funcionando (ver `../n8n/quickstart.md`).
+n8n instalado y funcionando (ver el quick start de *n8n*).
 
 ## 1. Importar y publicar los dos flujos
 ```bash
@@ -34,3 +34,6 @@ Resultado: `{"output":"Recibi: hola equipo (sesion sesion-1)"}`.
 
 ## Siguiente paso
 `conceptos.md` y `practica.md`.
+
+## Ver también
+- [El quick start de n8n](../n8n/quickstart.md)

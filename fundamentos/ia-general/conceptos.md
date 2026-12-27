@@ -39,19 +39,19 @@ Lo útil de ese enfoque: **AGI deja de ser un umbral binario** y pasa a ser una 
 **Los sistemas actuales (LLM y agentes) muestran:**
 - Amplitud inusual: escriben, programan, traducen, razonan sobre problemas muy variados con **un mismo modelo**.
 - Rendimiento alto o experto en muchos exámenes y tareas definidas.
-- Capacidad de usar herramientas y encadenar pasos (`../agente-y-harness/`).
+- Capacidad de usar herramientas y encadenar pasos (*Agente y harness*).
 
-**Y todavía tienen límites claros** (varios ya vistos en `../alucinaciones-y-limites/`):
+**Y todavía tienen límites claros** (varios ya vistos en *Alucinaciones y límites*):
 - **Fiabilidad irregular:** brillantes en una tarea y torpes en una variante simple.
 - **Alucinaciones** y falta de calibración sobre lo que saben.
-- **Aprendizaje:** no aprenden de la experiencia durante el uso; su conocimiento se fija en el entrenamiento (`../entrenamiento/`) y lo "nuevo" vive solo en el contexto.
+- **Aprendizaje:** no aprenden de la experiencia durante el uso; su conocimiento se fija en el entrenamiento (*Entrenamiento*) y lo "nuevo" vive solo en el contexto.
 - **Autonomía larga y confiable:** en tareas extensas se pierden, acumulan errores o se desvían.
 - **Eficiencia al aprender:** necesitan cantidades de datos enormes comparadas con una persona.
 - **Comprensión del mundo físico y causal:** menos sólida que su soltura con el lenguaje.
 - **Metas propias:** no tienen deseos ni objetivos propios en sentido humano; persiguen lo que se les indica.
 
 ## 4. Cómo se intenta medir
-- **Exámenes y *benchmarks*** (pruebas estandarizadas): útiles, pero se **saturan** (los modelos llegan al tope) y pueden **contaminarse** (estar en los datos de entrenamiento, `../entrenamiento/`).
+- **Exámenes y *benchmarks*** (pruebas estandarizadas): útiles, pero se **saturan** (los modelos llegan al tope) y pueden **contaminarse** (estar en los datos de entrenamiento, *Entrenamiento*).
 - **ARC** (Chollet): rompecabezas visuales que exigen **inferir una regla nueva** a partir de pocos ejemplos; pensado para medir **eficiencia de aprendizaje** y no memorización.
 - **Tareas largas del mundo real:** cuánto tiempo puede trabajar solo un agente en un proyecto antes de fallar.
 - **Evaluaciones de uso económico:** qué parte de los trabajos puede hacer.
@@ -62,7 +62,7 @@ Lo útil de ese enfoque: **AGI deja de ser un umbral binario** y pasa a ser una 
 
 | Posición | Idea | Argumento típico |
 |---|---|---|
-| **Escalar alcanza** | más datos, cómputo y mejoras de entrenamiento llevan a AGI | las leyes de escala han sido sorprendentemente regulares (`../entrenamiento/`) |
+| **Escalar alcanza** | más datos, cómputo y mejoras de entrenamiento llevan a AGI | las leyes de escala han sido sorprendentemente regulares (*Entrenamiento*) |
 | **Hace falta algo más** | los LLM solos no alcanzan: faltan modelos del mundo, memoria, planificación, aprendizaje continuo | los límites de la sección 3 persisten al crecer |
 | **Es el concepto el que está mal** | "inteligencia general" no es una cosa única medible | la inteligencia humana tampoco es un solo número; los sistemas son distintos de nosotros |
 | **"Loros estocásticos"** | los modelos recombinan patrones sin comprensión | (Bender et al.) pone el foco en daños presentes más que en AGI |
@@ -114,3 +114,8 @@ Preguntas para filtrar:
 4. **Hay desacuerdo genuino** sobre si escalar alcanza y sobre los plazos.
 5. **Los riesgos reales ya existen,** y los de largo plazo se toman en serio por parte de especialistas, junto con los beneficios.
 6. **Tu ventaja está en dirigir, evaluar y decidir.**
+
+## Ver también
+- [Agente y harness](../agente-y-harness/README.md)
+- [Alucinaciones y límites](../alucinaciones-y-limites/README.md)
+- [Entrenamiento](../entrenamiento/README.md)

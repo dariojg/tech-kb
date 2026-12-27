@@ -19,7 +19,7 @@ Host (Claude Code, n8n, un chat)
 - **Cliente:** una pieza interna del host que mantiene **una** conexión con **un** servidor. Si conectás tres servidores, el host crea tres clientes.
 - **Servidor:** un programa que ofrece capacidades. Puede correr en tu máquina o en otra.
 
-Confusión frecuente: "el cliente MCP" no es el modelo. **El modelo nunca habla MCP.** El modelo lee texto y produce texto (entre ellos, pedidos de usar herramientas). Quien habla MCP es el programa que lo rodea. Es lo mismo que en cualquier uso de herramientas (ver `../../fundamentos/tool-use/`): el modelo *pide*, el programa *ejecuta*.
+Confusión frecuente: "el cliente MCP" no es el modelo. **El modelo nunca habla MCP.** El modelo lee texto y produce texto (entre ellos, pedidos de usar herramientas). Quien habla MCP es el programa que lo rodea. Es lo mismo que en cualquier uso de herramientas (ver *Uso de herramientas (tool use)*): el modelo *pide*, el programa *ejecuta*.
 
 ## 3. Cómo se habla: mensajes JSON-RPC
 Debajo de MCP hay dos capas.
@@ -119,15 +119,26 @@ Criterio práctico: instalar un servidor MCP ajeno es como instalar un programa.
 ## 10. Cuándo MCP y cuándo no
 - **Sí:** una capacidad que querés usar desde varios programas, o que un agente debe descubrir y combinar con otras.
 - **Quizá no:** una acción puntual que un script resuelve sin que ningún agente intervenga; ahí un script o un nodo de n8n alcanza.
-- **Alternativa para agentes de código:** una skill con un script (ver `../../agentes/skills-agents-md/`) es más simple si solo la usa un agente y no hace falta un proceso aparte.
+- **Alternativa para agentes de código:** una skill con un script (ver *Skills y AGENTS.md*) es más simple si solo la usa un agente y no hace falta un proceso aparte.
 
 ## 11. Cómo se conecta con el resto del repo
-- Construir un servidor: `../fastmcp/` (Python) y `../mcp-typescript-sdk/` (TypeScript).
-- Probarlo sin un agente: `../mcp-inspector/`.
-- Agregarle interfaz: `../mcp-apps/`.
-- Usarlo desde Claude Code: `../../agentes/claude-code/conceptos.md`.
-- Consumirlo o exponerlo desde n8n: `../../automatizacion/n8n/conceptos.md`, sección 9.
-- Comparar con la comunicación entre agentes: `../a2a/`.
+- Construir un servidor: *FastMCP* (Python) y *SDK de TypeScript para MCP* (TypeScript).
+- Probarlo sin un agente: *MCP Inspector*.
+- Agregarle interfaz: *MCP Apps*.
+- Usarlo desde Claude Code: los conceptos de *Claude Code*.
+- Consumirlo o exponerlo desde n8n: los conceptos de *n8n*, sección 9.
+- Comparar con la comunicación entre agentes: *A2A (Agent2Agent)*.
 
 ## Siguiente paso
 Corré `ejemplos/dialogo-jsonrpc/` y mirá cada mensaje. Después, `practica.md`.
+
+## Ver también
+- [Uso de herramientas (tool use)](../../fundamentos/tool-use/README.md)
+- [Skills y AGENTS.md](../../agentes/skills-agents-md/README.md)
+- [FastMCP](../fastmcp/README.md)
+- [SDK de TypeScript para MCP](../mcp-typescript-sdk/README.md)
+- [MCP Inspector](../mcp-inspector/README.md)
+- [MCP Apps](../mcp-apps/README.md)
+- [Los conceptos de Claude Code](../../agentes/claude-code/conceptos.md)
+- [Los conceptos de n8n](../../automatizacion/n8n/conceptos.md)
+- [A2A (Agent2Agent)](../a2a/README.md)

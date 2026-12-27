@@ -7,7 +7,7 @@ Descargá Obsidian desde https://obsidian.md/download (la aplicación es gratuit
 
 ## 2. Hola mundo
 1. En Obsidian: **Abrir carpeta como bóveda**.
-2. Elegí `conocimiento/obsidian/ejemplos/analizar-boveda/boveda-de-ejemplo/`.
+2. Elegí el ejemplo «analizar-boveda» de *Obsidian*.
 3. Abrí `Inicio` y seguí los enlaces. En la nota `Criterios de diseño`, abrí el panel de **retroenlaces**. Abrí también la vista de gráfico.
 
 ## 3. Lo mismo sin Obsidian
@@ -22,3 +22,6 @@ Creá una carpeta, abrila como bóveda y escribí una nota con un enlace: `[[Otr
 
 ## Siguiente paso
 `conceptos.md`.
+
+## Ver también
+- [El ejemplo «analizar-boveda» de Obsidian](README.md)

@@ -15,8 +15,8 @@ Inicio manual ──► Crear items ──► Calcular largo ──► Ejecutar 
 4. **Ejecutar comando** (Execute Command): corre `echo "{{ $json.texto }} tiene {{ $json.largo }} caracteres"` una vez por item.
 
 ## Requisitos
-- Node.js 20.19 a 24.x según la documentación. **Se probó con Node 26 y funcionó**, ver `../../problemas.md`.
-- n8n instalado (ver `../../referencia.md`).
+- Node.js 20.19 a 24.x según la documentación. **Se probó con Node 26 y funcionó**, ver los problemas conocidos de *n8n*.
+- n8n instalado (ver la referencia de *n8n*).
 - El nodo Execute Command habilitado con `NODES_EXCLUDE='[]'`.
 
 ## Cómo correrlo
@@ -50,3 +50,7 @@ Sin `NODES_EXCLUDE='[]'`, la ejecución falla con `Unrecognized node type: n8n-n
 
 ## Abrirlo en la interfaz
 `n8n start` y abrí http://localhost:5678. Importá `workflow.json` desde el menú del lienzo.
+
+## Ver también
+- [Los problemas conocidos de n8n](../../problemas.md)
+- [La referencia de n8n](../../referencia.md)

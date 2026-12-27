@@ -24,9 +24,12 @@ Los dos archivos van junto al script (no se incluyen en el repositorio: pesan m�
 Salida de la primera: `frase.wav: 3.4 s a 24000 Hz`.
 
 ## Verificarlo sin escuchar
-Pasá el WAV por `modelos/whisper/ejemplos/transcribir/`: debería volver el mismo texto.
+Pasá el WAV por el ejemplo «transcribir» de *Whisper*: debería volver el mismo texto.
 
 ## Variaciones
 - Probá `em_alex` o `em_santa` y escuchá la diferencia.
 - Cambiá `speed` a 0,8 y a 1,2.
 - Partí un texto largo en oraciones y concatená los audios.
+
+## Ver también
+- [El ejemplo «transcribir» de Whisper](../../../whisper/ejemplos/transcribir/README.md)

@@ -36,7 +36,7 @@ Se vuelve realmente útil cuando lo configurás: CLAUDE.md (reglas), skills (pro
 5. `practica.md`: ejercicios en orden y preguntas de autoevaluación para comprobar que lo entendiste.
 
 ## Alternativas y cuándo conviene cada una
-- **opencode** (`../opencode/`): agente de terminal abierto, agnóstico del proveedor del modelo; sirve cuando querés usar un modelo gratuito o local.
+- **opencode**: agente de terminal abierto, agnóstico del proveedor del modelo; sirve cuando querés usar un modelo gratuito o local.
 - Los demás agentes de terminal existen pero no los analicé todavía.
 
 ## Contenido de esta carpeta
@@ -45,3 +45,6 @@ Se vuelve realmente útil cuando lo configurás: CLAUDE.md (reglas), skills (pro
 
 ## Para empezar
 Mirá `quickstart.md`: instalación y un hola mundo en pocos pasos.
+
+## Ver también
+- [Opencode](../opencode/README.md)

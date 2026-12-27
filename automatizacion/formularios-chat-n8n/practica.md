@@ -8,7 +8,7 @@
 **4.** Probá la URL de prueba del formulario desde el editor y compará con la de producción.
 **5.** Importá y publicá `chat-eco.json` y conversá con él. Mandá dos mensajes con el mismo `sessionId` y dos con distinto.
 **6.** Cambiá `responseMode` y el campo de salida (`output` → `respuesta`): ¿qué recibe el chat?
-**7.** Reemplazá el nodo de respuesta por un AI Agent con memoria (ver `../n8n/conceptos.md`).
+**7.** Reemplazá el nodo de respuesta por un AI Agent con memoria (ver los conceptos de *n8n*).
 **8.** Agregá autenticación Basic al formulario y probá sin credencial.
 **9.** Intentá una inyección: enviá un nombre como `x; echo hackeado` y observá qué ocurre en el archivo. Corregí el flujo para que no pase.
 <details><summary>Pista</summary>No pases datos de la persona a un comando de shell; guardalos con un nodo que no interprete texto (una hoja, un archivo con otro nodo).</details>
@@ -22,3 +22,6 @@ Un formulario que recibe un pedido, lo guarda en una hoja y responde por chat co
 - ¿Para qué sirve `sessionId`?
 - ¿Por qué un chat público puede costar dinero?
 - ¿Qué riesgo trae pasar el texto de un formulario a un comando?
+
+## Ver también
+- [Los conceptos de n8n](../n8n/conceptos.md)

@@ -20,7 +20,7 @@ Interfaz programática para los modelos de Google, con un **nivel gratuito**. Es
 (Las rutas antiguas `ai.google.dev/gemini-api/docs/...` redirigen a estas.)
 
 ## Qué es y para qué sirve
-Hace lo mismo que `../claude-api/`: recibe una conversación y devuelve texto, con herramientas y salida estructurada. Dos razones para tenerla en tu repertorio: el nivel gratuito, y que se puede usar con el mismo código que otros proveedores mediante la **ruta compatible con OpenAI**.
+Hace lo mismo que *API de Claude*: recibe una conversación y devuelve texto, con herramientas y salida estructurada. Dos razones para tenerla en tu repertorio: el nivel gratuito, y que se puede usar con el mismo código que otros proveedores mediante la **ruta compatible con OpenAI**.
 
 ## Orden de lectura
 
@@ -28,3 +28,6 @@ Hace lo mismo que `../claude-api/`: recibe una conversación y devuelve texto, c
 2. `conceptos.md`
 3. `ejemplos/cliente-compatible-openai/README.md`
 4. `practica.md`, `referencia.md`, `problemas.md`
+
+## Ver también
+- [API de Claude](../claude-api/README.md)

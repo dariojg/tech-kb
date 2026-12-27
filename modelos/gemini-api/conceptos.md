@@ -10,8 +10,8 @@ Es una pieza útil de un sistema con varios proveedores: un modelo gratuito como
 tu programa ──HTTPS POST (clave + modelo + mensajes + herramientas)──► API de Gemini
 tu programa ◄───────── respuesta (texto y/o pedidos de herramienta + conteo de tokens) ─────┘
 ```
-- Cada llamada es **independiente**: la API no recuerda nada entre una y otra. Si querés una conversación, tu programa reenvía los mensajes anteriores (el mismo principio de `../../fundamentos/contexto/`).
-- Si el modelo decide usar una herramienta, la respuesta no trae texto final sino un **pedido de llamada**; tu programa la ejecuta y envía el resultado en la llamada siguiente (el bucle de `../../fundamentos/tool-use/`).
+- Cada llamada es **independiente**: la API no recuerda nada entre una y otra. Si querés una conversación, tu programa reenvía los mensajes anteriores (el mismo principio de *Contexto*).
+- Si el modelo decide usar una herramienta, la respuesta no trae texto final sino un **pedido de llamada**; tu programa la ejecuta y envía el resultado en la llamada siguiente (el bucle de *Uso de herramientas (tool use)*).
 - Hay **dos caminos** para llamar: la API propia de Gemini y una ruta **compatible con OpenAI** (sección 4).
 
 ## 3. Obtener acceso
@@ -46,12 +46,12 @@ client.chat.completions.create(model="gemini-helium", messages=[...])
 Soporta chat, transmisión, llamado a funciones, entrada de imágenes, salida estructurada y embeddings; la documentación la describe como "en beta".
 
 ## 5. Por qué la ruta compatible importa en tu diseño
-El mismo código sirve para Gemini, para Ollama (`../ollama/`, que ofrece `/v1/`) y para otros proveedores. **Cambiar de proveedor es cambiar tres valores**: `base_url`, `api_key` y `model`. Es una forma concreta de **portabilidad**: el plan B no requiere reescribir nada. Se vio en el ejemplo: el mismo cliente habló con un servidor que imitaba la ruta de Gemini.
+El mismo código sirve para Gemini, para Ollama (*Ollama*, que ofrece `/v1/`) y para otros proveedores. **Cambiar de proveedor es cambiar tres valores**: `base_url`, `api_key` y `model`. Es una forma concreta de **portabilidad**: el plan B no requiere reescribir nada. Se vio en el ejemplo: el mismo cliente habló con un servidor que imitaba la ruta de Gemini.
 
 Criterio: usá la ruta compatible cuando valoras la portabilidad y tu caso es chat con herramientas; usá la API nativa cuando necesitás funciones propias de Gemini que la ruta compatible no expone.
 
 ## 6. Herramientas
-Se declaran con nombre, descripción y esquema; el modelo devuelve un pedido de llamada con nombre y argumentos, y tu código la ejecuta y devuelve el resultado. Es el mismo ciclo de `../claude-api/conceptos.md`, sección 5. En la ruta compatible, el formato es el de OpenAI: `tools` con `type: "function"`, y la respuesta trae `tool_calls`. Probado: el cliente leyó `stock {'sku': 'silla'}` de un pedido de herramienta.
+Se declaran con nombre, descripción y esquema; el modelo devuelve un pedido de llamada con nombre y argumentos, y tu código la ejecuta y devuelve el resultado. Es el mismo ciclo de los conceptos de *API de Claude*, sección 5. En la ruta compatible, el formato es el de OpenAI: `tools` con `type: "function"`, y la respuesta trae `tool_calls`. Probado: el cliente leyó `stock {'sku': 'silla'}` de un pedido de herramienta.
 
 En la API nativa, la respuesta trae un paso `function_call` y el resultado se devuelve como un paso `function_result`; las declaraciones de herramientas **no se guardan** con la interacción, hay que reenviarlas en cada llamada.
 
@@ -69,10 +69,18 @@ Existe un nivel gratuito. Tres cosas que hay que saber (verificalas en la págin
 3. Los proyectos adicionales pueden requerir verificación para usar el nivel gratuito.
 
 ## 9. Embeddings
-Hay dos modelos de embeddings: uno multimodal (texto, imagen, video, audio, PDF) y uno solo de texto. Se pueden reducir las dimensiones con `output_dimensionality`. Es la base de `../../fundamentos/embeddings/` y de `../../fundamentos/rag/`.
+Hay dos modelos de embeddings: uno multimodal (texto, imagen, video, audio, PDF) y uno solo de texto. Se pueden reducir las dimensiones con `output_dimensionality`. Es la base de *Embeddings* y de *RAG*.
 
 ## 10. Modelos
 Los nombres cambian con rapidez y la documentación marca reenrutamientos y bajas. Consultá la página de modelos; usá los alias (`gemini-flash-latest`) con cuidado, porque cambian de modelo **sin avisarte** y tu flujo puede empezar a comportarse distinto un día.
 
 ## Siguiente paso
 `ejemplos/cliente-compatible-openai/` y `practica.md`.
+
+## Ver también
+- [Contexto](../../fundamentos/contexto/README.md)
+- [Uso de herramientas (tool use)](../../fundamentos/tool-use/README.md)
+- [Ollama](../ollama/README.md)
+- [Los conceptos de API de Claude](../claude-api/conceptos.md)
+- [Embeddings](../../fundamentos/embeddings/README.md)
+- [RAG](../../fundamentos/rag/README.md)

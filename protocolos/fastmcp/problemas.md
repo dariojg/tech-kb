@@ -13,10 +13,13 @@ Variables globales viven en el proceso. Con stdio, el proceso muere con la sesi�
 `"10"` se acepta como `10`. Si importa, `strict_input_validation=True`.
 
 ## Llamar al servidor HTTP con `curl` falla sin `initialize`
-`Bad Request: Missing session ID`. Seguí el diálogo de `protocolos/mcp/ejemplos/dialogo-jsonrpc/`.
+`Bad Request: Missing session ID`. Seguí el diálogo de el ejemplo «dialogo-jsonrpc» de *MCP (Model Context Protocol)*.
 
 ## El Inspector funciona por stdio
 Según la documentación, `fastmcp dev inspector` usa stdio; para probar HTTP, levantá el servidor aparte y apuntá el Inspector a la URL.
 
 ## Una función con `*args` no es herramienta
 No se admiten `*args` ni `**kwargs`.
+
+## Ver también
+- [El ejemplo «dialogo-jsonrpc» de MCP (Model Context Protocol)](../mcp/ejemplos/dialogo-jsonrpc/README.md)

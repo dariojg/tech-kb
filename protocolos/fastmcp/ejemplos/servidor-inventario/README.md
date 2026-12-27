@@ -41,4 +41,7 @@ claude mcp add inventario -- /ruta/.venv/bin/python /ruta/servidor.py
 ## Variaciones
 - Agregá una herramienta `vender` que reste stock y falle si no alcanza.
 - Guardá `STOCK` en un archivo JSON.
-- Mirá el diálogo crudo con `protocolos/mcp/ejemplos/dialogo-jsonrpc/`.
+- Mirá el diálogo crudo con el ejemplo «dialogo-jsonrpc» de *MCP (Model Context Protocol)*.
+
+## Ver también
+- [El ejemplo «dialogo-jsonrpc» de MCP (Model Context Protocol)](../../../mcp/ejemplos/dialogo-jsonrpc/README.md)

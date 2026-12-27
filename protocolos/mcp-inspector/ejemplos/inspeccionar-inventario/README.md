@@ -1,7 +1,7 @@
 # Inspeccionar el servidor de inventario
 
 ## Escenario
-Tenés el servidor de `protocolos/fastmcp/ejemplos/servidor-inventario/` y querés comprobar que está bien antes de dárselo a un agente.
+Tenés el servidor de el ejemplo «servidor-inventario» de *FastMCP* y querés comprobar que está bien antes de dárselo a un agente.
 
 ## Pasos
 ```bash
@@ -33,3 +33,6 @@ Abre una interfaz en el navegador. Elegí el transporte, pegá la URL, conectá 
 - Llamá a `reponer` con `cantidad=0` y leé el error.
 - Cambiá `sku=SILLA` por `sku=INEXISTENTE`.
 - Probalo por stdio: en vez de la URL pasale el comando que lanza el servidor.
+
+## Ver también
+- [El ejemplo «servidor-inventario» de FastMCP](../../../fastmcp/ejemplos/servidor-inventario/README.md)

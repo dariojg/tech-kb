@@ -3,7 +3,7 @@
 Qué es un token, cómo se construye el vocabulario de un modelo y por qué eso afecta costo, límites, idioma y hasta errores curiosos como no saber contar letras.
 
 - **Categoría:** Fundamentos
-- **Requisitos previos:** `../llm/`
+- **Requisitos previos:** *LLM*
 
 ## Fuentes
 - Sennrich et al., *Neural Machine Translation of Rare Words with Subword Units* (BPE): https://arxiv.org/abs/1508.07909
@@ -15,3 +15,6 @@ Qué es un token, cómo se construye el vocabulario de un modelo y por qué eso 
 1. `conceptos.md`.
 2. `ejemplos/bpe_juguete.py` (`python3 ejemplos/bpe_juguete.py`).
 3. `referencia.md` (medir tokens) y `problemas.md` (trampas).
+
+## Ver también
+- [LLM](../llm/README.md)

@@ -27,8 +27,11 @@ claude -p "Deci hola en una palabra"
 
 ## 3. Primeros hábitos
 - `/help` lista los comandos.
-- Crear un `CLAUDE.md` con las reglas del proyecto (ver `../skills-agents-md/quickstart.md`).
+- Crear un `CLAUDE.md` con las reglas del proyecto (ver el quick start de *Skills y AGENTS.md*).
 - Probá el ejemplo `skill-resumen-diff` de este repositorio.
 
 ## Siguiente paso
 `conceptos.md`.
+
+## Ver también
+- [El quick start de Skills y AGENTS.md](../skills-agents-md/quickstart.md)

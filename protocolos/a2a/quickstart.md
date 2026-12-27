@@ -27,4 +27,7 @@ ss -ltnp | grep ':9999'     # buscá el PID y hacé kill <PID>
 ```
 
 ## Siguiente paso
-`conceptos.md` y `../a2a-inspector/quickstart.md` para mirar el tráfico.
+`conceptos.md` y el quick start de *A2A Inspector* para mirar el tráfico.
+
+## Ver también
+- [El quick start de A2A Inspector](../a2a-inspector/quickstart.md)

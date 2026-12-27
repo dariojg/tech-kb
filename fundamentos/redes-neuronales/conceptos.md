@@ -52,7 +52,7 @@ La activación introduce una **curvatura** que permite aprender relaciones compl
 |---|---|---|
 | **ReLU** | deja pasar lo positivo, anula lo negativo | `max(0, z)` |
 | **Sigmoide** | comprime a un valor entre 0 y 1 | curva en S |
-| **Softmax** | convierte varios puntajes en porcentajes que suman 100 % | se usa al final de un LLM (ver `../muestreo/`) |
+| **Softmax** | convierte varios puntajes en porcentajes que suman 100 % | se usa al final de un LLM (ver *Muestreo*) |
 
 ### La demostración clásica: XOR
 XOR significa "uno u otro, pero no ambos":
@@ -82,7 +82,7 @@ Con **17 parámetros** la red aprendió algo que ninguna neurona sola podía. La
 
 ## 5. Cómo aprende: el ciclo de entrenamiento
 
-Es el mismo ciclo que viste en `../ia-generativa/`, ahora con precisión:
+Es el mismo ciclo que viste en *IA generativa*, ahora con precisión:
 
 ```text
 repetir muchas veces:
@@ -103,7 +103,7 @@ El **gradiente** de un peso indica **hacia dónde sube el error**. Para bajar el
 ```text
 peso_nuevo = peso_viejo − tasa_de_aprendizaje × gradiente
 ```
-Analogía: **bajar una montaña con niebla.** No ves el valle, pero sentís la pendiente bajo los pies. Das un paso cuesta abajo, volvés a sentir, y repetís. La **tasa de aprendizaje** es el tamaño del paso: muy chico y tardás eternidades; muy grande y te pasás de largo (se ve en `../entrenamiento/`).
+Analogía: **bajar una montaña con niebla.** No ves el valle, pero sentís la pendiente bajo los pies. Das un paso cuesta abajo, volvés a sentir, y repetís. La **tasa de aprendizaje** es el tamaño del paso: muy chico y tardás eternidades; muy grande y te pasás de largo (se ve en *Entrenamiento*).
 
 ## 6. Todo es multiplicación de matrices (y por eso las GPU)
 Calcular una capa entera es **una multiplicación de matrices**: la matriz de pesos por el vector de entradas. Esa operación se puede repartir en miles de cálculos independientes, que es justo lo que hacen bien las **GPU** (tarjetas gráficas). Por eso el auge de la IA depende tanto de ese hardware: no porque la matemática sea nueva (la retropropagación data de los años 80), sino porque **ahora se puede hacer a escala**.
@@ -121,7 +121,7 @@ La estructura de las conexiones se adapta al tipo de dato:
 | **Perceptrón multicapa (MLP)** | datos tabulares, partes internas de redes mayores | capas completamente conectadas, como el ejemplo |
 | **Convolucional (CNN)** | imágenes | filtros pequeños que recorren la imagen buscando patrones locales |
 | **Recurrente (RNN)** | secuencias (texto, audio) | procesa en orden, con una "memoria" que se pasa al siguiente paso |
-| **Transformer** | texto, y hoy casi todo | atención: cada elemento mira a todos los demás a la vez (ver `../llm/`) |
+| **Transformer** | texto, y hoy casi todo | atención: cada elemento mira a todos los demás a la vez (ver *LLM*) |
 
 Los LLM actuales son **redes neuronales con arquitectura transformer**, de decenas de capas y miles de millones de pesos. Lo que viste con 17 parámetros es el mismo mecanismo.
 
@@ -144,4 +144,10 @@ Los LLM actuales son **redes neuronales con arquitectura transformer**, de decen
 5. **Nadie programa lo que la red "sabe":** sale de los ejemplos, y por eso es difícil de inspeccionar.
 
 ## Para seguir
-Ahora que sabés qué es una red, el siguiente tema abre la que más importa: `../llm/`, una red neuronal transformer que predice texto.
+Ahora que sabés qué es una red, el siguiente tema abre la que más importa: *LLM*, una red neuronal transformer que predice texto.
+
+## Ver también
+- [Muestreo](../muestreo/README.md)
+- [IA generativa](../ia-generativa/README.md)
+- [Entrenamiento](../entrenamiento/README.md)
+- [LLM](../llm/README.md)

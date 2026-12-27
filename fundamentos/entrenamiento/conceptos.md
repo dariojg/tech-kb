@@ -25,7 +25,7 @@ Un modelo recién creado tiene sus parámetros al azar y no sabe nada. ¿Cómo l
 ## 2. Etapa 1: preentrenamiento
 **Objetivo:** que el modelo prediga el siguiente token en cantidades enormes de texto (libros, sitios web, código, artículos…).
 
-El ciclo es el de `../redes-neuronales/`: dar un fragmento, predecir el token siguiente, medir el error (cuánta probabilidad le dio al token correcto) y ajustar los pesos para equivocarse menos. Se repite sobre billones de tokens. Con esto aprende, sin que nadie se lo enseñe explícitamente: gramática, hechos, estilos, programación, patrones de razonamiento. **No hay etiquetas humanas**: el propio texto contiene la "respuesta" (la palabra que sigue). Eso se llama *aprendizaje autosupervisado*, y es lo que permite usar cantidades de datos imposibles de etiquetar a mano.
+El ciclo es el de *Redes neuronales*: dar un fragmento, predecir el token siguiente, medir el error (cuánta probabilidad le dio al token correcto) y ajustar los pesos para equivocarse menos. Se repite sobre billones de tokens. Con esto aprende, sin que nadie se lo enseñe explícitamente: gramática, hechos, estilos, programación, patrones de razonamiento. **No hay etiquetas humanas**: el propio texto contiene la "respuesta" (la palabra que sigue). Eso se llama *aprendizaje autosupervisado*, y es lo que permite usar cantidades de datos imposibles de etiquetar a mano.
 
 Podés ver el principio en miniatura:
 ```bash
@@ -80,7 +80,7 @@ Optimizar lo que "le gusta a la gente" puede producir **complacencia**: tendenci
 | achicar el modelo necesario (un modelo chico especializado) | reemplazar un buen prompt |
 
 ## 6. El corte de conocimiento
-El entrenamiento termina en una fecha: la **fecha de corte**. Lo que pasó después **no está en los pesos**. Además, el modelo sabe mejor lo que aparece mucho en los datos y peor lo escaso o reciente. Por eso conviene **darle en el contexto** lo reciente o lo específico (ver `../contexto/` y `../rag/`).
+El entrenamiento termina en una fecha: la **fecha de corte**. Lo que pasó después **no está en los pesos**. Además, el modelo sabe mejor lo que aparece mucho en los datos y peor lo escaso o reciente. Por eso conviene **darle en el contexto** lo reciente o lo específico (ver *Contexto* y *RAG*).
 
 ## 7. Árbol de decisión: ¿prompt, RAG o fine-tuning?
 
@@ -97,7 +97,7 @@ Regla de oro: **probá en este orden: prompt → RAG → fine-tuning.** Cada pas
 
 ## 8. Datos: la parte menos visible
 La calidad del modelo depende de sus datos:
-- **Qué texto entró** determina qué sabe y qué sesgos tiene (ver `../alucinaciones-y-limites/`).
+- **Qué texto entró** determina qué sabe y qué sesgos tiene (ver *Alucinaciones y límites*).
 - **Derechos y consentimiento:** el uso de obras protegidas para entrenar es un tema legal y ético abierto, con litigios en curso.
 - **Contaminación de evaluaciones:** si los exámenes con que se mide al modelo estaban en sus datos de entrenamiento, los resultados se inflan.
 - **Datos sintéticos:** parte del entrenamiento actual usa texto generado por otros modelos.
@@ -110,4 +110,10 @@ La calidad del modelo depende de sus datos:
 5. **El modelo hereda lo que hay en sus datos,** incluidos sesgos.
 
 ## Para seguir
-`../rag/`: cómo darle conocimiento propio sin reentrenarlo.
+*RAG*: cómo darle conocimiento propio sin reentrenarlo.
+
+## Ver también
+- [Redes neuronales](../redes-neuronales/README.md)
+- [Contexto](../contexto/README.md)
+- [RAG](../rag/README.md)
+- [Alucinaciones y límites](../alucinaciones-y-limites/README.md)

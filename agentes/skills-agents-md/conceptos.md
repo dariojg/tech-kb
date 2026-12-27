@@ -1,7 +1,7 @@
 # Conceptos de AGENTS.md y skills
 
 ## 1. El problema que resuelve
-Le explicaste a tu agente cómo querés que redacte una ficha de problema: qué secciones, qué tono, qué revisar. Al día siguiente, en una conversación nueva, no se acuerda. El agente **empieza cada conversación sin memoria de la anterior** (ver `../../fundamentos/contexto/`).
+Le explicaste a tu agente cómo querés que redacte una ficha de problema: qué secciones, qué tono, qué revisar. Al día siguiente, en una conversación nueva, no se acuerda. El agente **empieza cada conversación sin memoria de la anterior** (ver *Contexto*).
 
 Pegar las instrucciones cada vez es tedioso. Y si lo resolvés pegando *todo* lo que podría hacer falta en cada conversación, llenás el contexto con cosas que no se usan ahora, lo que sube el costo y empeora las respuestas. Hay dos herramientas para esto, que resuelven problemas distintos:
 
@@ -132,9 +132,15 @@ Regla: **lo que se puede comprobar con código, que lo compruebe código.** La s
 Una skill puede incluir scripts que el agente ejecuta con **tus permisos**. Instalá solo skills que leíste, y revisá sus `scripts/`. Es un vector real: una skill maliciosa es código con acceso a tu máquina, escondido en algo que parece documentación.
 
 ## 10. Relación con lo demás del repo
-- Skills y subagentes de Claude Code: `../claude-code/conceptos.md` y su ejemplo `skill-resumen-diff`.
-- opencode lee las mismas skills: `../opencode/`.
-- Un servidor MCP ofrece **herramientas**; una skill ofrece **procedimiento**. Suelen combinarse: la skill dice *cuándo y cómo* usar las herramientas de un MCP (`../../protocolos/mcp/`).
+- Skills y subagentes de Claude Code: los conceptos de *Claude Code* y su ejemplo `skill-resumen-diff`.
+- opencode lee las mismas skills: *opencode*.
+- Un servidor MCP ofrece **herramientas**; una skill ofrece **procedimiento**. Suelen combinarse: la skill dice *cuándo y cómo* usar las herramientas de un MCP (*MCP (Model Context Protocol)*).
 
 ## Siguiente paso
 Corré `ejemplos/skill-ficha-de-problema/` y hacé `practica.md`.
+
+## Ver también
+- [Contexto](../../fundamentos/contexto/README.md)
+- [Los conceptos de Claude Code](../claude-code/conceptos.md)
+- [Opencode](../opencode/README.md)
+- [MCP (Model Context Protocol)](../../protocolos/mcp/README.md)

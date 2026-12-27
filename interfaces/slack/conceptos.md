@@ -41,7 +41,7 @@ curl -X POST https://slack.com/api/chat.postMessage \
 
 ## 6. Recibir eventos: dos caminos
 La documentación ofrece "dos opciones de entrega de eventos":
-- **Una URL HTTP pública** (Events API): Slack hace un POST a tu URL con cada evento. Necesita endpoint público (ver `../cloudflare-tunnel/`).
+- **Una URL HTTP pública** (Events API): Slack hace un POST a tu URL con cada evento. Necesita endpoint público (ver *Cloudflare Tunnel*).
 - **Socket Mode:** tu app abre una conexión saliente usando un token de aplicación (`xapp-`, con el alcance `connections:write`). **No necesita URL pública**: es lo que conviene para una notebook sin túnel.
 
 ## 7. El desafío de verificación
@@ -83,3 +83,6 @@ El nodo **Slack Trigger** admite eventos como mención al bot, mensaje nuevo en 
 
 ## Siguiente paso
 `ejemplos/verificar-firma/`.
+
+## Ver también
+- [Cloudflare Tunnel](../cloudflare-tunnel/README.md)

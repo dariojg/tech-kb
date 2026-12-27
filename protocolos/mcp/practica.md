@@ -12,7 +12,7 @@
 **7. Versión.** Anotá qué versión de protocolo negoció tu servidor y qué cambia en la `2026-07-28`.
 
 ## Proyecto integrador
-Diseñá en papel (sin código) un servidor MCP para tu propio problema: 2 herramientas, 1 recurso y 1 prompt, con descripción y esquema de cada una. Después construilo con `../fastmcp/`.
+Diseñá en papel (sin código) un servidor MCP para tu propio problema: 2 herramientas, 1 recurso y 1 prompt, con descripción y esquema de cada una. Después construilo con *FastMCP*.
 
 ## Autoevaluación
 - ¿Qué problema M×N resuelve MCP?
@@ -20,3 +20,6 @@ Diseñá en papel (sin código) un servidor MCP para tu propio problema: 2 herra
 - ¿Por qué la descripción de una herramienta es parte de su diseño?
 - ¿Qué es un error `isError: true` y para qué sirve?
 - ¿Por qué no hay que aceptar tokens emitidos para otro servidor?
+
+## Ver también
+- [FastMCP](../fastmcp/README.md)

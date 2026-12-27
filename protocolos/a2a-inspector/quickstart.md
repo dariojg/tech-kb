@@ -4,7 +4,7 @@ Objetivo: abrir un agente A2A en el Inspector y ver su tarjeta y su tráfico.
 
 ## Requisitos
 - Go (para instalarlo) o el binario de la página de releases.
-- Un agente A2A funcionando (`../a2a/quickstart.md`, en el puerto 9999).
+- Un agente A2A funcionando (el quick start de *A2A (Agent2Agent)*, en el puerto 9999).
 
 ## 1. Instalar
 ```bash
@@ -23,3 +23,6 @@ Escucha en `127.0.0.1:8080`, imprime una URL con un token de sesión y abre el n
 
 ## Siguiente paso
 `conceptos.md`.
+
+## Ver también
+- [El quick start de A2A (Agent2Agent)](../a2a/quickstart.md)

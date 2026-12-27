@@ -61,7 +61,7 @@ Bash(ls*)    → coincide con todas las anteriores Y con "lsof"
 ```
 `mcp__<servidor>__<herramienta>`; con `*` permitís todas las de un servidor.
 
-**Rutas:** `./.env` es relativo al proyecto. Hay formas para absolutas y para el directorio home (ver `../../referencia.md`).
+**Rutas:** `./.env` es relativo al proyecto. Hay formas para absolutas y para el directorio home (ver la referencia de *Claude Code*).
 
 ## Dónde va cada archivo
 | Archivo | Quién lo ve | ¿Va a git? |
@@ -76,11 +76,16 @@ Las **listas se combinan** entre archivos: las reglas `allow` del proyecto y las
 Dentro de Claude Code, el comando `/permissions` muestra las reglas vigentes. `/status` muestra de qué archivos de configuración se están leyendo. Si una regla "no anda", casi siempre es: el archivo está en la ruta equivocada, el JSON tiene una coma de más (el formato es estricto, sin comentarios), o un `deny` anterior la pisa.
 
 ## Límites
-Las reglas sobre `Bash` trabajan sobre el **texto** del comando, así que `Bash(curl *)` no frena `/usr/bin/curl` ni `sh -c 'curl …'`. Son una ayuda para no aprobar a ciegas, **no un límite de seguridad**. Para garantías, sumá un hook (ver `../hook-bloquear-rm/`) y aislamiento.
+Las reglas sobre `Bash` trabajan sobre el **texto** del comando, así que `Bash(curl *)` no frena `/usr/bin/curl` ni `sh -c 'curl …'`. Son una ayuda para no aprobar a ciegas, **no un límite de seguridad**. Para garantías, sumá un hook (ver el ejemplo «hook-bloquear-rm» de *Claude Code*) y aislamiento.
 
 Un detalle más: `.claudeignore` **no existe** para Claude Code. Para ocultar archivos se usan reglas `deny` sobre `Read`, como arriba.
 
 ## Qué aprendiste con este ejemplo
 Los permisos son **tres listas ordenadas** (deny → ask → allow). Se piensan por *riesgo*, no por herramienta: lo repetitivo y seguro se automatiza, lo dudoso pregunta, lo peligroso se bloquea.
 
-Basado en: [Settings](https://code.claude.com/docs/en/settings) y [Permissions](https://code.claude.com/docs/en/permissions). Concepto completo en `../../conceptos.md`, sección 5.
+Basado en: [Settings](https://code.claude.com/docs/en/settings) y [Permissions](https://code.claude.com/docs/en/permissions). Concepto completo en los conceptos de *Claude Code*, sección 5.
+
+## Ver también
+- [La referencia de Claude Code](../../referencia.md)
+- [El ejemplo «hook-bloquear-rm» de Claude Code](../hook-bloquear-rm/README.md)
+- [Los conceptos de Claude Code](../../conceptos.md)

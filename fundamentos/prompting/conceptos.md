@@ -2,7 +2,7 @@
 
 ## 1. Por qué un prompt funciona (el principio de todo)
 
-Recordá lo central: el modelo **continúa el texto con la continuación más plausible** (`../llm/`). Tu prompt es **el comienzo del texto**. Todo lo que escribís **desplaza qué continuaciones son probables**.
+Recordá lo central: el modelo **continúa el texto con la continuación más plausible** (*LLM*). Tu prompt es **el comienzo del texto**. Todo lo que escribís **desplaza qué continuaciones son probables**.
 
 - Si tu pedido se parece a un texto de un experto técnico, la continuación probable es técnica.
 - Si es vago, hay muchísimas continuaciones igual de plausibles y sale **la más genérica**.
@@ -12,7 +12,7 @@ Por eso **un buen prompt no es magia: es reducir la ambigüedad** hasta que lo q
 
 ## 2. Los roles de una conversación
 
-Las APIs organizan el contexto en mensajes con rol (`../contexto/`):
+Las APIs organizan el contexto en mensajes con rol (*Contexto*):
 
 | Rol | Para qué |
 |---|---|
@@ -63,7 +63,7 @@ Clasificá el comentario que está entre <comentario> y </comentario>.
 …texto del cliente…
 </comentario>
 ```
-Además de ordenar, ayuda a evitar que un texto pegado se confunda con instrucciones (relacionado con la inyección de instrucciones, ver `../alucinaciones-y-limites/`).
+Además de ordenar, ayuda a evitar que un texto pegado se confunda con instrucciones (relacionado con la inyección de instrucciones, ver *Alucinaciones y límites*).
 
 ### c) Ejemplos (few-shot)
 Mostrar **2 o 3 pares entrada → salida** es la forma más potente de fijar formato y criterio. El modelo infiere el patrón (así se descubrió en GPT-3). El ejemplo ejecutable lo muestra como mensajes de chat:
@@ -74,7 +74,7 @@ python3 ejemplos/armar_prompt.py
 Cada ejemplo es un par `user` / `assistant` antes de la consulta real. Dos cuidados: los ejemplos **ocupan contexto en cada llamada**, y si todos tus ejemplos se parecen, el modelo tiende a **copiar su forma** también cuando no corresponde.
 
 ### d) Pedir razonamiento (cadena de pensamiento)
-Para problemas con varios pasos, pedir que **razone antes de responder** mejora los resultados (Wei et al.). Por qué: el modelo genera token a token (`../llm/`); si escribe los pasos intermedios, **esos pasos quedan en su contexto y los usa** para el paso siguiente. Es darle un borrador.
+Para problemas con varios pasos, pedir que **razone antes de responder** mejora los resultados (Wei et al.). Por qué: el modelo genera token a token (*LLM*); si escribe los pasos intermedios, **esos pasos quedan en su contexto y los usa** para el paso siguiente. Es darle un borrador.
 ```text
 Resolvé el problema paso a paso y al final escribí "Respuesta:" con el resultado.
 ```
@@ -98,14 +98,14 @@ Una tarea grande en un solo pedido suele salir peor que **varios pedidos encaden
 3. Mirá **dónde falla** y agregá la pieza que lo evita (una regla, un ejemplo).
 4. Repetí. Guardá las versiones que funcionan.
 
-Un prompt que funcionó una vez **no demuestra nada**: por la variación del muestreo (`../muestreo/`) puede fallar la siguiente. Probá varias veces.
+Un prompt que funcionó una vez **no demuestra nada**: por la variación del muestreo (*Muestreo*) puede fallar la siguiente. Probá varias veces.
 
 ## 6. Qué NO funciona (o funciona poco)
 - **Frases mágicas** ("tomate una respiración profunda") sin sustancia: el efecto es inestable y depende del modelo.
 - **Pedir "sé creativo"** sin criterios: da lo más promedio de la creatividad.
 - **Amenazas o halagos:** no hay base sólida y pueden empeorar el tono.
 - **Una lista enorme de reglas contradictorias:** el modelo no puede cumplir todo; priorizá.
-- **Asumir que "ya sabe" tu contexto:** no lo sabe salvo que lo pongas (`../contexto/`).
+- **Asumir que "ya sabe" tu contexto:** no lo sabe salvo que lo pongas (*Contexto*).
 
 ## 7. Una plantilla para empezar
 ```text
@@ -125,4 +125,11 @@ Salida: {…}
 ```
 
 ## Para seguir
-Hasta acá, el modelo usa lo que aprendió y lo que le das. Para entender de dónde viene lo aprendido: `../entrenamiento/`.
+Hasta acá, el modelo usa lo que aprendió y lo que le das. Para entender de dónde viene lo aprendido: *Entrenamiento*.
+
+## Ver también
+- [LLM](../llm/README.md)
+- [Contexto](../contexto/README.md)
+- [Alucinaciones y límites](../alucinaciones-y-limites/README.md)
+- [Muestreo](../muestreo/README.md)
+- [Entrenamiento](../entrenamiento/README.md)

@@ -3,7 +3,7 @@
 Objetivo: que un envío de formulario agregue una fila a una hoja de Google.
 
 ## Requisitos
-- n8n funcionando (`../n8n/quickstart.md`).
+- n8n funcionando (el quick start de *n8n*).
 - Una cuenta de Google.
 
 ## 1. Preparar la hoja
@@ -24,3 +24,6 @@ Publicá el flujo y abrí el formulario `http://localhost:5678/form/pedido-hoja`
 
 ## Siguiente paso
 `conceptos.md`, `ejemplos/registro-de-pedidos/README.md` y `practica.md`.
+
+## Ver también
+- [El quick start de n8n](../n8n/quickstart.md)

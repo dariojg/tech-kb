@@ -4,7 +4,7 @@
 Antes de usar un agente conviene ver qué se dicen cliente y servidor. Este script habla con un servidor MCP por HTTP usando solo `curl`.
 
 ## Requisito
-Un servidor por HTTP. Usá el de `../../../fastmcp/ejemplos/servidor-inventario/` con `--http`.
+Un servidor por HTTP. Usá el de el ejemplo «servidor-inventario» de *FastMCP* con `--http`.
 
 ## Correrlo
 ```bash
@@ -28,3 +28,6 @@ El servidor responde en formato de eventos (`event: message` y `data: {...}`). E
 - Saltá el paso 1 y llamá a `tools/list`: el servidor responde `Bad Request: Missing session ID`.
 - Llamá a `reponer` con `"cantidad": 0` y mirá el error de validación.
 - Pedí `resources/read` con `"uri": "inventario://silla"`.
+
+## Ver también
+- [El ejemplo «servidor-inventario» de FastMCP](../../../fastmcp/ejemplos/servidor-inventario/README.md)

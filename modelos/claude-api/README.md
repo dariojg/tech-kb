@@ -19,7 +19,7 @@ Interfaz programática para usar los modelos de Anthropic desde tus propios prog
 ## Qué es y para qué sirve
 Es lo que está debajo de cualquier agente: una llamada HTTP que recibe mensajes y devuelve la respuesta del modelo. Usarla directamente te da control sobre el modelo, el contexto, las herramientas y el **costo**.
 
-**No es lo mismo que la suscripción.** La suscripción a Claude (y a Claude Code) y la API son productos distintos, con facturación distinta. Un flujo de n8n que llama a la API consume crédito de API aunque tengas suscripción. Ver `agentes/claude-code/problemas.md`.
+**No es lo mismo que la suscripción.** La suscripción a Claude (y a Claude Code) y la API son productos distintos, con facturación distinta. Un flujo de n8n que llama a la API consume crédito de API aunque tengas suscripción. Ver los problemas conocidos de *Claude Code*.
 
 ## Orden de lectura
 
@@ -27,3 +27,6 @@ Es lo que está debajo de cualquier agente: una llamada HTTP que recibe mensajes
 2. `conceptos.md`
 3. `ejemplos/bucle-de-herramientas/README.md`
 4. `practica.md`, `referencia.md`, `problemas.md`
+
+## Ver también
+- [Los problemas conocidos de Claude Code](../../agentes/claude-code/problemas.md)

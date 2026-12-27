@@ -1,9 +1,9 @@
 # Conceptos del SDK de TypeScript para MCP
 
 ## 1. El problema que resuelve
-Tu proyecto ya está en TypeScript, o tu equipo no usa Python, y querés exponer una función tuya (consultar un inventario, buscar un cliente) para que un agente la use. El formato para hacerlo es un servidor MCP (ver `../mcp/`), pero hablar el protocolo a mano exige manejar mensajes JSON-RPC, el handshake, la lista de herramientas y la validación de argumentos.
+Tu proyecto ya está en TypeScript, o tu equipo no usa Python, y querés exponer una función tuya (consultar un inventario, buscar un cliente) para que un agente la use. El formato para hacerlo es un servidor MCP (ver *MCP (Model Context Protocol)*), pero hablar el protocolo a mano exige manejar mensajes JSON-RPC, el handshake, la lista de herramientas y la validación de argumentos.
 
-El SDK oficial de TypeScript es la biblioteca que se ocupa del protocolo para que vos escribas solo la función. Es el equivalente de FastMCP (`../fastmcp/`) para TypeScript; el protocolo es el mismo y un cliente no distingue en qué lenguaje está hecho un servidor.
+El SDK oficial de TypeScript es la biblioteca que se ocupa del protocolo para que vos escribas solo la función. Es el equivalente de FastMCP (*FastMCP*) para TypeScript; el protocolo es el mismo y un cliente no distingue en qué lenguaje está hecho un servidor.
 
 ## 2. Cómo funciona por dentro
 ```text
@@ -37,7 +37,7 @@ Los argumentos llegan **ya validados y tipados** a la función. `.describe()` en
 ## 4. Resultados y errores
 Una herramienta devuelve `content`, una lista de bloques tipados (`text`, entre otros). Para datos tipados, se agrega `outputSchema` y `structuredContent` en el resultado.
 
-Dos clases de error (ver `../mcp/conceptos.md`, sección 4):
+Dos clases de error (ver los conceptos de *MCP (Model Context Protocol)*, sección 4):
 - Si los argumentos **no cumplen el esquema**, el SDK devuelve un resultado con `isError: true` y el mensaje `Input validation error...`. Se probó con `cantidad: 0` y el mínimo 1. El modelo ve el error y puede corregirse.
 - Una herramienta **inexistente** es un error de protocolo y lanza una excepción en el cliente.
 
@@ -67,7 +67,7 @@ const { tools } = await client.listTools();
 const r = await client.callTool({ name: 'stock', arguments: { sku: 'silla' } });
 await client.close();   // en un finally
 ```
-`connect` lanza el servidor y hace el handshake. Cerrar en un `finally` evita dejar procesos huérfanos. Es la forma de **probar tus herramientas con código**, sin un modelo de por medio, igual que el cliente en memoria de FastMCP. También podés usar el MCP Inspector (`../mcp-inspector/`).
+`connect` lanza el servidor y hace el handshake. Cerrar en un `finally` evita dejar procesos huérfanos. Es la forma de **probar tus herramientas con código**, sin un modelo de por medio, igual que el cliente en memoria de FastMCP. También podés usar el MCP Inspector (*MCP Inspector*).
 
 ## 7. Módulos ES y versión de Node
 El SDK es solo ES modules: el `package.json` lleva `"type": "module"`. La guía de primer servidor pide Node 20 o superior; el tutorial del sitio pide Node 24. Se probó con Node 26. Un error de "cannot use import" casi siempre es falta de `"type": "module"`.
@@ -83,3 +83,9 @@ Elegí según el lenguaje del resto del proyecto: el protocolo es el mismo.
 
 ## Siguiente paso
 `ejemplos/servidor-inventario-ts/` y `practica.md`.
+
+## Ver también
+- [MCP (Model Context Protocol)](../mcp/README.md)
+- [FastMCP](../fastmcp/README.md)
+- [Los conceptos de MCP (Model Context Protocol)](../mcp/conceptos.md)
+- [MCP Inspector](../mcp-inspector/README.md)

@@ -3,7 +3,7 @@
 El ladrillo con el que están hechos los modelos de IA actuales: qué es una neurona artificial, cómo se combinan en capas, cómo aprende una red y por qué la profundidad importa. Es la base para entender un LLM.
 
 - **Categoría:** Fundamentos
-- **Requisitos previos:** `../ia-generativa/`
+- **Requisitos previos:** *IA generativa*
 
 ## Fuentes
 - 3Blue1Brown, serie *Neural Networks* (explicación visual): https://www.3blue1brown.com/topics/neural-networks
@@ -15,3 +15,6 @@ El ladrillo con el que están hechos los modelos de IA actuales: qué es una neu
 1. `conceptos.md`.
 2. `ejemplos/red_xor.py` (`python3 ejemplos/red_xor.py`).
 3. `problemas.md`.
+
+## Ver también
+- [IA generativa](../ia-generativa/README.md)

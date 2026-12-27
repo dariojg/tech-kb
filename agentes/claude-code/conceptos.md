@@ -320,7 +320,7 @@ El `matcher` filtra por nombre de herramienta: `Bash`, `Edit|Write` (lista) o un
 ## 10. MCP: conectar herramientas externas
 
 ### El concepto
-Por defecto Claude Code solo sabe tocar tu disco y tu shell. **MCP (Model Context Protocol)** es un estándar para **enchufarle herramientas y datos de otros sistemas** (una base de datos, GitHub, Figma, tu propio servicio) sin escribir integraciones a medida. Pensalo como un puerto USB común: cualquier servidor que hable MCP funciona con cualquier agente que hable MCP. El detalle del protocolo está en `../../protocolos/mcp/`.
+Por defecto Claude Code solo sabe tocar tu disco y tu shell. **MCP (Model Context Protocol)** es un estándar para **enchufarle herramientas y datos de otros sistemas** (una base de datos, GitHub, Figma, tu propio servicio) sin escribir integraciones a medida. Pensalo como un puerto USB común: cualquier servidor que hable MCP funciona con cualquier agente que hable MCP. El detalle del protocolo está en *MCP (Model Context Protocol)*.
 
 - **Servidor MCP:** programa que **expone** capacidades (herramientas, recursos, prompts).
 - **Cliente MCP:** el agente (acá, Claude Code) que las **usa**.
@@ -388,3 +388,6 @@ claude -p "listá las funciones de auth.py" \
 Orden sugerido para ir sumando: una regla en CLAUDE.md cuando Claude se equivoca dos veces → skill cuando repetís el mismo prompt → MCP cuando copiás datos de un sistema que Claude no ve → subagente cuando una tarea lateral inunda la conversación → hook cuando algo debe pasar siempre → plugin cuando necesitás lo mismo en otro repo.
 
 Referencias: [Cómo funciona](https://code.claude.com/docs/en/how-claude-code-works) · [Extender Claude Code](https://code.claude.com/docs/en/features-overview) · [Subagentes](https://code.claude.com/docs/en/sub-agents) · [MCP](https://code.claude.com/docs/en/mcp)
+
+## Ver también
+- [MCP (Model Context Protocol)](../../protocolos/mcp/README.md)

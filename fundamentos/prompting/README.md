@@ -3,7 +3,7 @@
 El prompt es lo único que controlás directamente. Este tema explica por qué funciona lo que funciona, y no una lista de trucos.
 
 - **Categoría:** Fundamentos
-- **Requisitos previos:** `../llm/`, `../contexto/`, `../muestreo/`
+- **Requisitos previos:** *LLM*, *Contexto*, *Muestreo*
 
 ## Fuentes
 - Brown et al., *Language Models are Few-Shot Learners* (aprendizaje con ejemplos en el prompt): https://arxiv.org/abs/2005.14165
@@ -14,3 +14,8 @@ El prompt es lo único que controlás directamente. Este tema explica por qué f
 ## Cómo estudiar este tema
 1. `conceptos.md`.
 2. `ejemplos/armar_prompt.py` (`python3 ejemplos/armar_prompt.py`).
+
+## Ver también
+- [LLM](../llm/README.md)
+- [Contexto](../contexto/README.md)
+- [Muestreo](../muestreo/README.md)

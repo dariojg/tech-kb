@@ -53,7 +53,7 @@ Cada herramienta se describe con tres cosas: **nombre**, **descripción** y **es
   }
 }
 ```
-**La descripción es lo más importante:** es lo único que el modelo lee para decidir **cuándo y cómo** usar la herramienta. Es *prompting* aplicado a una función (`../prompting/`).
+**La descripción es lo más importante:** es lo único que el modelo lee para decidir **cuándo y cómo** usar la herramienta. Es *prompting* aplicado a una función (*Prompting*).
 
 ### Lo que ve el modelo y lo que devuelve (forma típica)
 Cuando decide usar una herramienta, la respuesta incluye un bloque de este estilo:
@@ -72,13 +72,13 @@ Resuelve a la vez las debilidades que vimos antes:
 
 | Debilidad del modelo | Herramienta que la compensa |
 |---|---|
-| Se equivoca en cuentas (`../tokens/`) | calculadora |
-| No sabe lo reciente (`../entrenamiento/`) | búsqueda web |
-| Inventa datos (`../alucinaciones-y-limites/`) | consulta a una base de datos o a documentos (RAG) |
+| Se equivoca en cuentas (*Tokens y tokenización*) | calculadora |
+| No sabe lo reciente (*Entrenamiento*) | búsqueda web |
+| Inventa datos (*Alucinaciones y límites*) | consulta a una base de datos o a documentos (RAG) |
 | No puede actuar | enviar un correo, crear un evento, editar un archivo |
 | No ve tu información | leer archivos, consultar tus sistemas |
 
-**RAG es un caso particular:** la búsqueda de fragmentos es una herramienta (`../rag/`).
+**RAG es un caso particular:** la búsqueda de fragmentos es una herramienta (*RAG*).
 
 ## 6. Razonar y actuar: el patrón ReAct
 Combinar razonamiento con acciones funciona mejor que cada cosa por separado. El patrón **ReAct** (Yao et al.) alterna:
@@ -90,10 +90,10 @@ Observación: 12
 Pensamiento: hay stock suficiente, puedo confirmar.
 Respuesta:   Sí, hay 12 sillas disponibles.
 ```
-El pensamiento explícito ayuda al modelo a decidir la próxima acción (por la misma razón que el razonamiento paso a paso, `../prompting/`), y cada observación entra al contexto para el paso siguiente.
+El pensamiento explícito ayuda al modelo a decidir la próxima acción (por la misma razón que el razonamiento paso a paso, *Prompting*), y cada observación entra al contexto para el paso siguiente.
 
 ## 7. Varias herramientas, varios pasos
-Con más de una herramienta y un bucle que se repite hasta que el modelo responde sin pedir ninguna, tenés un **agente** (`../agente-y-harness/`). Con dos o tres herramientas ya se resuelven tareas de varios pasos:
+Con más de una herramienta y un bucle que se repite hasta que el modelo responde sin pedir ninguna, tenés un **agente** (*Agente y harness*). Con dos o tres herramientas ya se resuelven tareas de varios pasos:
 ```text
 "Mandale a Ana el stock de sillas" →  buscar_stock → buscar_contacto → enviar_mail
 ```
@@ -104,7 +104,7 @@ Las herramientas se diseñan **para un modelo**, que las lee como un texto. Crit
 1. **Pocas y claras.** Muchas herramientas parecidas confunden la elección.
 2. **Nombres y descripciones precisos,** con cuándo usar y cuándo no.
 3. **Entradas simples y bien tipadas,** con descripciones por campo y ejemplos.
-4. **Salidas concisas y útiles:** el resultado entra al contexto (`../contexto/`); devolver 50 000 líneas lo llena. Filtrar y resumir.
+4. **Salidas concisas y útiles:** el resultado entra al contexto (*Contexto*); devolver 50 000 líneas lo llena. Filtrar y resumir.
 5. **Errores que expliquen:** un mensaje claro ("el producto 'siya' no existe; productos válidos: silla, mesa") permite que el modelo se corrija solo.
 6. **Mínimo privilegio:** que la herramienta solo pueda hacer lo necesario.
 7. **Acciones irreversibles con confirmación humana.**
@@ -112,13 +112,13 @@ Las herramientas se diseñan **para un modelo**, que las lee como un texto. Crit
 ## 9. Seguridad: el ejecutor sos vos
 Como tu programa ejecuta lo que el modelo pide, **tratá cada pedido como entrada no confiable:**
 - **Validá los argumentos** antes de ejecutar (el ejemplo rechaza expresiones con caracteres no permitidos).
-- **Nunca pases texto del modelo directo a un intérprete** (`eval`, shell, SQL) sin controlarlo. Un modelo puede ser manipulado para producir un argumento peligroso (inyección de instrucciones, `../alucinaciones-y-limites/`).
+- **Nunca pases texto del modelo directo a un intérprete** (`eval`, shell, SQL) sin controlarlo. Un modelo puede ser manipulado para producir un argumento peligroso (inyección de instrucciones, *Alucinaciones y límites*).
 - **Limitá qué puede hacer cada herramienta** y a qué datos accede.
 - **Pedí aprobación** para acciones sensibles.
 - **Registrá** qué se pidió y qué se hizo.
 
 ## 10. MCP: un estándar para no reescribirlo todo
-Cada aplicación inventaba su propio formato de herramientas. **MCP (Model Context Protocol)** es un **estándar** para que una herramienta se escriba una vez como *servidor* y la pueda usar cualquier agente compatible. Es la misma idea, normalizada. Ver `../../protocolos/mcp/`.
+Cada aplicación inventaba su propio formato de herramientas. **MCP (Model Context Protocol)** es un **estándar** para que una herramienta se escriba una vez como *servidor* y la pueda usar cualquier agente compatible. Es la misma idea, normalizada. Ver *MCP (Model Context Protocol)*.
 
 ## 11. Lo que tenés que recordar
 1. **El modelo solo pide; tu programa ejecuta.**
@@ -128,4 +128,15 @@ Cada aplicación inventaba su propio formato de herramientas. **MCP (Model Conte
 5. **Todo pedido del modelo es entrada no confiable.**
 
 ## Para seguir
-`../multimodal/` amplía lo que el modelo puede percibir. Y `../agente-y-harness/` junta todo: el bucle, las herramientas, los permisos y el contexto.
+*Multimodal* amplía lo que el modelo puede percibir. Y *Agente y harness* junta todo: el bucle, las herramientas, los permisos y el contexto.
+
+## Ver también
+- [Prompting](../prompting/README.md)
+- [Tokens y tokenización](../tokens/README.md)
+- [Entrenamiento](../entrenamiento/README.md)
+- [Alucinaciones y límites](../alucinaciones-y-limites/README.md)
+- [RAG](../rag/README.md)
+- [Agente y harness](../agente-y-harness/README.md)
+- [Contexto](../contexto/README.md)
+- [MCP (Model Context Protocol)](../../protocolos/mcp/README.md)
+- [Multimodal](../multimodal/README.md)

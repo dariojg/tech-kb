@@ -1,9 +1,9 @@
 # Transformers: la arquitectura detrás de los LLM
 
-Cómo está construido por dentro un transformer: la autoatención en detalle, los bloques que se apilan, por qué escala y qué costos tiene. Profundiza lo que `../llm/` presentó de forma intuitiva.
+Cómo está construido por dentro un transformer: la autoatención en detalle, los bloques que se apilan, por qué escala y qué costos tiene. Profundiza lo que *LLM* presentó de forma intuitiva.
 
 - **Categoría:** Fundamentos
-- **Requisitos previos:** `../redes-neuronales/`, `../llm/`
+- **Requisitos previos:** *Redes neuronales*, *LLM*
 
 ## Fuentes
 - Vaswani et al., *Attention Is All You Need* (2017): https://arxiv.org/abs/1706.03762
@@ -16,3 +16,7 @@ Cómo está construido por dentro un transformer: la autoatención en detalle, l
 1. `conceptos.md`.
 2. `ejemplos/atencion.py` (`python3 ejemplos/atencion.py`).
 3. `problemas.md`.
+
+## Ver también
+- [LLM](../llm/README.md)
+- [Redes neuronales](../redes-neuronales/README.md)

@@ -10,7 +10,7 @@ No avanzás el `offset`.
 Con sondeo el bot vive mientras corra tu programa.
 
 ## El webhook no llega
-Telegram exige HTTPS en 443, 80, 88 u 8443. Con n8n local necesitás un túnel (`../cloudflare-tunnel/`). Revisá `getWebhookInfo` (`last_error_message`).
+Telegram exige HTTPS en 443, 80, 88 u 8443. Con n8n local necesitás un túnel (*Cloudflare Tunnel*). Revisá `getWebhookInfo` (`last_error_message`).
 
 ## Mensajes falsos al webhook
 No validás `X-Telegram-Bot-Api-Secret-Token`.
@@ -26,3 +26,6 @@ El nombre de usuario del bot termina en "bot" y, según la documentación, no se
 
 ## `parse_mode` rompe el mensaje
 Caracteres especiales sin escapar. Probá sin formato primero.
+
+## Ver también
+- [Cloudflare Tunnel](../cloudflare-tunnel/README.md)

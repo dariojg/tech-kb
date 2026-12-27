@@ -16,7 +16,10 @@ Para tu sistema son la **cara visible**: un cliente completa un pedido, una pers
 ## Orden de lectura
 
 1. `quickstart.md` (instalar y hacer andar el hola mundo)
-2. `../n8n/conceptos.md` (si no lo leíste)
+2. los conceptos de *n8n* (si no lo leíste)
 3. `conceptos.md`
 4. `ejemplos/pedido-y-chat/README.md`
 5. `practica.md`, `referencia.md`, `problemas.md`
+
+## Ver también
+- [Los conceptos de n8n](../n8n/conceptos.md)

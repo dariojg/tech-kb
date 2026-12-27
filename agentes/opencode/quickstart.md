@@ -23,9 +23,12 @@ opencode --standalone debug agents
 ```bash
 opencode
 ```
-Dentro de la interfaz: `/connect` para elegir un proveedor, `/models` para elegir un modelo, y escribí una consigna. Con Ollama local (`../../modelos/ollama/quickstart.md`) se detecta solo.
+Dentro de la interfaz: `/connect` para elegir un proveedor, `/models` para elegir un modelo, y escribí una consigna. Con Ollama local (el quick start de *Ollama*) se detecta solo.
 
 Sin interfaz: `opencode run "Explicá este repositorio"`.
 
 ## Siguiente paso
 `conceptos.md`.
+
+## Ver también
+- [El quick start de Ollama](../../modelos/ollama/quickstart.md)

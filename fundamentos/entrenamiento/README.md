@@ -3,7 +3,7 @@
 Las etapas por las que pasa un modelo (preentrenamiento, ajuste por instrucciones, aprendizaje por preferencias) y qué cambia cada una. Incluye el fine-tuning y cuándo conviene o no.
 
 - **Categoría:** Fundamentos
-- **Requisitos previos:** `../redes-neuronales/`, `../llm/`
+- **Requisitos previos:** *Redes neuronales*, *LLM*
 
 ## Fuentes
 - Ouyang et al., *Training language models to follow instructions with human feedback* (InstructGPT): https://arxiv.org/abs/2203.02155
@@ -17,3 +17,7 @@ Las etapas por las que pasa un modelo (preentrenamiento, ajuste por instruccione
 1. `conceptos.md`.
 2. `ejemplos/descenso_gradiente.py` (`python3 ejemplos/descenso_gradiente.py`).
 3. `problemas.md`.
+
+## Ver también
+- [Redes neuronales](../redes-neuronales/README.md)
+- [LLM](../llm/README.md)

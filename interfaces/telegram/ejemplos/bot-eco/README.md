@@ -43,5 +43,5 @@ Se ve el sondeo avanzar el `offset` a 12 tras procesar las novedades 10 y 11 (la
 ## Variaciones
 - Restringí las respuestas a tu `chat_id`.
 - Atendé `callback_query` y respondé con `answerCallbackQuery`.
-- Pasalo a webhook con `setWebhook` y un túnel (`../../cloudflare-tunnel/`).
+- Pasalo a webhook con `setWebhook` y un túnel (*Cloudflare Tunnel*).
 - Reemplazá el eco por una llamada a un modelo (`modelos/ollama/`).

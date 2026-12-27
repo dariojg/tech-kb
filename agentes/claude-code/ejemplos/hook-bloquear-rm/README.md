@@ -93,4 +93,7 @@ La detección es por texto, así que no atrapa `sudo rm`, `/bin/rm` ni `sh -c "r
 ## Qué aprendiste con este ejemplo
 Un hook convierte una **preferencia** en una **regla que se cumple siempre**. Se prueba como un script común, y el código de salida `2` es el mecanismo para bloquear.
 
-Basado en: [Hooks](https://code.claude.com/docs/en/hooks). Concepto completo en `../../conceptos.md`, sección 9.
+Basado en: [Hooks](https://code.claude.com/docs/en/hooks). Concepto completo en los conceptos de *Claude Code*, sección 9.
+
+## Ver también
+- [Los conceptos de Claude Code](../../conceptos.md)

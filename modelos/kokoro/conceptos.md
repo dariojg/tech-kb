@@ -1,5 +1,34 @@
 # Conceptos de Kokoro
 
+## 0. El escenario
+Tu sistema genera un resumen diario y querés que te lo lea una voz mientras desayunás, sin mandar el texto a ningún servicio de internet y sin pagar por cada frase. Eso es **síntesis de voz local** (TTS, text-to-speech): texto entra, audio sale, todo en tu máquina.
+
+Kokoro es un modelo de síntesis de voz **chico**: según su documentación tiene 82 millones de parámetros, órdenes de magnitud menos que un modelo de lenguaje, lo que le permite correr en una CPU común. La contracara es que ofrece menos expresividad y menos voces que un servicio de pago (ver `../elevenlabs/`).
+
+## 0.1 Cómo funciona por dentro
+```text
+"Hola, ¿cómo estás?"
+        │  ① texto → fonemas   (espeak-ng / misaki: cómo suena cada palabra en ese idioma)
+        ▼
+ /ˈola ˈkomo esˈtas/
+        │  ② fonemas + voz elegida → modelo (StyleTTS 2 con decodificador iSTFTNet)
+        ▼
+ onda de sonido (muestras numéricas, 24000 por segundo)
+        │  ③ guardar como .wav
+        ▼
+     frase.wav
+```
+- **Por qué hay un paso de fonemas:** escribir y pronunciar no coinciden. "ll" suena distinto según el idioma. Un componente especializado convierte el texto a sonidos antes de que el modelo genere nada.
+- **Qué es una "voz":** un conjunto de números que describe el timbre y el estilo. Elegir `ef_dora` es cargar esa descripción; el modelo es el mismo para todas las voces.
+- **Qué es el audio resultante:** una lista de números (la amplitud de la onda, 24 000 veces por segundo). Un archivo `.wav` es esa lista con un encabezado.
+
+## 0.2 Un recorrido típico
+1. Descargás el modelo y las voces una sola vez (unos 350 MB en total).
+2. Le pasás un texto, la voz `ef_dora` y el idioma `es`.
+3. Obtenés las muestras y la frecuencia, y las guardás en un `.wav`.
+4. **Verificás sin escuchar:** se pasó el audio por Whisper (`../whisper/`) y devolvió el mismo texto. Es una forma barata de comprobar que la voz es inteligible.
+5. Para textos largos, dividís en frases: el modelo rinde mejor con fragmentos cortos y los une después.
+
 ## 1. Cómo se convierte texto en voz
 1. **Texto → fonemas.** "hola" no se pronuncia como se escribe en todos los idiomas; un componente de fonetización (`espeak-ng` o `misaki`) pasa el texto a sonidos.
 2. **Fonemas → audio.** El modelo (arquitectura StyleTTS 2 con iSTFTNet, solo decodificador) genera la onda.

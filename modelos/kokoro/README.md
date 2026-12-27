@@ -15,6 +15,8 @@ Modelo de síntesis de voz (texto a voz) pequeño, de pesos abiertos, que corre 
 Convierte texto en voz sin enviar nada a la nube y sin costo por uso. Es la salida de voz de un sistema propio. Es el par de `modelos/whisper/`.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/sintetizar/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/sintetizar/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

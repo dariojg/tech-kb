@@ -1,5 +1,25 @@
 # Conceptos de GitHub
 
+## 0. El escenario
+Trabajás en un flujo de n8n, un conjunto de skills y la configuración de tu agente. Un día cambiás algo y todo deja de funcionar, y no recordás qué tocaste. O querés que un compañero pruebe tu trabajo, o que un agente haga una mejora sin pisar lo que ya anda. Hace falta **memoria del historial** y una forma de **proponer cambios sin romper lo que funciona**. Eso es Git; y GitHub es el lugar compartido donde se guarda y se revisa.
+
+## 0.1 Cómo funciona por dentro
+```text
+ tu máquina                                   GitHub (remoto)
+┌───────────────────────┐   git push    ┌──────────────────────────┐
+│ carpeta + historial   │ ────────────► │ copia del historial      │
+│ (repositorio local)   │ ◄──────────── │ + pull requests, issues, │
+└───────────────────────┘   git pull    │   Actions, permisos      │
+                                        └──────────────────────────┘
+```
+- Un **commit** no guarda "el archivo": guarda una foto del estado completo, con quién, cuándo y un mensaje, apuntando al commit anterior. El historial es una cadena de fotos.
+- Una **rama** es una etiqueta móvil que apunta a un commit. Crear una rama es barato: es otra línea de trabajo que no toca la principal.
+- **Integrar** una rama es unir esas dos líneas. Si tocaron las mismas líneas, hay un conflicto que se resuelve a mano.
+- GitHub no cambia nada de eso: aloja el historial y suma colaboración encima.
+
+## 0.2 Un recorrido típico
+Lo que hace `ejemplos/flujo-local/flujo.sh`: clonar, crear la rama `cambio-titulo`, commitear, empujarla, integrarla en `main` y comprobar que otra persona que clona ve el resultado. En un trabajo real, el paso de integrar es un **pull request**: alguien (vos, o un compañero) revisa el cambio antes de unirlo.
+
 ## 1. Git y GitHub no son lo mismo
 **Git** es el programa local que guarda el historial de cambios de una carpeta. **GitHub** es un servicio que aloja copias de ese historial y suma herramientas para colaborar. Git funciona sin GitHub.
 

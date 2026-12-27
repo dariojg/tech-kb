@@ -1,5 +1,27 @@
 # Conceptos de Whisper
 
+## 0. El escenario
+Grabaste una reunión de equipo o una entrevista con un cliente y necesitás el texto. Escribirlo a mano lleva horas. La **transcripción automática** (STT, speech-to-text) convierte audio en texto. Whisper es un modelo de reconocimiento de voz abierto que corre en tu máquina, así que el audio nunca sale de ella: importa cuando la grabación tiene información de un cliente.
+
+## 0.1 Cómo funciona por dentro
+```text
+audio (.wav, .mp3) ─► ① se corta en ventanas de 30 s ─► ② se convierte en un espectrograma
+      (una "foto" de qué frecuencias suenan en cada instante)
+                              │
+                              ▼ ③ el modelo lee el espectrograma y escribe el texto palabra por palabra
+                              ▼ ④ devuelve segmentos con texto, inicio y fin, y el idioma detectado
+```
+- Es un modelo de **secuencia a secuencia**: lee una secuencia (el audio) y produce otra (el texto), con la misma idea de generar de a un token por vez que un modelo de lenguaje (ver `../../fundamentos/transformers/`).
+- Por eso puede **equivocarse como un modelo de lenguaje**: inventar una palabra que no se dijo, sobre todo con ruido o silencios.
+- `faster-whisper` es una reimplementación más rápida del mismo modelo. Los tamaños (`tiny`, `base`, `small`...) cambian velocidad y precisión: cuanto más grande, más preciso y más lento.
+
+## 0.2 Un recorrido típico
+1. Instalás `faster-whisper` y elegís un tamaño (`base` para empezar).
+2. Le pasás un archivo de audio.
+3. Obtenés el idioma detectado y una lista de segmentos con tiempos.
+4. Revisás el texto (siempre hay errores de nombres propios y términos técnicos).
+5. Lo usás: resumir con un modelo, buscar, subtitular. El ejemplo encadena esto con Kokoro para comprobar que la voz es inteligible.
+
 ## 1. Qué hace y cómo
 Recibe audio y devuelve texto. Por dentro es un modelo del tipo codificador-decodificador (ver `fundamentos/transformers/`): convierte el audio en un espectrograma, lo codifica y genera el texto token por token, como un modelo de lenguaje condicionado al sonido.
 

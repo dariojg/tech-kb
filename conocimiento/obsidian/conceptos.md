@@ -1,3 +1,88 @@
-# Conceptos
+# Conceptos de Obsidian
 
-_Pendiente. Cada afirmación importante lleva su fuente y distingue lo que viene de la documentación oficial de lo que verifiqué yo (con versión)._
+## 1. Una bóveda es una carpeta
+Según la documentación, Obsidian guarda las notas como **archivos de texto Markdown** en una *bóveda*, que es una carpeta de tu sistema de archivos con sus subcarpetas. Como son archivos comunes:
+- se editan con cualquier otro editor (por ejemplo `nvim`);
+- se versionan con Git, o se sincronizan con Dropbox, iCloud, OneDrive u otros;
+- **un agente los lee y los escribe directamente**, con las mismas herramientas con que lee código.
+
+Obsidian actualiza solo la bóveda cuando algo cambia desde afuera. Se pueden abrir varias carpetas como bóvedas separadas (trabajo y estudio, por ejemplo).
+
+La carpeta `.obsidian` dentro de la bóveda guarda las preferencias (atajos, temas, complementos). Si versionás con Git, la documentación sugiere ignorar `.obsidian/workspace.json` y `.obsidian/workspaces.json`, que cambian cada vez que abrís un archivo. No crees una bóveda dentro de otra: los enlaces son locales a cada bóveda y no se actualizan bien.
+
+## 2. Enlaces internos: lo que vuelve útil la bóveda
+Dos formatos equivalentes:
+```markdown
+[[Panadería Luna]]                                  enlace tipo wiki (por defecto)
+[Panadería Luna](Panader%C3%ADa%20Luna)             enlace Markdown (con espacios codificados)
+```
+- Con carpeta: `[[clientes/Panadería Luna]]` (la ruta parte de la raíz y usa `/`).
+- A un encabezado: `[[Identidad Luna#Paleta]]`.
+- Texto distinto del enlace: `[[proyectos/Identidad Luna|la identidad]]`.
+- A un archivo que no es Markdown hay que escribir la extensión: `[[Figura 1.png]]`.
+- Evitá en los nombres los caracteres `# | ^ : %% [[ ]]`.
+
+Si el enlace apunta a una nota que no existe, Obsidian la crea al hacer clic en esa ubicación. Si renombrás un archivo, Obsidian actualiza los enlaces (se puede desactivar).
+
+### Incrustar
+Un signo de exclamación incrusta el contenido: `![[Nota]]`, `![[Imagen.png|100]]` (con ancho), `![[Nota#^id-de-bloque]]` (un bloque).
+
+### Retroenlaces
+Un **retroenlace** es el enlace inverso: si A enlaza a B, B tiene un retroenlace desde A. El complemento *Backlinks* los muestra. Son lo que convierte una carpeta de notas en una red: desde cualquier nota ves qué otras la mencionan.
+
+## 3. Propiedades: datos estructurados en el encabezado
+Un bloque YAML al principio del archivo:
+```markdown
+---
+tags: [proyecto, identidad]
+cliente: "[[clientes/Panadería Luna]]"
+estado: en curso
+---
+```
+Tipos: texto, lista, número, casilla, fecha, fecha y hora, etiquetas. Una vez que un nombre de propiedad tiene tipo, **todas las propiedades con ese nombre en la bóveda usan el mismo tipo**. Hay tres por defecto: `tags`, `cssclasses` y `aliases`.
+
+Las propiedades convierten notas en **registros consultables**: "todos los proyectos con `estado: en curso`". Un agente puede hacerlo leyendo el encabezado; el complemento Bases lo hace desde la aplicación.
+
+## 4. Alias y etiquetas
+**Alias:** nombres alternativos de una nota, siempre como lista:
+```markdown
+---
+aliases:
+  - Doggo
+  - Woofer
+---
+```
+**Etiquetas:** `#reunion` en el texto, o en la propiedad `tags`. Se anidan con barras: `#bandeja/por-leer`; buscar `tag:bandeja` encuentra también las anidadas. Una etiqueta debe tener al menos un carácter no numérico (`#1984` no es válida; `#y1984` sí).
+
+## 5. Qué conviene hacer con enlaces y qué con propiedades
+| Querés expresar | Usá |
+|---|---|
+| "esta nota se relaciona con aquella" | un enlace |
+| "este proyecto es de este cliente" | una propiedad con un enlace (como en el ejemplo) |
+| "es un proyecto / un cliente" | una etiqueta |
+| "está en curso / pendiente" | una propiedad |
+
+## 6. La bóveda como base de conocimiento de un agente
+Es la forma más simple de **dar conocimiento propio** a un agente (ver `fundamentos/rag/`):
+- **Sin infraestructura:** el agente lee los archivos con sus herramientas de lectura y búsqueda; para empezar no hace falta una base vectorial.
+- **Navegación por enlaces:** el agente sigue los `[[enlaces]]` como un humano, y los retroenlaces le dicen qué más habla de un tema.
+- **Escritura:** el agente puede agregar notas y completar propiedades (con la aprobación que decidas).
+- **Un `AGENTS.md` en la raíz** de la bóveda le explica la convención (qué significa cada etiqueta, dónde van las notas nuevas): ver `agentes/skills-agents-md/`.
+
+El ejemplo `ejemplos/analizar-boveda/` muestra lo que un script (o un agente) puede extraer de una bóveda sin abrir Obsidian: retroenlaces, enlaces rotos, notas aisladas y estado de los proyectos.
+
+## 7. Obsidian CLI
+La ayuda de Obsidian menciona una interfaz de línea de comandos que permite controlar la aplicación desde la terminal (buscar, crear notas, abrir la nota diaria). Requiere una versión reciente y que la aplicación esté en ejecución; consultá la página de ayuda correspondiente para su instalación.
+
+## 8. Complementos y servicios
+- **Complementos del núcleo** (vienen incluidos, se activan o no): retroenlaces, vista de etiquetas, vista de propiedades, compositor de notas, entre otros.
+- **Complementos de la comunidad:** los instala cada persona; **son código de terceros con acceso a tus notas**: revisá lo que instalás.
+- **Sync** y **Publish** son servicios de pago. Para sincronizar gratis, Git funciona porque son archivos de texto.
+
+## 9. Límites
+- Los enlaces son por nombre de archivo: dos notas con el mismo nombre en carpetas distintas obligan a escribir la ruta.
+- Un agente que escribe puede romper enlaces si renombra archivos fuera de Obsidian: **renombrar desde Obsidian** actualiza los enlaces; renombrar desde la terminal, no.
+- Lo que está en la bóveda es lo que el agente puede ver: si hay datos de terceros, pensá antes de dárselo a un modelo en la nube.
+
+## Siguiente paso
+`ejemplos/analizar-boveda/`.

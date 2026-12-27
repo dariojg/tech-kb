@@ -1,25 +1,22 @@
 # Obsidian
 
-Editor de notas en Markdown con enlaces entre notas.
+Aplicación de notas que guarda todo como **archivos de texto Markdown comunes en una carpeta** (una *bóveda*), con enlaces entre notas. Es una buena base de conocimiento personal, y, como son archivos, **un agente también la puede leer y escribir**.
 
-- **Categoría:** Conocimiento y colaboración
-- **Licencia:** _pendiente_
+- **Categoría:** Conocimiento
+- **Costo:** la documentación indica que Obsidian es gratuito de usar; los servicios adicionales (Sync, Publish) y la licencia comercial para uso en el trabajo son de pago.
 
 ## Fuentes oficiales
-- Sitio: https://obsidian.md
-- Ayuda: https://help.obsidian.md
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Ayuda: https://obsidian.md/help
+- Cómo guarda los datos: https://obsidian.md/help/data-storage
+- Enlaces internos: https://obsidian.md/help/links
+- Propiedades: https://obsidian.md/help/properties
+- Código fuente de la documentación: https://github.com/obsidianmd/obsidian-docs
+- Documentación para desarrolladores: https://docs.obsidian.md/
 
 ## Qué es y para qué sirve
-_Pendiente._
+Resuelve el problema de que el conocimiento se pierde en notas sueltas. Con enlaces y propiedades, las notas forman una red. Para tu sistema, la bóveda es **la memoria y la base de conocimiento que un agente consulta** (ver `fundamentos/rag/`): sin base de datos, sin servicio, solo archivos.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
-
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/analizar-boveda/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

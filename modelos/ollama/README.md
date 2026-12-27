@@ -29,7 +29,9 @@ Para sistemas con IA sirve para tareas simples sin pagar por llamada, sin enviar
 - **Ollama:** el camino corto para tener un modelo local con API.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/api-python/README.md`
-3. `practica.md`
-4. `referencia.md` y `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/api-python/README.md`
+4. `practica.md`
+5. `referencia.md` y `problemas.md`

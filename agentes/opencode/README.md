@@ -1,25 +1,30 @@
 # opencode
 
-Agente de programación open source, agnóstico de proveedor de modelo.
+Agente de programación y automatización de terminal, de código abierto y **independiente del proveedor de modelos**: se conecta a Claude, a ChatGPT, a Gemini o a un modelo local.
 
-- **Categoría:** Agentes y código
-- **Licencia:** _pendiente_
+- **Categoría:** Agentes
+- **Paquete:** `@opencode/cli` (versión probada: 2.6.7)
+- **Sitio:** https://opencode.ai
 
 ## Fuentes oficiales
-- Sitio: https://opencode.ai
-- Documentación: https://opencode.ai/docs
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Documentación: https://opencode.ai/docs/
+- Configuración: https://opencode.ai/docs/config/
+- Proveedores: https://opencode.ai/docs/providers/
+- Modelos: https://opencode.ai/docs/models/
+- Agentes: https://opencode.ai/docs/agents/
+- Reglas (AGENTS.md): https://opencode.ai/docs/rules/
+- Servidores MCP: https://opencode.ai/docs/mcp-servers/
+- Permisos: https://opencode.ai/docs/permissions/
+- Comandos: https://opencode.ai/docs/commands/
+- CLI: https://opencode.ai/docs/cli/
 
 ## Qué es y para qué sirve
-_Pendiente._
+Hace lo mismo que Claude Code en lo esencial (leer y editar archivos, ejecutar comandos, usar MCP, subagentes, reglas del proyecto), pero **el modelo es intercambiable**. Es la pieza que da independencia: si una suscripción se acaba o cambian las condiciones, cambiás una línea de configuración y seguís con otro proveedor o con un modelo local de `modelos/ollama`.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
+## Cuidado con la versión
+El paquete `opencode-ai` de npm (1.19.6) y el paquete `@opencode/cli` (2.6.7) son generaciones distintas, con configuración diferente. Esta ficha describe la **V2**. Mucho material de internet describe la V1 (`permission`, `bash`, claves de MCP directamente bajo `mcp`).
 
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/proyecto-con-agente/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

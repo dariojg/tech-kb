@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen3:8b",
+  "instructions": ["CONTRIBUTING.md"],
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" }
+  ],
+  "mcp": {
+    "servers": {
+      "inventario": { "type": "remote", "url": "http://127.0.0.1:8765/mcp", "oauth": false }
+    }
+  }
+}

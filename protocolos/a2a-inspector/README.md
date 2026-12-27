@@ -1,24 +1,19 @@
 # A2A Inspector
 
-Herramienta para probar agentes A2A y sus Agent Cards.
+Herramienta web para inspeccionar, depurar y validar agentes A2A.
 
-- **Categoría:** Protocolos (MCP, A2A)
-- **Licencia:** _pendiente_
+- **Categoría:** Protocolos
+- **Implementación:** un único binario en Go con la interfaz incluida. Licencia Apache-2.0.
+- **Versión usada:** `v1.0.0-alpha.2`
 
 ## Fuentes oficiales
 - Repositorio: https://github.com/a2aproject/a2a-inspector
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Protocolo: https://a2a-protocol.org/latest/
 
 ## Qué es y para qué sirve
-_Pendiente._
+Es el equivalente de `../mcp-inspector/` para A2A. Cuando dos agentes no se entienden, el Inspector te deja hablar con uno de ellos "a mano": ver su tarjeta y si cumple la especificación, mandarle mensajes y mirar el tráfico crudo.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
-
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/inspeccionar-agente/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

@@ -42,3 +42,6 @@ Se vuelve realmente útil cuando lo configurás: CLAUDE.md (reglas), skills (pro
 ## Contenido de esta carpeta
 - `conceptos.md`, `referencia.md`, `problemas.md`, `practica.md`
 - `ejemplos/hook-bloquear-rm/`, `ejemplos/skill-resumen-diff/`, `ejemplos/settings-permisos/`, `ejemplos/headless-json/`
+
+## Para empezar
+Mirá `quickstart.md`: instalación y un hola mundo en pocos pasos.

@@ -16,6 +16,8 @@ Biblioteca oficial para crear servidores y clientes MCP en TypeScript/Node.
 Es la alternativa a FastMCP (`../fastmcp/`) cuando el resto del proyecto está en Node. Hace lo mismo: describís herramientas con un esquema y el SDK maneja el protocolo.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/servidor-inventario-ts/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/servidor-inventario-ts/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

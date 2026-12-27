@@ -1,24 +1,18 @@
 # Whisper
 
-Modelo de transcripción de voz a texto, ejecutable en local.
+Modelo de reconocimiento de voz de código abierto: convierte audio en texto, en muchos idiomas.
 
-- **Categoría:** Modelos e IA especializada
-- **Licencia:** _pendiente_
+- **Categoría:** Modelos
+- **Licencia:** MIT (código y pesos)
 
 ## Fuentes oficiales
-- Repositorio: https://github.com/openai/whisper
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Repositorio de OpenAI Whisper: https://github.com/openai/whisper
+- Implementación rápida usada en el ejemplo (faster-whisper): https://github.com/SYSTRAN/faster-whisper
 
 ## Qué es y para qué sirve
-_Pendiente._
+Transcribe reuniones, entrevistas, notas de voz. Corre **en tu máquina**: el audio no sale de ahí, a diferencia de un servicio en la nube. Con `modelos/kokoro/` (texto a voz) completa la entrada y salida de voz de un sistema.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
-
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/transcribir/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

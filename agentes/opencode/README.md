@@ -25,6 +25,8 @@ Hace lo mismo que Claude Code en lo esencial (leer y editar archivos, ejecutar c
 El paquete `opencode-ai` de npm (1.19.6) y el paquete `@opencode/cli` (2.6.7) son generaciones distintas, con configuración diferente. Esta ficha describe la **V2**. Mucho material de internet describe la V1 (`permission`, `bash`, claves de MCP directamente bajo `mcp`).
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/proyecto-con-agente/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/proyecto-con-agente/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

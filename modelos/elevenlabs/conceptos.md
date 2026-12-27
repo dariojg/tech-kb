@@ -1,28 +1,12 @@
 # Conceptos de ElevenLabs
 
-## 0. El escenario
-Necesitás una voz con mucha naturalidad y expresividad, en varios idiomas, o la voz de una persona real con su permiso (por ejemplo, la de un cliente para su propio producto). Un modelo local chico como Kokoro (`../kokoro/`) no llega a eso. ElevenLabs es un **servicio de pago en la nube** especializado en voz: le enviás texto, devuelve audio.
+## 1. El problema que resuelve
+Necesitás una voz con mucha naturalidad y expresividad, en varios idiomas, o transcripciones con identificación de quién habla, o la voz de una persona real con su permiso (por ejemplo, la de un cliente para su propio producto). Un modelo local chico como Kokoro (`../kokoro/`) o Whisper (`../whisper/`) no llega a eso. ElevenLabs es un **servicio de pago en la nube** especializado en audio: le enviás texto y devuelve voz; le enviás voz y devuelve texto.
 
-La decisión de diseño es la de siempre: **calidad y comodidad a cambio de enviar el texto a un tercero y pagar por uso**. Si el texto es confidencial o el volumen es grande, mirá antes la opción local.
+La decisión de diseño es la de siempre en esta materia: **calidad y comodidad a cambio de enviar tus datos a un tercero y pagar por uso**. Un sistema bien diseñado decide *por tarea* cuál usar.
 
-## 0.1 Cómo funciona por dentro
-```text
-Tu programa ──HTTPS POST (texto + voz + modelo + clave)──► servidor de ElevenLabs
-                                                                │ genera el audio
-Tu programa ◄────────────── audio (mp3, por ejemplo) ───────────┘
-```
-1. Tu programa envía una petición HTTP con el texto, el identificador de la voz y el modelo elegido. La clave de acceso va en una cabecera, nunca dentro del texto del programa.
-2. El servicio procesa en sus servidores y devuelve los bytes del audio.
-3. Tu programa los guarda en un archivo. Facturan según lo que consumas.
+## 2. Local o servicio: cómo decidir
 
-## 0.2 Un recorrido típico
-1. Creás una cuenta y una clave de API; la guardás en una variable de entorno.
-2. Elegís una voz de la biblioteca y copiás su identificador.
-3. Ejecutás el ejemplo `ejemplos/voz-con-api/`: envía una frase y guarda el audio.
-4. Ajustás parámetros de estabilidad y estilo hasta que suene como querés.
-5. Decidís: ¿vale la pena frente a una voz local para este uso?
-
-## 1. Local o servicio
 | | Local (Kokoro + Whisper) | ElevenLabs |
 |---|---|---|
 | Costo por uso | ninguno | por carácter (texto a voz) y por segundo de audio (otras operaciones) |
@@ -33,14 +17,32 @@ Tu programa ◄────────────── audio (mp3, por ejempl
 
 Los precios cambian: consultalos en el sitio. Existe un **nivel gratuito**, con límites que también cambian.
 
-## 2. Autenticación
+Reglas de decisión prácticas:
+- ¿El audio o el texto tiene datos de terceros o confidenciales? → **local**.
+- ¿Hay mucho volumen de audio simple (avisos, lecturas)? → **local**, para no pagar por cada uno.
+- ¿Es una pieza final donde la voz importa (una locución, un producto de cara al público)? → **servicio**.
+- ¿Necesitás separar hablantes o clonar una voz? → **servicio**.
+
+## 3. Cómo funciona por dentro
+```text
+Tu programa ──HTTPS POST (texto + voz + modelo + clave)──► servidores de ElevenLabs
+                                                               │ generan el audio
+Tu programa ◄──────────── bytes de audio (mp3, por ejemplo) ───┘
+```
+1. Tu programa envía una petición HTTP con el **texto**, el identificador de la **voz**, el **modelo** y el **formato** de salida. La clave va en una cabecera, nunca dentro del texto del programa.
+2. El servicio procesa en sus servidores (no usás tu máquina) y devuelve los bytes del audio.
+3. Tu programa los guarda en un archivo. Se factura según lo que consumas.
+
+Es la misma estructura que cualquier API de modelo (ver `../claude-api/`): una llamada sin memoria, con la clave en una cabecera y el costo por uso.
+
+## 4. Autenticación
 Una clave de API, que se guarda en una variable de entorno o un archivo `.env`, **nunca en el código**:
 ```bash
 ELEVENLABS_API_KEY=<tu clave>
 ```
-La API la recibe en la cabecera `xi-api-key`.
+La API la recibe en la cabecera `xi-api-key`. La clave está asociada a tu gasto: si se filtra, otra persona consume tu crédito.
 
-## 3. Texto a voz
+## 5. Texto a voz
 Con la API REST:
 ```bash
 curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128" \
@@ -58,19 +60,19 @@ audio = elevenlabs.text_to_speech.convert(
     output_format="mp3_44100_128",
 )
 ```
-`audio` es un flujo de fragmentos que se escriben a un archivo. Se elige una **voz** (por su identificador), un **modelo** y un **formato de salida**.
+Tres decisiones en cada llamada: la **voz** (por su identificador, que sacás de la biblioteca de voces), el **modelo** (cambian de generación y de costo) y el **formato de salida** (códec, frecuencia y tasa de bits). `audio` es un flujo de fragmentos que se escriben a un archivo.
 
-## 4. Voz a texto
-La documentación describe dos modelos: `scribe_v3` para audio grabado y `scribe_v3_live` para tiempo real por WebSocket. Frente a Whisper aporta:
+## 6. Voz a texto
+La documentación describe dos modelos: `scribe_v3` para audio grabado y `scribe_v3_live` para tiempo real por WebSocket. Frente a Whisper (`../whisper/`) aporta:
 - marcas de tiempo por palabra,
-- **identificación de hablantes** (hasta 32),
+- **identificación de hablantes** (hasta 32): clave en reuniones y entrevistas,
 - detección de eventos de audio (risas, aplausos),
 - archivos de hasta 5 GB y 15 horas.
 
 La salida es un JSON con `language_code`, `text` y una lista `words`, cada palabra con `text`, `start`, `end`, `type` y `speaker_id`.
 
-## 5. Como MCP puente
-El servidor MCP de ElevenLabs expone sus funciones como herramientas: `text_to_speech`, `speech_to_text`, `text_to_sound_effects`, `search_voices`, `voice_clone`, `isolate_audio`, entre otras. Así un agente genera audio sin que vos escribas la integración.
+## 7. ElevenLabs como MCP puente
+El servidor MCP de ElevenLabs expone sus funciones como herramientas: `text_to_speech`, `speech_to_text`, `text_to_sound_effects`, `search_voices`, `voice_clone`, `isolate_audio`, entre otras. Así un agente genera audio sin que vos escribas la integración (ver `../../protocolos/mcp/`).
 
 Configuración local de ejemplo (de su README):
 ```json
@@ -78,13 +80,13 @@ Configuración local de ejemplo (de su README):
     "command": "uvx", "args": ["elevenlabs-mcp"],
     "env": { "ELEVENLABS_API_KEY": "<tu clave>" } } } }
 ```
-**Importante:** ese repositorio está **archivado y marcado como deprecado**; su README remite a un servidor alojado por ElevenLabs en `https://api.elevenlabs.io/v1/mcp`, que usa OAuth y no requiere clave local. Es un ejemplo de algo que importa en tu diseño: **un MCP puente depende de un tercero y puede dejar de mantenerse**. Por eso conviene tener un plan B (`modelos/kokoro/` para la voz).
+**Importante:** ese repositorio está **archivado y marcado como deprecado**; su README remite a un servidor alojado por ElevenLabs en `https://api.elevenlabs.io/v1/mcp`, que usa OAuth y no requiere clave local. Es un ejemplo de algo que importa en tu diseño: **un MCP puente depende de un tercero y puede dejar de mantenerse**. Por eso conviene tener un plan B (`../kokoro/` para la voz).
 
-## 6. Cuidados
+## 8. Cuidados
 - La clave es un secreto con costo asociado: no la subas a un repositorio.
-- Todo texto que sintetices o audio que transcribas viaja al servicio: revisá la política antes de usar datos de terceros.
-- Clonar una voz exige el consentimiento de la persona.
-- Poné un límite de gasto antes de automatizar.
+- Todo texto que sintetices o audio que transcribas **viaja al servicio**: revisá su política antes de usar datos de terceros.
+- **Clonar una voz exige el consentimiento de la persona.** Es un límite ético y, según el caso, legal.
+- Poné un **límite de gasto** antes de automatizar: un flujo que genera audio sin tope es un riesgo de costo.
 
 ## Siguiente paso
 `ejemplos/voz-con-api/`.

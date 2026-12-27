@@ -1,5 +1,27 @@
 # Conceptos de A2A
 
+## 0. El escenario
+Tenés un agente que resume documentos y un compañero tiene otro que traduce. Hecho por distintas personas, con distintos modelos y herramientas. Querés que el tuyo le pida al suyo "traducí este resumen" **sin conocer su código ni su proveedor**, y que él pueda hacer lo mismo. Hace falta un lenguaje común para que agentes independientes se descubran, se encarguen trabajo y sigan el avance. Eso es A2A (*agent-to-agent*).
+
+La idea central: tratar al otro agente como un **colaborador opaco**. No ves cómo piensa ni qué herramientas usa; solo sabés qué sabe hacer (su tarjeta) y le mandás encargos.
+
+## 0.1 Cómo funciona por dentro
+```text
+Agente cliente                                         Agente servidor
+     │ ① GET /.well-known/agent-card.json  ──────────►│  (¿quién sos y qué hacés?)
+     │◄──────────────── tarjeta (habilidades, URL, seguridad)
+     │ ② SendMessage { "resumí esto..." }  ──────────►│
+     │◄── ③ Tarea creada: estado "working" ───────────│
+     │                      (el servidor trabaja)      │
+     │◄── ④ Tarea: estado "completed" + artefacto ────│  (el resumen)
+```
+- La **tarjeta** es un documento público que dice qué habilidades ofrece el agente y cómo hablarle.
+- Un **mensaje** es un turno de conversación; una **tarea** es el trabajo con ciclo de vida (creada, trabajando, pidiendo más información, completada, fallida); un **artefacto** es lo que produjo.
+- Como las tareas pueden tardar, el cliente puede esperar, consultar o recibir avisos (ver sección 6).
+
+## 0.2 Un recorrido típico
+Es lo que hace `ejemplos/agente-resumen/`: levantás el agente, el cliente lee su tarjeta, le envía un mensaje y recibe el resultado; con `curl` podés repetir la misma conversación a mano. El A2A Inspector (`../a2a-inspector/`) te deja mirar cada paso.
+
 ## 1. A2A frente a MCP
 
 | | MCP | A2A |

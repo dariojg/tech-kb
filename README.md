@@ -13,6 +13,16 @@ Cada tecnología se estudia en este orden: `conceptos.md` (entender) → `ejempl
 
 ## Índice
 
+### Fundamentos (empezar acá)
+| Tema | Qué es |
+|---|---|
+| [IA generativa](fundamentos/ia-generativa/README.md) | El mapa: qué es un modelo y qué lo hace generativo. |
+| [LLM](fundamentos/llm/README.md) | Cómo funciona un modelo de lenguaje por dentro. |
+| [Tokens](fundamentos/tokens/README.md) | Con qué unidades lee y escribe un modelo. |
+| [Contexto](fundamentos/contexto/README.md) | Qué ve el modelo y por qué no tiene memoria. |
+
+Plan completo de la categoría en [fundamentos/README.md](fundamentos/README.md).
+
 ### Agentes y código
 | Tecnología | Qué es |
 |---|---|

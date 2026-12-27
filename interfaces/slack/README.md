@@ -1,24 +1,21 @@
-# Slack API
+# Slack (apps y eventos)
 
-API para crear apps y bots en Slack.
+Plataforma de mensajería de equipos con una API para crear **aplicaciones** que reciben eventos (una mención, un mensaje) y publican en canales.
 
-- **Categoría:** Interfaces y canales
-- **Licencia:** _pendiente_
+- **Categoría:** Interfaces
 
 ## Fuentes oficiales
-- Documentación: https://api.slack.com
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Documentación: https://docs.slack.dev/
+- Publicar mensajes (`chat.postMessage`): https://docs.slack.dev/reference/methods/chat.postmessage
+- Verificar peticiones de Slack: https://docs.slack.dev/authentication/verifying-requests-from-slack
+- Events API: https://docs.slack.dev/apis/events-api/
+- Nodo Slack Trigger de n8n: https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.slacktrigger/
+- Consola de aplicaciones: https://api.slack.com/apps
 
 ## Qué es y para qué sirve
-_Pendiente._
+Es el canal de un equipo de trabajo: tu agente puede responder cuando lo mencionan, publicar resultados en un canal o pedir una aprobación. Comparado con Telegram, está pensado para organizaciones, con permisos más finos y más pasos de configuración.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
-
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/verificar-firma/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

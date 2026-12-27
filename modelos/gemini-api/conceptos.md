@@ -1,5 +1,24 @@
 # Conceptos de la API de Gemini
 
+## 0. El escenario
+Querés usar un modelo de Google desde tu propio programa, o desde n8n u opencode, con una clave de API y sin pagar de entrada (hay un nivel gratuito con límites, que cambia: consultá la página de precios). A diferencia de usar el chat en un navegador, acá **vos controlás la conversación desde código**: qué se envía, con qué instrucciones y qué se hace con la respuesta.
+
+## 0.1 Cómo funciona por dentro
+```text
+tu programa ──HTTPS POST (clave + modelo + mensajes + herramientas)──► API de Gemini
+tu programa ◄───────────── respuesta (texto y/o pedidos de herramienta) ──────┘
+```
+- Cada llamada es **independiente**: la API no recuerda nada. Si querés una conversación, tu programa reenvía los mensajes anteriores en cada llamada (el mismo principio que explica `../../fundamentos/contexto/`).
+- Si el modelo decide usar una herramienta, la respuesta no trae texto sino un **pedido de llamada**; tu programa la ejecuta y envía el resultado en la llamada siguiente (el bucle de `../../fundamentos/tool-use/`).
+- Hay dos caminos para llamar: la API propia de Gemini y una ruta **compatible con OpenAI**. La segunda permite reutilizar clientes y herramientas hechos para OpenAI cambiando solo la dirección base y la clave: es lo que usa el ejemplo.
+
+## 0.2 Un recorrido típico
+1. Obtenés una clave en el sitio de Google AI y la guardás en una variable de entorno.
+2. Elegís un modelo (los nombres cambian: consultá la lista vigente).
+3. Enviás un mensaje con el cliente compatible con OpenAI.
+4. Agregás una herramienta y comprobás el bucle: pedido, ejecución, resultado.
+5. Controlás el consumo contra los límites de tu plan.
+
 ## 1. Obtener acceso
 Una clave de API se crea en Google AI Studio (https://aistudio.google.com/apikey). Las bibliotecas la leen de `GEMINI_API_KEY` o `GOOGLE_API_KEY` (si están las dos, gana `GOOGLE_API_KEY`). Una clave recién creada puede tardar cerca de un minuto en activarse: un 401 inmediato se resuelve esperando.
 

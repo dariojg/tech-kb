@@ -1,24 +1,21 @@
 # ElevenLabs
 
-Servicio de síntesis y clonación de voz.
+Servicio en la nube de voz con IA: texto a voz, voz a texto, efectos de sonido y agentes conversacionales, por API.
 
-- **Categoría:** Modelos e IA especializada
-- **Licencia:** _pendiente_
+- **Categoría:** Modelos (servicio)
+- **Tipo:** servicio de pago con nivel gratuito; **la voz sale de tu máquina hacia sus servidores**
 
 ## Fuentes oficiales
 - Documentación: https://elevenlabs.io/docs
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Voz a texto: https://elevenlabs.io/docs/capabilities/speech-to-text
+- Servidor MCP (repositorio archivado): https://github.com/elevenlabs/elevenlabs-mcp
 
 ## Qué es y para qué sirve
-_Pendiente._
+Resuelve lo que los modelos locales (`modelos/kokoro/`, `modelos/whisper/`) hacen peor: **voces muy naturales y expresivas**, clonación de voz, muchos idiomas, y transcripción con identificación de hablantes. A cambio hay un costo por uso y los datos viajan a un tercero.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
+Para tu sistema es también el caso típico de un **MCP puente**: una IA especializada, hecha por otro, expuesta como herramienta para que tus agentes la usen.
 
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/voz-con-api/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

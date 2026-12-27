@@ -1,24 +1,20 @@
 # Cloudflare Tunnel
 
-Expone un servicio local a internet sin abrir puertos.
+Servicio de Cloudflare que publica un servicio de tu máquina en internet **sin abrir puertos** ni tener una dirección IP pública: un programa, `cloudflared`, abre una conexión saliente hacia Cloudflare y el tráfico entra por ahí.
 
-- **Categoría:** Interfaces y canales
-- **Licencia:** _pendiente_
+- **Categoría:** Interfaces
+- **Programa:** `cloudflared` (2026.12.2 en las pruebas)
 
 ## Fuentes oficiales
-- Documentación: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Visión general de Tunnel: https://developers.cloudflare.com/tunnel/
+- Descargas de cloudflared: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/
+- Conector Cloudflare Tunnel: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/
+- Repositorio: https://github.com/cloudflare/cloudflared
 
 ## Qué es y para qué sirve
-_Pendiente._
+Tu n8n local no es alcanzable desde afuera. Si querés que Telegram, Slack o un formulario público lleguen a él, necesitás una dirección pública. El túnel la da sin tocar el router.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
-
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/exponer-n8n/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

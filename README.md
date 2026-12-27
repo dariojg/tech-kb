@@ -17,11 +17,23 @@ Cada tecnología se estudia en este orden: `conceptos.md` (entender) → `ejempl
 | Tema | Qué es |
 |---|---|
 | [IA generativa](fundamentos/ia-generativa/README.md) | El mapa: qué es un modelo y qué lo hace generativo. |
+| [Redes neuronales](fundamentos/redes-neuronales/README.md) | Con qué están hechos los modelos y cómo aprenden. |
 | [LLM](fundamentos/llm/README.md) | Cómo funciona un modelo de lenguaje por dentro. |
+| [Transformers](fundamentos/transformers/README.md) | La arquitectura y la atención en detalle. |
 | [Tokens](fundamentos/tokens/README.md) | Con qué unidades lee y escribe un modelo. |
+| [Embeddings](fundamentos/embeddings/README.md) | El significado representado con números. |
 | [Contexto](fundamentos/contexto/README.md) | Qué ve el modelo y por qué no tiene memoria. |
+| [Muestreo](fundamentos/muestreo/README.md) | Cómo se elige el siguiente token. |
+| [Prompting](fundamentos/prompting/README.md) | Cómo se arma un buen pedido. |
+| [Entrenamiento](fundamentos/entrenamiento/README.md) | De dónde viene lo que sabe un modelo. |
+| [RAG](fundamentos/rag/README.md) | Darle conocimiento propio sin reentrenar. |
+| [Alucinaciones y límites](fundamentos/alucinaciones-y-limites/README.md) | Por qué inventa y cómo se maneja. |
+| [Tool use](fundamentos/tool-use/README.md) | Cómo un modelo usa herramientas. |
+| [Multimodal](fundamentos/multimodal/README.md) | Imagen, audio y video. |
+| [Agente y harness](fundamentos/agente-y-harness/README.md) | Qué convierte a un modelo en un agente. |
+| [IA general](fundamentos/ia-general/README.md) | Hacia dónde va y qué se discute. |
 
-Plan completo de la categoría en [fundamentos/README.md](fundamentos/README.md).
+Orden de estudio en [fundamentos/README.md](fundamentos/README.md).
 
 ### Agentes y código
 | Tecnología | Qué es |

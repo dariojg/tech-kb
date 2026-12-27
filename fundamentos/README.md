@@ -21,6 +21,6 @@ La base de todo lo demás: cómo funciona la IA generativa antes de hablar de ag
 | 15 | [Agente y harness](agente-y-harness/README.md) | ¿Qué convierte a un modelo en un agente? |
 | 16 | [IA general](ia-general/README.md) | ¿Hacia dónde va, y qué se discute? |
 
-Cada tema tiene `conceptos.md` (la explicación), `practica.md` (ejercicios y autoevaluación) y, donde corresponde, `ejemplos/` ejecutables, `referencia.md` y `problemas.md`.
+Cada tema tiene `conceptos.md` (la explicación) y, donde corresponde, `ejemplos/` ejecutables y `problemas.md`. Son temas conceptuales: no llevan ejercicios.
 
 Después de Fundamentos siguen las categorías de herramientas: `../agentes/`, `../automatizacion/`, `../modelos/`, `../protocolos/`.

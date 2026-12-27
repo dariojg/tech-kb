@@ -3,10 +3,10 @@
 Base de conocimiento personal: una carpeta por tecnología, con el detalle a fondo, links a las fuentes oficiales y ejemplos que corren.
 
 ## Cómo se usa para estudiar
-Cada tecnología se estudia en este orden: `conceptos.md` (entender) → `ejemplos/` (ver funcionando) → `practica.md` (hacerlo vos y autoevaluarte) → `referencia.md` y `problemas.md` (consulta).
+Los temas de `fundamentos/` son conceptuales: se leen con `conceptos.md` y se ven funcionando con `ejemplos/`. Cada herramienta se estudia en este orden: `quickstart.md` (instalar y hacer andar el hola mundo) → `conceptos.md` (entender) → `ejemplos/` (ver funcionando) → `practica.md` (hacerlo vos y autoevaluarte) → `referencia.md` y `problemas.md` (consulta).
 
 ## Convenciones
-- Cada tecnología vive en `<categoría>/<tecnología>/` con `README.md`, `conceptos.md`, `referencia.md`, `problemas.md`, `practica.md` y `ejemplos/`.
+- Cada tecnología vive en `<categoría>/<tecnología>/` con `README.md`, `quickstart.md`, `conceptos.md`, `referencia.md`, `problemas.md`, `practica.md` y `ejemplos/`. Los temas conceptuales de `fundamentos/` no llevan `practica.md`.
 - Toda afirmación importante cita su fuente oficial.
 - Los links de una ficha están cargados de memoria hasta que se lea la ficha a fondo; las fichas ya profundizadas tienen sus links abiertos y leídos.
 - Para sumar una tecnología, copiar `_plantilla/` dentro de la categoría que corresponda.

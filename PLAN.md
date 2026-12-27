@@ -5,7 +5,7 @@ Cada tecnología sigue el mismo molde que `agentes/claude-code/` y que los temas
 1. **README.md:** qué es, fuentes oficiales y orden de estudio.
 2. **conceptos.md:** explicación desde el problema que resuelve, con analogías y snippets.
 3. **ejemplos/:** escenario, funcionamiento paso a paso, variaciones. Se prueban localmente cuando la herramienta se puede instalar.
-4. **practica.md:** ejercicios en orden, proyecto integrador y autoevaluación.
+4. **practica.md:** ejercicios en orden, proyecto integrador y autoevaluación (solo en herramientas; los temas conceptuales de `fundamentos/` no la llevan).
 5. **referencia.md** y **problemas.md:** instalación, comandos, trampas.
 
 Cada tecnología se lee primero en su documentación oficial, y se publica con un commit y un push propios.

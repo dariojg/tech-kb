@@ -1,0 +1,11 @@
+flowchart TB
+  A["<b>Pensamiento</b><br/>necesito el stock antes de confirmar la venta"] --> B["<b>Acción</b><br/>buscar_stock(producto = silla)"]
+  B --> C["<b>Observación</b><br/>12"]
+  C --> D["<b>Pensamiento</b><br/>hay stock suficiente, puedo confirmar"]
+  D --> E["<b>Respuesta</b><br/>Sí, hay 12 sillas disponibles"]
+  classDef p fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef a fill:#fff4d6,stroke:#c58b00,color:#12202e
+  classDef o fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  class A,D p
+  class B a
+  class C,E o

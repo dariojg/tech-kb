@@ -1,0 +1,15 @@
+sequenceDiagram
+  actor U as Usuario
+  participant P as Tu programa
+  participant M as Modelo
+  participant H as Herramienta
+  P->>M: Descripción de las herramientas disponibles
+  U->>P: ¿Cuánto es 17 por 23?
+  P->>M: La pregunta del usuario
+  M-->>P: Pedido: usar «calcular» con 17 * 23
+  Note over P,H: Acá ocurre la acción: la ejecuta tu programa, no el modelo
+  P->>H: Ejecutar calcular(17 * 23)
+  H-->>P: 391
+  P->>M: Resultado de la herramienta: 391
+  M-->>P: «El resultado es 391.»
+  P-->>U: «El resultado es 391.»

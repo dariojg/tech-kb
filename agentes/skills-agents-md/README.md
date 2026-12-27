@@ -21,6 +21,8 @@ Son la forma de que lo que sabés hacer **no quede atado a una herramienta**. Un
 Para este repo son la **ficha de agente** hecha archivo: rol, conocimiento, herramientas y límites, en un texto que cualquier agente entiende.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/skill-ficha-de-problema/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/skill-ficha-de-problema/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

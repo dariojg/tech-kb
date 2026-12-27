@@ -14,6 +14,8 @@ Canal de mensajería con una API abierta para crear **bots**: programas que reci
 Tu agente puede recibir una consigna por mensaje ("armame el resumen de la semana"), responder, pedir una aprobación con botones y enviar archivos, desde el teléfono y sin construir una app. Es el canal natural para la **persona en el medio**.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/bot-eco/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/bot-eco/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

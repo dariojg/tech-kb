@@ -16,6 +16,8 @@ Plataforma de mensajería de equipos con una API para crear **aplicaciones** que
 Es el canal de un equipo de trabajo: tu agente puede responder cuando lo mencionan, publicar resultados en un canal o pedir una aprobación. Comparado con Telegram, está pensado para organizaciones, con permisos más finos y más pasos de configuración.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/verificar-firma/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/verificar-firma/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

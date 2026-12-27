@@ -18,6 +18,8 @@ Protocolo abierto para que agentes de distintos fabricantes o equipos se descubr
 MCP conecta un agente con **herramientas**. A2A conecta un agente con **otros agentes**: sistemas autónomos, con su propio razonamiento y estado, que no tienen por qué compartir código, framework ni proveedor. Un agente cliente le delega una tarea a un agente remoto y lo trata como una caja negra.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/agente-resumen/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/agente-resumen/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

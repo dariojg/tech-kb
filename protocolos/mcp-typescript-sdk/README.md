@@ -1,24 +1,21 @@
-# SDK de MCP en TypeScript
+# SDK de TypeScript para MCP
 
-SDK oficial de MCP para TypeScript.
+Biblioteca oficial para crear servidores y clientes MCP en TypeScript/Node.
 
-- **Categoría:** Protocolos (MCP, A2A)
-- **Licencia:** _pendiente_
+- **Categoría:** Protocolos
+- **Paquetes:** `@modelcontextprotocol/server`, `@modelcontextprotocol/client` (versión usada: 2.6.0)
 
 ## Fuentes oficiales
 - Repositorio: https://github.com/modelcontextprotocol/typescript-sdk
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Primer servidor: https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/get-started/first-server.md
+- Primer cliente: https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/get-started/first-client.md
+- Servir por HTTP: https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/serving/http.md
+- Tutorial del sitio: https://modelcontextprotocol.io/docs/develop/build-server
 
 ## Qué es y para qué sirve
-_Pendiente._
+Es la alternativa a FastMCP (`../fastmcp/`) cuando el resto del proyecto está en Node. Hace lo mismo: describís herramientas con un esquema y el SDK maneja el protocolo.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
-
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/servidor-inventario-ts/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

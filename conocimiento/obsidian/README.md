@@ -17,6 +17,8 @@ Aplicación de notas que guarda todo como **archivos de texto Markdown comunes e
 Resuelve el problema de que el conocimiento se pierde en notas sueltas. Con enlaces y propiedades, las notas forman una red. Para tu sistema, la bóveda es **la memoria y la base de conocimiento que un agente consulta** (ver `fundamentos/rag/`): sin base de datos, sin servicio, solo archivos.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/analizar-boveda/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/analizar-boveda/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

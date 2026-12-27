@@ -1,5 +1,27 @@
 # Conceptos de Google Sheets en n8n
 
+## 0. El escenario
+Tu sistema registra cada pedido, cada ejecución de un agente, cada evaluación. ¿Dónde? Una base de datos requiere instalar, configurar y aprender a consultar. Una **hoja de cálculo** ya la sabe usar todo el equipo: la abren, filtran, corrigen una celda, agregan un comentario. Para un sistema con personas en el medio es una forma de memoria **visible y editable por humanos**.
+
+El flujo escribe en la hoja y la persona revisa o corrige en la misma hoja. No hay un panel para construir.
+
+## 0.1 Cómo funciona por dentro
+```text
+nodo Google Sheets ─ credencial (permiso) ─► API de Google Sheets ─► tu hoja
+  "agregá una fila: nombre=Ana, cantidad=3"        │ busca las columnas por el nombre de la fila 1
+                                                    ▼ escribe los valores en la primera fila libre
+```
+- La **primera fila son los nombres de columna**: n8n las usa para saber en qué columna va cada dato.
+- Para actuar sobre tu hoja, n8n necesita **permiso**, y esa es la parte más trabajosa: una credencial de Google (ver sección 4).
+- Cada operación es una llamada a la API de Google; con muchos items, son muchas llamadas, con sus límites.
+
+## 0.2 Un recorrido típico
+1. Creás una hoja con la pestaña `pedidos` y los encabezados `nombre | cantidad | fecha`.
+2. Configurás la credencial de Google en n8n.
+3. Importás el flujo de ejemplo, reemplazás el identificador de tu hoja y lo publicás.
+4. Completás el formulario: aparece una fila nueva.
+5. Cambiás a "Append or Update" con una columna clave y comprobás que reenviar el mismo nombre no duplica la fila.
+
 ## 1. Qué operaciones hay
 El nodo trabaja con dos recursos: el **documento** (crear, borrar) y la **hoja dentro del documento**:
 

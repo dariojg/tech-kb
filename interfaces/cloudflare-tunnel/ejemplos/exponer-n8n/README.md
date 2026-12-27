@@ -17,12 +17,6 @@ Resultado en la prueba: `cloudflared version 2026.12.2 (built 2026-12-17-17:19 U
 ```
 Lista los comandos `login`, `create`, `route`, `run`, `list`, `info`, `delete`, `cleanup`, `token`, `diag` y las banderas `--url`, `--hello-world` y `--metrics`.
 
-## Probar que el programa funciona sin publicar nada
-```bash
-./cloudflared tunnel --hello-world --help
-```
-(la bandera `--hello-world` corre un servidor de prueba propio del programa).
-
 ## Pasos para exponer n8n (túnel con nombre)
 ```bash
 cloudflared tunnel login

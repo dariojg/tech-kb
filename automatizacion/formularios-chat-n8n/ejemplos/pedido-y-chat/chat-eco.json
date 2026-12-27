@@ -1,0 +1,37 @@
+{
+  "id": "chatEco000000001",
+  "name": "Chat de eco",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": { "responseMode": "lastNode" }
+      },
+      "id": "c0000000-0001-4000-8000-000000000001",
+      "name": "Chat",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [0, 0],
+      "webhookId": "chat-eco-0001"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "c0000000-0002-4000-8000-000000000011", "name": "output", "value": "={{ 'Recibi: ' + $json.chatInput + ' (sesion ' + $json.sessionId + ')' }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c0000000-0002-4000-8000-000000000002",
+      "name": "Armar respuesta",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0]
+    }
+  ],
+  "connections": {
+    "Chat": { "main": [[{ "node": "Armar respuesta", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

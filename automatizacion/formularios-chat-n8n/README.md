@@ -1,24 +1,20 @@
-# Formularios y chat de n8n
+# Formularios y chat con n8n
 
-Disparadores de n8n que exponen un formulario o un chat a otra persona.
+Los dos disparadores de n8n que **exponen un flujo a otra persona**: un formulario web y una ventana de chat. Hacen que un flujo deje de ser algo que vos ejecutás y pase a ser algo que otros usan.
 
 - **Categoría:** Automatización
-- **Licencia:** _pendiente_
+- **Nodos:** Form Trigger (`n8n-nodes-base.formTrigger`) y Chat Trigger (`@n8n/n8n-nodes-langchain.chatTrigger`)
 
 ## Fuentes oficiales
-- Documentación: https://docs.n8n.io
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Form Trigger: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.formtrigger/
+- Chat Trigger: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.chattrigger/
+- Webhook (la base de ambos): https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/
 
 ## Qué es y para qué sirve
-_Pendiente._
+Para tu sistema son la **cara visible**: un cliente completa un pedido, una persona del equipo chatea con el agente. No hay que construir una aplicación: n8n genera la página.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
-
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `../n8n/conceptos.md` (si no lo leíste)
+2. `conceptos.md`
+3. `ejemplos/pedido-y-chat/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

@@ -1,0 +1,56 @@
+{
+  "id": "formPedido00001",
+  "name": "Formulario de pedido",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Pedido",
+        "formDescription": "Completa los datos del pedido",
+        "formFields": {
+          "values": [
+            { "fieldLabel": "nombre", "requiredField": true },
+            { "fieldLabel": "cantidad", "fieldType": "number", "requiredField": true }
+          ]
+        },
+        "options": { "path": "pedido" }
+      },
+      "id": "f0000000-0001-4000-8000-000000000001",
+      "name": "Formulario",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [0, 0],
+      "webhookId": "pedido-form-0001"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "f0000000-0002-4000-8000-000000000011", "name": "total", "value": "={{ $json.cantidad * 1500 }}", "type": "number" }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "f0000000-0002-4000-8000-000000000002",
+      "name": "Calcular total",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "command": "=echo \"{{ $json.nombre }};{{ $json.cantidad }};{{ $json.total }}\" >> /tmp/pedidos-n8n.txt"
+      },
+      "id": "f0000000-0003-4000-8000-000000000003",
+      "name": "Registrar pedido",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [440, 0]
+    }
+  ],
+  "connections": {
+    "Formulario": { "main": [[{ "node": "Calcular total", "type": "main", "index": 0 }]] },
+    "Calcular total": { "main": [[{ "node": "Registrar pedido", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

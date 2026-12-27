@@ -1,3 +1,69 @@
-# Conceptos
+# Conceptos de formularios y chat en n8n
 
-_Pendiente. Cada afirmación importante lleva su fuente y distingue lo que viene de la documentación oficial de lo que verifiqué yo (con versión)._
+## 1. Un disparador que además tiene cara
+Un Webhook espera que un programa lo llame. Estos dos nodos son webhooks con una **interfaz incluida**:
+- **Form Trigger:** genera una página con los campos que definas; al enviarla, arranca el flujo con los datos.
+- **Chat Trigger:** genera una ventana de chat; cada mensaje arranca una ejecución.
+
+## 2. Form Trigger
+### Campos
+Cada campo tiene una **etiqueta** (lo que ve la persona), un **nombre de campo** (la clave que verás en `$json`), un **tipo** y si es obligatorio. Tipos: texto, área de texto, número, correo, fecha, desplegable, casillas, botones de opción, archivo, campo oculto, contraseña y HTML propio.
+
+### Dirección
+La ruta se fija en las opciones del nodo (`path`). En la prueba, con `path: "pedido"`, el formulario quedó en:
+```text
+http://localhost:5688/form/pedido
+```
+Probado: un GET devolvió la página con los campos `nombre` y `cantidad` marcados como obligatorios.
+
+### Probar y publicar
+Igual que el Webhook, hay una URL de **prueba** (se registra mientras escuchás en el editor y muestra los datos ahí) y una de **producción** (se registra al publicar; los datos se ven en la pestaña de ejecuciones).
+
+### Qué hace el envío
+Se envía por POST con los campos como `field-0`, `field-1`... en el orden definido. Probado: `field-0=Ana`, `field-1=3` arrancó el flujo y el último nodo registró `Ana;3;4500`, donde el total lo calculó un nodo con `{{ $json.cantidad * 1500 }}`. Los nombres que llegan al flujo son los del campo (`nombre`, `cantidad`), no `field-0`.
+
+### Cuándo responde
+- **Al enviar:** la persona ve "gracias" de inmediato (lo usado en el ejemplo).
+- **Al terminar el flujo:** la persona espera el resultado; si el flujo falla, ve un mensaje de problema.
+
+### Autenticación
+Ninguna, **Basic Auth** (usuario y contraseña de una credencial) o **n8n User Auth** (solo usuarios de tu n8n). La documentación no incluye una contraseña propia del formulario; las alternativas que menciona son un campo de código de un solo uso o delegar a un proveedor externo.
+
+### Datos precargados
+Una consulta como `?nombre=Ana` precarga campos; solo en la URL de producción.
+
+## 3. Chat Trigger
+### Dos modos
+- **Chat alojado:** n8n sirve la interfaz.
+- **Chat incrustado:** vos ponés el widget `@n8n/chat` o tu propia interfaz en otra página, apuntando a la URL del chat.
+
+### Público o no
+"Make Chat Publicly Available" decide si cualquiera con el enlace puede usarlo. **Mantenelo apagado mientras construís.** Con la opción activa, hay que pensar en autenticación y en el costo: cada mensaje es una ejecución (y, si hay un modelo de pago detrás, una llamada que cuesta).
+
+### El mensaje que llega
+El protocolo del chat es un POST con el mensaje y un identificador de sesión. Probado, con el chat público:
+```bash
+curl -X POST http://localhost:5688/webhook/chat-eco-0001/chat \
+  -H 'Content-Type: application/json' \
+  -d '{"action":"sendMessage","sessionId":"sesion-1","chatInput":"hola equipo"}'
+```
+Dentro del flujo, el texto está en `$json.chatInput` y la sesión en `$json.sessionId`. La respuesta fue `{"output":"Recibi: hola equipo (sesion sesion-1)"}`.
+
+### Qué se responde
+El nodo devuelve al chat el campo llamado **`output`** (o `text`) del último nodo. Si usás otro nombre, se envía el objeto entero. En el ejemplo, un nodo "Armar respuesta" crea el campo `output`.
+
+### Sesiones y memoria
+`sessionId` identifica la conversación. "Cargar sesión previa" requiere un nodo de memoria; sin memoria, cada mensaje se procesa sin el historial. El nodo de memoria y el agente deben compartir configuración de sesión.
+
+### Chat + agente
+Normalmente el Chat Trigger va conectado a un **AI Agent** (ver `../n8n/conceptos.md`, sección 5). En el ejemplo se reemplazó el agente por un nodo simple para no depender de un modelo: lo que importa acá es el circuito de entrada y salida.
+
+## 4. Seguridad: lo que cambia al exponer
+Un flujo disparado por una persona **ya no es tuyo solamente**. Pensá:
+- ¿Quién puede enviar? Autenticación o enlace secreto.
+- ¿Qué puede provocar? Un formulario que termina en un nodo que ejecuta comandos con datos de la persona es una **inyección** en potencia. En el ejemplo, el nombre se pasa a un comando de shell: es aceptable en una prueba local y peligroso con el público.
+- ¿Cuánto cuesta? Un agente con un modelo de pago detrás de un chat público es un riesgo de gasto.
+- Si lo exponés fuera de tu red, ver `../../interfaces/cloudflare-tunnel/`.
+
+## Siguiente paso
+`ejemplos/pedido-y-chat/`.

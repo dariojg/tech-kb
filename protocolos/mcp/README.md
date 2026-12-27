@@ -1,24 +1,23 @@
 # MCP (Model Context Protocol)
 
-Protocolo para que un agente use herramientas, recursos y prompts externos.
+Estándar abierto para conectar aplicaciones de IA con sistemas externos: datos, herramientas y flujos de trabajo.
 
-- **Categoría:** Protocolos (MCP, A2A)
-- **Licencia:** _pendiente_
+- **Categoría:** Protocolos
 
 ## Fuentes oficiales
-- Sitio y especificación: https://modelcontextprotocol.io
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Sitio y documentación: https://modelcontextprotocol.io
+- Índice para leer por páginas: https://modelcontextprotocol.io/llms.txt
+- Especificación (transportes, herramientas, ciclo de vida): https://modelcontextprotocol.io/specification
+- Tutorial oficial para construir un servidor: https://modelcontextprotocol.io/docs/develop/build-server
+- Seguridad y autorización: https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices
 
 ## Qué es y para qué sirve
-_Pendiente._
+Sin un estándar, conectar M aplicaciones con N herramientas exige M×N integraciones a medida. Con MCP, cada herramienta se publica una vez como **servidor MCP** y cualquier aplicación compatible (Claude Code, n8n, otros) la puede usar. La documentación lo compara con un puerto USB-C.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
+MCP solo define cómo intercambiar contexto; no define cómo la aplicación usa el modelo.
 
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/dialogo-jsonrpc/README.md` (los mensajes crudos)
+3. `../fastmcp/` para construir un servidor
+4. `practica.md`, `referencia.md`, `problemas.md`

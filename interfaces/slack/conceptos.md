@@ -1,5 +1,27 @@
 # Conceptos de apps de Slack
 
+## 0. El escenario
+Tu equipo vive en Slack. Querés que alguien escriba "@asistente armá el resumen del cliente X" en un canal y que el sistema conteste ahí, a la vista de todos, o que publique el resultado de un flujo en un canal. Una **app de Slack** es un programa con identidad propia en el espacio de trabajo, con los permisos que le dieron.
+
+Comparado con Telegram, Slack está pensado para organizaciones: más configuración (alcances, instalación en el espacio de trabajo), pero también más control sobre qué puede hacer cada app.
+
+## 0.1 Cómo funciona por dentro
+```text
+alguien menciona a la app ─► Slack ─► POST a tu URL (Events API)  ó  conexión saliente (Socket Mode)
+                                          │  ① verificás la firma
+                                          │  ② respondés 200 en menos de 3 segundos
+                                          ▼  ③ recién entonces trabajás
+                                    chat.postMessage ─► Slack ─► el canal
+```
+Dos mitades independientes: **recibir** (eventos que Slack te envía, con reglas estrictas de firma y de tiempo) y **publicar** (tu app llama a la API de Slack con su token). La parte delicada es la regla de los tres segundos: un agente que tarda en pensar no puede hacerlo *antes* de contestar el 200; tiene que confirmar la recepción y publicar la respuesta después.
+
+## 0.2 Un recorrido típico
+1. Creás la app con los alcances mínimos y la instalás en el espacio de trabajo.
+2. Configurás cómo recibir eventos (URL pública o Socket Mode).
+3. Slack manda un desafío `url_verification`; tu receptor lo devuelve.
+4. Alguien te menciona: llega un evento firmado; verificás la firma, respondés 200.
+5. Tu sistema trabaja y publica con `chat.postMessage` en un hilo.
+
 ## 1. Una app, permisos y un token
 Se crea una **app** en https://api.slack.com/apps, se le dan **alcances** (permisos) y se **instala** en un espacio de trabajo. Eso genera un **token de bot** (empieza con `xoxb-`) en "OAuth & Permissions". Alcances habituales:
 - `chat:write`: publicar mensajes.

@@ -1,5 +1,27 @@
 # Conceptos de ElevenLabs
 
+## 0. El escenario
+Necesitás una voz con mucha naturalidad y expresividad, en varios idiomas, o la voz de una persona real con su permiso (por ejemplo, la de un cliente para su propio producto). Un modelo local chico como Kokoro (`../kokoro/`) no llega a eso. ElevenLabs es un **servicio de pago en la nube** especializado en voz: le enviás texto, devuelve audio.
+
+La decisión de diseño es la de siempre: **calidad y comodidad a cambio de enviar el texto a un tercero y pagar por uso**. Si el texto es confidencial o el volumen es grande, mirá antes la opción local.
+
+## 0.1 Cómo funciona por dentro
+```text
+Tu programa ──HTTPS POST (texto + voz + modelo + clave)──► servidor de ElevenLabs
+                                                                │ genera el audio
+Tu programa ◄────────────── audio (mp3, por ejemplo) ───────────┘
+```
+1. Tu programa envía una petición HTTP con el texto, el identificador de la voz y el modelo elegido. La clave de acceso va en una cabecera, nunca dentro del texto del programa.
+2. El servicio procesa en sus servidores y devuelve los bytes del audio.
+3. Tu programa los guarda en un archivo. Facturan según lo que consumas.
+
+## 0.2 Un recorrido típico
+1. Creás una cuenta y una clave de API; la guardás en una variable de entorno.
+2. Elegís una voz de la biblioteca y copiás su identificador.
+3. Ejecutás el ejemplo `ejemplos/voz-con-api/`: envía una frase y guarda el audio.
+4. Ajustás parámetros de estabilidad y estilo hasta que suene como querés.
+5. Decidís: ¿vale la pena frente a una voz local para este uso?
+
 ## 1. Local o servicio
 | | Local (Kokoro + Whisper) | ElevenLabs |
 |---|---|---|

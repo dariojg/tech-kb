@@ -1,0 +1,107 @@
+{
+  "name": "Flujo basico: items, campo calculado y comando",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Inicio manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { texto: 'hola mundo' } },\n  { json: { texto: 'sistemas inteligentes' } },\n  { json: { texto: 'n8n' } }\n];"
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Crear items",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1b2c3d4-0001-4000-8000-000000000011",
+              "name": "largo",
+              "value": "={{ $json.texto.length }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": true
+      },
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Calcular largo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "command": "=echo \"{{ $json.texto }} tiene {{ $json.largo }} caracteres\"",
+        "executeOnce": false
+      },
+      "id": "a1b2c3d4-0004-4000-8000-000000000004",
+      "name": "Ejecutar comando",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Inicio manual": {
+      "main": [
+        [
+          {
+            "node": "Crear items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear items": {
+      "main": [
+        [
+          {
+            "node": "Calcular largo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular largo": {
+      "main": [
+        [
+          {
+            "node": "Ejecutar comando",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "id": "flujoBasico0001"
+}

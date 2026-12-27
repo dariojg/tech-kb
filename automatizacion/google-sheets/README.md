@@ -16,6 +16,8 @@ Leer y escribir hojas de cálculo de Google desde un flujo de n8n. Es la forma m
 Una hoja es una base de datos que cualquiera sabe editar. Para un sistema con persona en el medio es ideal: el flujo agrega filas y la persona corrige, aprueba o comenta en la misma hoja.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/registro-de-pedidos/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/registro-de-pedidos/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

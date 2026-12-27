@@ -1,5 +1,23 @@
 # Conceptos de MCP
 
+## 0. El escenario
+Quisiste que tu agente consulte el inventario de tu negocio. Para Claude Code escribiste una integración; para opencode, otra; para n8n, una tercera. Tres veces el mismo trabajo, con tres formatos. MCP (*Model Context Protocol*) propone un **formato común**: escribís la integración una vez, como un *servidor MCP*, y cualquier programa que hable MCP (un *cliente*) la puede usar. Es la idea del enchufe estándar: un tomacorriente, muchos aparatos.
+
+## 0.1 Cómo funciona por dentro
+MCP es una conversación de mensajes JSON entre un cliente y un servidor (el formato se llama JSON-RPC):
+```text
+cliente ──► {"method":"initialize", ...}          "hola, esto sé hacer"
+        ◄── {"result": {capacidades del servidor}}
+cliente ──► {"method":"tools/list"}               "¿qué herramientas tenés?"
+        ◄── {"result": [{"name":"stock", "description":..., "inputSchema":...}]}
+cliente ──► {"method":"tools/call","params":{"name":"stock","arguments":{"sku":"silla"}}}
+        ◄── {"result": {"content":[{"type":"text","text":"12"}]}}
+```
+El modelo nunca habla MCP directamente: el programa anfitrión (el agente) le muestra al modelo la lista de herramientas, el modelo decide usar una, y el **anfitrión** hace la llamada y le devuelve el resultado. La descripción y el esquema de cada herramienta son lo que el modelo lee para decidir si la usa y cómo.
+
+## 0.2 Un recorrido típico
+El ejemplo `ejemplos/dialogo-jsonrpc/` reproduce esa conversación a mano, mensaje por mensaje, contra un servidor real: `initialize`, `notifications/initialized`, `tools/list` y `tools/call`, que devuelve `12`. Verla "desnuda" una vez ayuda a entender qué hacen después las bibliotecas (`../fastmcp/`, `../mcp-typescript-sdk/`) por vos.
+
 ## 1. Tres participantes
 - **Host:** la aplicación de IA (Claude Code, un flujo de n8n). Coordina uno o más clientes.
 - **Cliente:** componente del host que mantiene **una** conexión con **un** servidor.

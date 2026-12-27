@@ -1,5 +1,24 @@
 # Conceptos de Obsidian
 
+## 0. El escenario
+Venís juntando conocimiento de tu práctica: notas de clientes, decisiones de diseño, referencias, ideas. Está en archivos sueltos, mails y la memoria. Cuando necesitás algo, no lo encontrás, y no ves qué se relaciona con qué. Un agente al que quieras dar ese conocimiento tampoco puede usarlo. Obsidian resuelve las dos cosas con una idea simple: **notas en archivos de texto, conectadas entre sí con enlaces**.
+
+## 0.1 Cómo funciona por dentro
+```text
+mi-boveda/                      ← una carpeta común del sistema de archivos
+├── Inicio.md                   ← cada nota es un archivo Markdown
+├── clientes/Panadería Luna.md
+└── proyectos/Identidad Luna.md
+        contiene:  "Cliente: [[clientes/Panadería Luna]]"   ← el enlace es solo texto
+```
+No hay base de datos oculta: **la red de notas es el texto de los archivos**. Obsidian lee los `[[enlaces]]` de todas las notas, calcula quién apunta a quién (los *retroenlaces*) y lo muestra en pantalla y como un gráfico. Un script o un agente puede hacer exactamente lo mismo leyendo los archivos, que es lo que muestra el ejemplo. Para guardar datos tipo ficha (estado, cliente, fecha) se usan **propiedades**: un bloque YAML al inicio de la nota.
+
+## 0.2 Un recorrido típico
+1. Abrís la bóveda de ejemplo como bóveda en Obsidian y navegás por los enlaces.
+2. Mirás los retroenlaces de "Criterios de diseño": ves qué proyectos lo citan.
+3. Corrés el analizador: calcula los mismos retroenlaces y detecta un enlace roto.
+4. Le pedís a un agente que responda "¿qué proyectos están en curso?" leyendo solo los archivos.
+
 ## 1. Una bóveda es una carpeta
 Según la documentación, Obsidian guarda las notas como **archivos de texto Markdown** en una *bóveda*, que es una carpeta de tu sistema de archivos con sus subcarpetas. Como son archivos comunes:
 - se editan con cualquier otro editor (por ejemplo `nvim`);

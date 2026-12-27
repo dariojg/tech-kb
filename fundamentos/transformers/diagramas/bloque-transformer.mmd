@@ -1,0 +1,14 @@
+flowchart TD
+  IN(["Entrada del bloque"]) --> A["<b>1. Autoatención</b><br/>los tokens intercambian información"]
+  A --> S1["Sumar y normalizar"]
+  IN -. "conexión residual" .-> S1
+  S1 --> M["<b>2. Red de avance (MLP)</b><br/>cada token se procesa por separado"]
+  M --> S2["Sumar y normalizar"]
+  S1 -. "conexión residual" .-> S2
+  S2 --> OUT(["Salida del bloque<br/>entra al bloque siguiente"])
+  classDef c fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef k fill:#fff4d6,stroke:#c58b00,color:#12202e
+  classDef e fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  class A,M k
+  class S1,S2 c
+  class IN,OUT e

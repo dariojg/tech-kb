@@ -1,0 +1,18 @@
+flowchart LR
+  subgraph R ["Red recurrente: en fila, un paso espera al anterior"]
+    direction LR
+    r1["el"] --> r2["gato"] --> r3["come"] --> r4["pescado"]
+  end
+  subgraph T ["Transformer: todos a la vez, cada uno mira a cualquiera"]
+    direction LR
+    t1["el"] <--> t2["gato"]
+    t2 <--> t3["come"]
+    t3 <--> t4["pescado"]
+    t1 <-.-> t3
+    t1 <-.-> t4
+    t2 <-.-> t4
+  end
+  classDef n fill:#e8f0fb,stroke:#12355b,color:#12202e
+  class r1,r2,r3,r4,t1,t2,t3,t4 n
+  style R fill:#fdf1f0,stroke:#c9a09c
+  style T fill:#e6f4ea,stroke:#2e7d4f

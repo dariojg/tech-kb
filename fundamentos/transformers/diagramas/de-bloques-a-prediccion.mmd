@@ -1,0 +1,6 @@
+flowchart LR
+  A["Tokens"] --> B["Embeddings<br/>+ posición"] --> C["Bloque transformer<br/>× N veces"] --> D["Vector final<br/>del último token"] --> E["Capa de salida<br/>un puntaje por token<br/>del vocabulario"] --> F["Softmax<br/>probabilidades"] --> G["Muestreo<br/>se elige un token"]
+  classDef c fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef k fill:#fff4d6,stroke:#c58b00,color:#12202e
+  class A,B,D,E,F,G c
+  class C k

@@ -15,6 +15,8 @@ Servicio de Cloudflare que publica un servicio de tu máquina en internet **sin 
 Tu n8n local no es alcanzable desde afuera. Si querés que Telegram, Slack o un formulario público lleguen a él, necesitás una dirección pública. El túnel la da sin tocar el router.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/exponer-n8n/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/exponer-n8n/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

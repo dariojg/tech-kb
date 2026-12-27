@@ -3,7 +3,7 @@
 Abre la caja: qué hace realmente un modelo de lenguaje cuando le escribís, paso a paso, y por qué eso explica tanto sus virtudes como sus fallas.
 
 - **Categoría:** Fundamentos
-- **Requisitos previos:** `../ia-generativa/`
+- **Requisitos previos:** `../ia-generativa/`, `../redes-neuronales/`
 
 ## Fuentes
 - Vaswani et al., *Attention Is All You Need*: https://arxiv.org/abs/1706.03762

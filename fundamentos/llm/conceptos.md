@@ -1,5 +1,7 @@
 # LLM · Conceptos
 
+> Antes de leer esto conviene conocer las redes neuronales (`../redes-neuronales/`): un LLM es una, y los "parámetros" y el "entrenamiento" son los que ahí se explican.
+
 ## 1. La idea central: predecir lo que viene
 
 Un LLM hace **una sola cosa**: dado un texto, calcular **qué fragmento de texto (token) es más probable que venga después**. Todo lo demás (responder preguntas, resumir, programar) sale de aplicar esa operación una y otra vez.
@@ -152,4 +154,4 @@ Lo que muestra: (1) el modelo devuelve **probabilidades**, no una respuesta; (2)
 5. **No sabe lo que no vio:** datos privados, recientes o muy específicos hay que aportarlos.
 
 ## Para seguir
-`../tokens/`: qué son exactamente esos "fragmentos de texto" con los que trabaja el modelo.
+`../transformers/`: la arquitectura por dentro, con la atención en detalle. Después `../tokens/`: qué son esos "fragmentos de texto" con los que trabaja el modelo.

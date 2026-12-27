@@ -1,5 +1,30 @@
 # Conceptos de FastMCP
 
+## 0. El escenario
+Tenés una función de Python que consulta el stock de un producto. Querés que cualquier agente (Claude Code, opencode, n8n) pueda usarla sin que cada uno necesite código propio. El protocolo para eso es MCP (ver `../mcp/`), pero implementarlo a mano exige manejar mensajes JSON-RPC, validar argumentos y describir la función en un formato exacto. FastMCP es la biblioteca de Python que **hace todo eso a partir de tu función**: le ponés un decorador y ya es una herramienta MCP.
+
+## 0.1 Cómo funciona por dentro
+```text
+@mcp.tool
+def stock(sku: str) -> int:
+    """Unidades disponibles de un producto."""
+        │
+        ▼ FastMCP lee: el nombre, la docstring, los tipos de los parámetros y del resultado
+        │
+        ▼ y fabrica la descripción que verá el modelo (nombre, descripción, esquema de argumentos)
+```
+- El **nombre** de la herramienta sale del nombre de la función.
+- La **descripción** sale de la docstring: es lo que el modelo lee para decidir cuándo usarla. Una docstring vaga produce un agente que la usa mal.
+- El **esquema de argumentos** sale de las anotaciones de tipo (`sku: str`). Esos tipos también validan lo que llega.
+- Cuando un cliente llama la herramienta, FastMCP valida los argumentos, ejecuta tu función y empaqueta el resultado en el formato del protocolo.
+
+## 0.2 Un recorrido típico
+1. Escribís la función con tipos y una buena docstring.
+2. La decorás y arrancás el servidor (`mcp.run()`).
+3. La probás en memoria con `Client(servidor)` y con el MCP Inspector (`../mcp-inspector/`).
+4. La servís por stdio para un agente local, o por HTTP para n8n.
+5. Conectás el agente y le pedís algo que requiera la herramienta.
+
 ## 1. De función a herramienta
 ```python
 from fastmcp import FastMCP

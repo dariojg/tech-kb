@@ -1,0 +1,10 @@
+flowchart LR
+  A["Foto"] --> B["Codificador<br/>de imagen"] --> C["Secuencia de<br/>vectores<br/>(«tokens de imagen»)"]
+  Q["Tu pregunta<br/>en texto"] --> M
+  C --> M["Modelo de lenguaje<br/>(ve todo junto)"] --> R(["Respuesta<br/>en texto"])
+  classDef a fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef k fill:#fff4d6,stroke:#c58b00,color:#12202e
+  classDef e fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  class A,B,C,Q a
+  class M k
+  class R e

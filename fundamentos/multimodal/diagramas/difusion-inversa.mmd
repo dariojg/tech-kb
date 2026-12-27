@@ -1,0 +1,11 @@
+flowchart LR
+  A(["Ruido puro"]) --> B["Quitar<br/>un poco"] --> C["Quitar<br/>otro poco"] --> D["…<br/>decenas<br/>de pasos"] --> E(["Imagen nítida"])
+  P["Texto del pedido<br/>orienta cada paso"] -.-> B
+  P -.-> C
+  P -.-> D
+  classDef a fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef k fill:#fff4d6,stroke:#c58b00,color:#12202e
+  classDef e fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  class B,C,D a
+  class P k
+  class A,E e

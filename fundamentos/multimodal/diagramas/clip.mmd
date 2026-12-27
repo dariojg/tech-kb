@@ -1,0 +1,18 @@
+flowchart LR
+  F["Foto de un perro"] --> CI["Codificador<br/>de imagen"] --> VF(("Vector<br/>de la foto"))
+  T1["«un perro corriendo»"] --> CT1["Codificador<br/>de texto"] --> V1(("Vector<br/>del texto"))
+  T2["«una taza de café»"] --> CT2["Codificador<br/>de texto"] --> V2(("Vector<br/>del texto"))
+  VF --> S1(["Foto y «un perro corriendo»:<br/>vectores cercanos,<br/><b>similitud alta</b>"])
+  V1 --> S1
+  VF -.-> S2(["Foto y «una taza de café»:<br/>vectores lejanos,<br/><b>similitud baja</b>"])
+  V2 -.-> S2
+  classDef a fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef k fill:#fff4d6,stroke:#c58b00,color:#12202e
+  classDef v fill:#eef1f4,stroke:#44546a,color:#12202e
+  classDef ok fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  classDef no fill:#fdf1f0,stroke:#b4443b,color:#12202e
+  class F,T1,T2 a
+  class CI,CT1,CT2 k
+  class VF,V1,V2 v
+  class S1 ok
+  class S2 no

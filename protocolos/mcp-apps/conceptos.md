@@ -1,5 +1,25 @@
 # Conceptos de MCP Apps
 
+## 0. El escenario
+Tu herramienta MCP devuelve la hora, una tabla de pedidos o un gráfico. Hoy el agente lo recibe como texto y se lo cuenta a la persona. Pero a veces conviene que la persona **vea y toque algo**: un reloj, un selector de fechas, un formulario. MCP Apps es la extensión que permite que una herramienta devuelva, además de datos, una **pequeña interfaz** que el programa anfitrión muestra dentro de la conversación.
+
+## 0.1 Cómo funciona por dentro
+```text
+① El servidor declara en la herramienta: _meta.ui.resourceUri = "ui://reloj/vista"
+② Cuando el agente llama la herramienta, el anfitrión ve esa referencia
+③ El anfitrión pide el recurso "ui://reloj/vista" al servidor
+④ El servidor responde con HTML (tipo text/html;profile=mcp-app)
+⑤ El anfitrión lo muestra en un marco aislado dentro del chat
+⑥ El HTML puede, a su vez, pedirle al servidor que llame herramientas
+```
+Dos ideas clave: la interfaz es un **recurso** del servidor (un HTML que él entrega), y se muestra **aislada** (un marco con permisos limitados), de modo que un servidor no pueda tocar el resto del programa. Por eso la comunicación entre la interfaz y el servidor pasa por el anfitrión.
+
+## 0.2 Un recorrido típico
+1. Declarás la herramienta con su referencia `ui://`.
+2. Registrás el recurso `ui://` que devuelve el HTML.
+3. Probás el lado servidor sin interfaz (`probar.ts`): que la herramienta devuelva lo esperado y que el recurso tenga el tipo correcto.
+4. Abrís el servidor en un anfitrión que soporte MCP Apps para ver la interfaz.
+
 ## 1. Las tres piezas
 ```text
 herramienta ──(_meta.ui.resourceUri)──► recurso ui://...  ──► HTML

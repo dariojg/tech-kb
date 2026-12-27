@@ -16,6 +16,8 @@ Cuando un agente no usa tu herramienta, no sabés si falla el servidor, el esque
 Tiene tres modos: web (por defecto), línea de comandos (`--cli`) y terminal interactiva (`--tui`).
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/inspeccionar-inventario/README.md`
-3. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/inspeccionar-inventario/README.md`
+4. `practica.md`, `referencia.md`, `problemas.md`

@@ -30,12 +30,7 @@ Fijate en un detalle que cambia cómo se entiende todo lo demás: **el modelo no
 
 Una probabilidad para el próximo token sirve para completar una palabra, pero una respuesta tiene muchas. Para producirla, el modelo repite el mismo procedimiento una y otra vez. Cada vez que elige un token, lo agrega al final del texto y vuelve a calcular las probabilidades, esta vez con el texto un poco más largo.
 
-```text
-Texto actual                              Token que se elige
-"La capital de Francia es"            →   " París"
-"La capital de Francia es París"      →   "."
-"La capital de Francia es París."     →   (fin de la respuesta)
-```
+![El modelo elige un fragmento, lo agrega al texto y repite el cálculo con el texto más largo](diagramas/autorregresion.png)
 
 Este mecanismo de usar lo que se acaba de generar como parte de la entrada del paso siguiente se llama **autorregresión**. Es la razón por la que la respuesta aparece de a poco en pantalla: no es un efecto visual para darle suspenso, es el modo en que realmente se calcula. Cada token se produce después de que existió el anterior.
 
@@ -48,33 +43,19 @@ De ahí salen dos consecuencias que conviene tener presentes:
 
 Ahora que está claro qué se calcula, veamos cómo. Entre el texto que escribís y la probabilidad de cada token hay una serie de pasos. Los nombres pueden sonar técnicos, pero cada uno tiene una función concreta.
 
-```text
- tu texto
-    │
-    ▼
- 1. Tokenizar         "hola mundo" se corta en [hola] [ mundo]
-    │
-    ▼
- 2. Convertir en IDs  cada token tiene un número en el vocabulario: [4521, 8873]
-    │
-    ▼
- 3. Embeddings        cada número se transforma en una lista larga de números
-    │                 (un vector) que representa su significado
-    ▼
- 4. Capas del transformer
-    │                 se repiten decenas de veces; en cada una, los tokens
-    │                 "se miran entre sí" (atención) y se procesa lo que juntaron
-    ▼
- 5. Puntajes          sale un puntaje por cada token posible del vocabulario
-    │
-    ▼
- 6. Probabilidades    los puntajes se convierten en porcentajes que suman 100
-    │
-    ▼
- 7. Elegir un token   se agrega al texto y se vuelve al paso 1
-```
+![Los siete pasos que sigue un pedido dentro de un LLM, desde el texto hasta la elección del siguiente fragmento](diagramas/recorrido-de-un-pedido.png)
 
-Los dos primeros pasos traducen el texto a números, porque una red neuronal solo trabaja con números. En el tercero, cada token pasa a ser un *embedding*: una lista de miles de números que funciona como una coordenada en un espacio donde las palabras de significado parecido quedan cerca (el tema *Embeddings* lo desarrolla). El cuarto paso es el corazón del modelo y es el que veremos enseguida. Los últimos pasos hacen el camino inverso: de las representaciones internas a una probabilidad por token, y de ahí a una elección.
+Cada paso cumple una función concreta:
+
+1. **Tokenizar.** El texto se corta en fragmentos (tokens).
+2. **Pasar a números.** Cada fragmento tiene un número de identificación en el vocabulario del modelo, porque una red neuronal solo trabaja con números.
+3. **Embeddings.** Cada número se transforma en una lista larga de valores (un *vector*) que funciona como una coordenada en un espacio donde las palabras de significado parecido quedan cerca. El tema *Embeddings* lo desarrolla.
+4. **Capas del transformer.** Es el núcleo del modelo. En decenas de capas, los fragmentos se relacionan entre sí (esto es la atención) y se procesa lo que juntaron.
+5. **Puntajes.** Sale un puntaje por cada fragmento posible del vocabulario.
+6. **Probabilidades.** Los puntajes se convierten en porcentajes que suman 100.
+7. **Elegir un fragmento.** Un paso de muestreo elige uno. Ese fragmento se agrega al texto y todo el recorrido se repite desde el paso 1.
+
+El cuarto paso es el corazón del modelo, y es el que se explica a continuación.
 
 ## 4. La atención: cómo se relacionan las palabras entre sí
 

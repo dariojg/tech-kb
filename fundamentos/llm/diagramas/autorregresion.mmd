@@ -1,0 +1,15 @@
+flowchart LR
+  T1["<b>Texto</b><br/>La capital de Francia es"] --> M1(["Modelo"])
+  M1 -->|"elige"| E1["« París»"]
+  E1 -->|"se agrega"| T2["<b>Texto</b><br/>La capital de Francia es París"]
+  T2 --> M2(["Modelo"])
+  M2 -->|"elige"| E2["«.»"]
+  E2 -->|"se agrega"| T3["<b>Texto</b><br/>La capital de Francia es París."]
+  T3 --> M3(["Modelo"])
+  M3 -->|"elige"| E3["«fin de la respuesta»"]
+  classDef texto fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef modelo fill:#fff4d6,stroke:#c58b00,color:#12202e
+  classDef eleccion fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  class T1,T2,T3 texto
+  class M1,M2,M3 modelo
+  class E1,E2,E3 eleccion

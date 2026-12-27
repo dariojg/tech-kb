@@ -1,0 +1,14 @@
+{
+  "name": "tech-kb-herramientas",
+  "private": true,
+  "description": "Herramientas para generar los diagramas del repositorio",
+  "scripts": {
+    "diagramas": "./render-diagramas.sh"
+  },
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "^11"
+  },
+  "allowScripts": {
+    "puppeteer@25.19.0": true
+  }
+}

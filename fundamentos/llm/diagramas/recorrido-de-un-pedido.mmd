@@ -1,0 +1,15 @@
+flowchart LR
+  A(["Tu texto"]) --> B["<b>1</b><br/>Tokenizar"]
+  B --> C["<b>2</b><br/>Pasar a<br/>números"]
+  C --> D["<b>3</b><br/>Embeddings"]
+  D --> E["<b>4</b><br/>Capas del<br/>transformer"]
+  E --> F["<b>5</b><br/>Puntajes"]
+  F --> G["<b>6</b><br/>Probabilidades"]
+  G --> H["<b>7</b><br/>Elegir un<br/>fragmento"]
+  H -. "se agrega al texto y se repite desde el paso 1" .-> B
+  classDef paso fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef nucleo fill:#fff4d6,stroke:#c58b00,color:#12202e
+  classDef borde fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  class B,C,D,F,G,H paso
+  class E nucleo
+  class A borde

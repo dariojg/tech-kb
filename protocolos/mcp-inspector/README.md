@@ -1,24 +1,21 @@
 # MCP Inspector
 
-Herramienta para probar y depurar servidores MCP.
+Herramienta oficial para probar y depurar servidores MCP sin necesitar un agente de por medio.
 
-- **Categoría:** Protocolos (MCP, A2A)
-- **Licencia:** _pendiente_
+- **Categoría:** Protocolos
+- **Paquete:** `@modelcontextprotocol/inspector` (versión usada: 2.21.0)
 
 ## Fuentes oficiales
+- Documentación del Inspector: https://modelcontextprotocol.io/docs/tools/inspector
 - Repositorio: https://github.com/modelcontextprotocol/inspector
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Ayuda integrada: `npx @modelcontextprotocol/inspector --help`
 
 ## Qué es y para qué sirve
-_Pendiente._
+Cuando un agente no usa tu herramienta, no sabés si falla el servidor, el esquema o el modelo. El Inspector es un cliente MCP neutro: te deja listar herramientas, llamarlas con argumentos que vos elegís y ver la respuesta cruda. Si anda acá, el problema no está en el servidor.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
+Tiene tres modos: web (por defecto), línea de comandos (`--cli`) y terminal interactiva (`--tui`).
 
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/inspeccionar-inventario/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

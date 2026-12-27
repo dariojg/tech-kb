@@ -1,0 +1,9 @@
+flowchart LR
+  Q(["Pregunta"]) --> R["<b>1. Recuperar</b><br/>buscar en tus documentos<br/>los fragmentos más relevantes"]
+  R --> A["<b>2. Aumentar</b><br/>armar el prompt:<br/>instrucciones + fragmentos + pregunta"]
+  A --> G["<b>3. Generar</b><br/>el modelo responde con lo<br/>que tiene delante"]
+  G --> S(["Respuesta<br/>con citas"])
+  classDef p fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  classDef s fill:#e8f0fb,stroke:#12355b,color:#12202e
+  class Q,S p
+  class R,A,G s

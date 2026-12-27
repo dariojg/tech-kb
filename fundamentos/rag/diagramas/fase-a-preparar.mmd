@@ -1,0 +1,8 @@
+flowchart LR
+  D(["Documentos"]) --> L["Limpiar"] --> F["Fragmentar<br/>(chunks)"] --> E["Embeber<br/>(vectores)"] --> I[("Índice<br/>base de vectores")]
+  classDef c fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef k fill:#fff4d6,stroke:#c58b00,color:#12202e
+  classDef e fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  class L,F,E c
+  class I k
+  class D e

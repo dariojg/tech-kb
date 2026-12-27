@@ -1,0 +1,9 @@
+flowchart LR
+  P(["Pregunta"]) --> PE["Embeber"] --> B["Buscar los k<br/>vectores más<br/>cercanos"] --> T["Traer esos<br/>fragmentos"] --> PR["Armar<br/>el prompt"] --> M["Modelo"] --> RS(["Respuesta y<br/>fragmentos citados"])
+  I[("Índice")] -.-> B
+  classDef c fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef k fill:#fff4d6,stroke:#c58b00,color:#12202e
+  classDef e fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  class PE,B,T,PR c
+  class I,M k
+  class P,RS e

@@ -1,0 +1,21 @@
+flowchart LR
+  subgraph T1 ["Turno 1"]
+    direction TB
+    a1["Instrucciones"] --- a2["Pregunta 1"]
+  end
+  subgraph T2 ["Turno 2"]
+    direction TB
+    b1["Instrucciones"] --- b2["Pregunta 1"] --- b3["Respuesta A"] --- b4["Pregunta 2"]
+  end
+  subgraph T3 ["Turno 3"]
+    direction TB
+    c1["Instrucciones"] --- c2["Pregunta 1"] --- c3["Respuesta A"] --- c4["Pregunta 2"] --- c5["Respuesta B"] --- c6["Pregunta 3"]
+  end
+  T1 -->|"el modelo responde A"| T2 -->|"el modelo responde B"| T3
+  classDef viejo fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef nuevo fill:#fff4d6,stroke:#c58b00,color:#12202e
+  class a1,b1,b2,b3,c1,c2,c3,c4,c5 viejo
+  class a2,b4,c6 nuevo
+  style T1 fill:#f7f9fc,stroke:#c9d0d8
+  style T2 fill:#f7f9fc,stroke:#c9d0d8
+  style T3 fill:#f7f9fc,stroke:#c9d0d8

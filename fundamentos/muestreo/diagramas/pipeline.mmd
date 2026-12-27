@@ -1,0 +1,6 @@
+flowchart LR
+  A["<b>Puntajes</b><br/>(logits)<br/>uno por token"] --> B["<b>Softmax</b><br/>con temperatura"] --> C["<b>Probabilidades</b><br/>suman 100 %"] --> D["<b>Filtros</b><br/>top-k, top-p"] --> E["<b>Elegir</b><br/>(acá entra el azar)"]
+  classDef c fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef k fill:#fff4d6,stroke:#c58b00,color:#12202e
+  class A,C c
+  class B,D,E k

@@ -1,91 +1,133 @@
-# Conceptos de MCP
+# Conceptos de MCP (Model Context Protocol)
 
-## 0. El escenario
-Quisiste que tu agente consulte el inventario de tu negocio. Para Claude Code escribiste una integración; para opencode, otra; para n8n, una tercera. Tres veces el mismo trabajo, con tres formatos. MCP (*Model Context Protocol*) propone un **formato común**: escribís la integración una vez, como un *servidor MCP*, y cualquier programa que hable MCP (un *cliente*) la puede usar. Es la idea del enchufe estándar: un tomacorriente, muchos aparatos.
+## 1. El problema que resuelve
+Quisiste que tu agente consulte el inventario de tu negocio. Para Claude Code escribiste una integración; para opencode, otra; para n8n, una tercera. Tres veces el mismo trabajo, en tres formatos, y cada vez que cambia el inventario hay que tocar las tres.
 
-## 0.1 Cómo funciona por dentro
-MCP es una conversación de mensajes JSON entre un cliente y un servidor (el formato se llama JSON-RPC):
-```text
-cliente ──► {"method":"initialize", ...}          "hola, esto sé hacer"
-        ◄── {"result": {capacidades del servidor}}
-cliente ──► {"method":"tools/list"}               "¿qué herramientas tenés?"
-        ◄── {"result": [{"name":"stock", "description":..., "inputSchema":...}]}
-cliente ──► {"method":"tools/call","params":{"name":"stock","arguments":{"sku":"silla"}}}
-        ◄── {"result": {"content":[{"type":"text","text":"12"}]}}
-```
-El modelo nunca habla MCP directamente: el programa anfitrión (el agente) le muestra al modelo la lista de herramientas, el modelo decide usar una, y el **anfitrión** hace la llamada y le devuelve el resultado. La descripción y el esquema de cada herramienta son lo que el modelo lee para decidir si la usa y cómo.
+El problema es general: hay **N programas con IA** (Claude Code, opencode, n8n, un chat) y **M cosas a las que querés que accedan** (inventario, archivos, calendario, una API). Sin un acuerdo, hacen falta N × M integraciones. Con un acuerdo común, hacen falta N + M: cada programa aprende a hablar el formato una vez, y cada capacidad se publica una vez.
 
-## 0.2 Un recorrido típico
-El ejemplo `ejemplos/dialogo-jsonrpc/` reproduce esa conversación a mano, mensaje por mensaje, contra un servidor real: `initialize`, `notifications/initialized`, `tools/list` y `tools/call`, que devuelve `12`. Verla "desnuda" una vez ayuda a entender qué hacen después las bibliotecas (`../fastmcp/`, `../mcp-typescript-sdk/`) por vos.
+MCP es ese acuerdo. La analogía útil es un **enchufe estándar**: los aparatos (programas con IA) traen la ficha, los tomacorrientes (servidores MCP) siguen la norma, y cualquier aparato funciona en cualquier tomacorriente.
 
-## 1. Tres participantes
-- **Host:** la aplicación de IA (Claude Code, un flujo de n8n). Coordina uno o más clientes.
-- **Cliente:** componente del host que mantiene **una** conexión con **un** servidor.
-- **Servidor:** programa que ofrece contexto o capacidades. Puede correr en tu máquina o remoto.
+## 2. Los tres participantes
 
 ```text
-Host (Claude Code)
+Host (Claude Code, n8n, un chat)
  ├─ cliente 1 ──► servidor "inventario"
  └─ cliente 2 ──► servidor "archivos"
 ```
 
-## 2. Dos capas
-- **Datos:** mensajes JSON-RPC 2.0: qué se puede pedir y qué se responde.
-- **Transporte:** cómo viajan esos mensajes. Los dos estándar son **stdio** y **HTTP en streaming**.
+- **Host:** la aplicación de IA que usás. Contiene el modelo (o lo llama) y decide qué se le muestra.
+- **Cliente:** una pieza interna del host que mantiene **una** conexión con **un** servidor. Si conectás tres servidores, el host crea tres clientes.
+- **Servidor:** un programa que ofrece capacidades. Puede correr en tu máquina o en otra.
 
-JSON-RPC es simple: un pedido lleva `id`, `method` y `params`; la respuesta repite el `id` y trae `result` o `error`. Una notificación no lleva `id` ni espera respuesta.
+Confusión frecuente: "el cliente MCP" no es el modelo. **El modelo nunca habla MCP.** El modelo lee texto y produce texto (entre ellos, pedidos de usar herramientas). Quien habla MCP es el programa que lo rodea. Es lo mismo que en cualquier uso de herramientas (ver `../../fundamentos/tool-use/`): el modelo *pide*, el programa *ejecuta*.
 
-## 3. Lo que un servidor puede ofrecer: tres primitivas
+## 3. Cómo se habla: mensajes JSON-RPC
+Debajo de MCP hay dos capas.
 
-| Primitiva | Quién decide usarla | Para qué |
-|---|---|---|
-| **Herramientas** (tools) | El modelo | Acciones: consultar stock, enviar un mensaje. |
-| **Recursos** (resources) | La aplicación | Datos con una URI: un archivo, una ficha. |
-| **Prompts** | La persona | Plantillas de pedido reutilizables. |
+**Capa de datos: JSON-RPC 2.0.** Un formato mínimo de mensajes:
+- Un **pedido** lleva `id`, `method` y `params`. Ejemplo: "ejecutá la herramienta `stock` con estos argumentos".
+- La **respuesta** repite el mismo `id` (así sabés a qué pedido contesta) y trae `result` o `error`.
+- Una **notificación** no lleva `id` y no espera respuesta ("ya terminé de inicializar").
 
-Esa distinción importa: una herramienta la invoca el modelo por su cuenta; un prompt lo elige el usuario.
+**Capa de transporte:** cómo viajan esos mensajes (ver sección 8).
+
+## 4. Qué puede ofrecer un servidor: tres primitivas
+
+| Primitiva | Quién decide usarla | Para qué | Ejemplo |
+|---|---|---|---|
+| **Herramientas** (tools) | El **modelo**, por su cuenta | Hacer cosas: acciones o consultas | `stock(sku)`, `enviar_mensaje(...)` |
+| **Recursos** (resources) | La **aplicación** | Datos con una dirección (URI) que se agregan al contexto | `inventario://silla`, un archivo |
+| **Prompts** | La **persona** | Plantillas de pedido que se eligen a mano | "resumir ficha de cliente" |
+
+La diferencia importa porque cambia **quién tiene el control**: una herramienta se ejecuta cuando el modelo decide, así que es la que requiere más cuidado; un prompt solo se usa cuando la persona lo elige.
 
 ### Una herramienta por dentro
-Cada herramienta tiene `name`, una `description` y un `inputSchema` (JSON Schema). **El modelo decide si usarla leyendo esa descripción y ese esquema**, así que son la parte más importante de tu diseño. El resultado es una lista `content` (texto, imagen, audio, enlaces) y opcionalmente `structuredContent`.
+Cada herramienta tiene tres datos:
+- `name`: cómo se la llama.
+- `description`: para qué sirve y cuándo usarla.
+- `inputSchema`: qué argumentos acepta, en JSON Schema (tipos, obligatorios, mínimos).
 
-Hay dos clases de error: los de protocolo (herramienta inexistente, argumentos inválidos), y los de ejecución, que se devuelven como resultado normal con `"isError": true` para que el modelo pueda corregirse.
+**El modelo decide si usar una herramienta leyendo su descripción y su esquema.** No ve el código. Por eso son la parte más importante de tu diseño: una descripción vaga ("hace cosas con productos") hace que el agente la use mal o no la use; una clara ("devuelve las unidades disponibles de un producto dado su código; no modifica nada") hace que la use bien. Pensá la descripción como el texto que le escribirías a un colega nuevo.
 
-## 4. Ciclo de una conversación (versión 2025-11-25)
+El resultado de una herramienta es una lista `content` (texto, imagen, audio, enlaces) y opcionalmente `structuredContent`, con el dato tipado.
+
+### Dos clases de error
+- **De protocolo:** herramienta inexistente, mensaje mal armado. Son errores JSON-RPC.
+- **De ejecución:** la herramienta corrió y falló (argumento fuera de rango, producto inexistente). Se devuelve como un resultado normal con `"isError": true`.
+
+La razón de la segunda forma es de diseño: el modelo **ve el error y puede corregirse** (reintentar con otro argumento). Un error de protocolo suele cortar el intento. Por eso un buen servidor devuelve mensajes de error claros ("la cantidad debe ser mayor a 0") y no trazas ilegibles.
+
+## 5. Una conversación completa, paso a paso
+Esto es lo que ocurre cuando le pedís al agente "¿cuántas sillas hay?", y es lo que reproduce `ejemplos/dialogo-jsonrpc/` con `curl`.
+
 ```text
-cliente ─ initialize ───────────────►  servidor
-cliente ◄─ capacidades, serverInfo ──
-cliente ─ notifications/initialized ─►
-cliente ─ tools/list ───────────────►
-cliente ◄─ [stock, reponer] ─────────
-cliente ─ tools/call stock {SILLA} ─►
-cliente ◄─ "12" ─────────────────────
+① cliente ─ initialize {versión, capacidades} ───────────►  servidor
+   cliente ◄─ {versión acordada, capacidades, nombre} ─────
+② cliente ─ notifications/initialized ────────────────────►  (aviso, sin respuesta)
+③ cliente ─ tools/list ───────────────────────────────────►
+   cliente ◄─ [ stock, reponer ] con descripciones y esquemas
+④ (el host le muestra esa lista al modelo junto con tu pregunta)
+   (el modelo responde: "quiero usar stock con sku=SILLA")
+⑤ cliente ─ tools/call {name: stock, arguments: {sku: SILLA}} ►
+   cliente ◄─ {content: [{type: text, text: "12"}], isError: false}
+⑥ (el host le entrega "12" al modelo, que redacta: "Hay 12 sillas.")
 ```
-Lo corriste de verdad en `ejemplos/dialogo-jsonrpc/`.
 
-**Versiones.** La revisión más nueva que lista el sitio es `2026-07-28`; también figuran `2025-11-25`, `2025-06-18`, `2025-03-26` y `2024-11-05`. La `2026-07-28` quita el handshake `initialize` y las sesiones a nivel de protocolo. El servidor FastMCP 4.2.11 usado en los ejemplos respondió con `2025-11-25`. Antes de depender de `initialize`, mirá qué versión negocian tus dos extremos.
+1. **initialize:** cada lado declara qué versión del protocolo habla y qué capacidades ofrece. El servidor responde con las suyas y su nombre. Con HTTP, la respuesta trae una cabecera de sesión que el cliente debe repetir.
+2. **initialized:** aviso de que el cliente está listo. Antes de esto no se puede operar.
+3. **tools/list:** el cliente descubre qué existe. **Las herramientas no están "grabadas" en el cliente**: se descubren en cada conexión, por eso podés agregar una herramienta al servidor sin tocar el agente.
+4. y 6. ocurren **dentro del host**, no en MCP: el modelo decide, el host actúa.
+5. **tools/call:** la ejecución real, con los argumentos que eligió el modelo.
 
-## 5. Transportes
+En la prueba con el servidor de inventario, el último mensaje fue:
+```json
+{"jsonrpc":"2.0","id":3,"result":{"content":[{"text":"12","type":"text"}],"isError":false,"structuredContent":{"result":12}}}
+```
 
-**stdio.** El cliente lanza el servidor como subproceso y se hablan por entrada y salida estándar, un JSON por línea. Regla de oro: **el servidor no puede escribir nada que no sea un mensaje MCP en stdout**. Un `print()` de depuración rompe la conexión. Para logs, usar stderr.
+### Cosas que se ven al romper el orden
+- Llamar `tools/list` **sin** hacer antes `initialize` hizo que ese servidor respondiera `Bad Request: Missing session ID`. Cada servidor decide cuán estricto es: el servidor de ejemplo del SDK de TypeScript, en cambio, aceptó un `tools/call` directo.
+- Llamar una herramienta con un argumento fuera del esquema devuelve un error de validación, no un resultado.
 
-**HTTP en streaming.** El servidor expone un único endpoint (por ejemplo `/mcp`). Cada mensaje es un POST; el cliente debe aceptar `application/json` y `text/event-stream`. Es el transporte para servidores remotos y el que necesitás para n8n, que no habla stdio.
+## 6. Versiones
+El sitio de MCP lista revisiones: `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25` y `2026-07-28`. La `2026-07-28` quita el handshake `initialize` y las sesiones a nivel de protocolo. El servidor FastMCP 4.2.11 usado en los ejemplos respondió con `2025-11-25`. Consecuencia: **no des por hecho que existe `initialize`**; mirá qué versión negocian tus dos extremos.
 
-**HTTP+SSE** (el transporte de 2024-11-05) está deprecado; no lo uses en proyectos nuevos.
-
-## 6. Qué puede pedir un servidor al cliente
-- **Elicitation:** pedirle un dato a la persona (un formulario). Nunca para contraseñas o claves.
+## 7. Lo que un servidor puede pedirle al cliente
+El flujo normal es cliente → servidor, pero hay pedidos en el otro sentido:
+- **Elicitation:** el servidor le pide un dato a la persona (un formulario) a través del host. Nunca debe usarse para contraseñas o claves.
 - **Sampling** y **roots**: la revisión `2026-07-28` los marca como deprecados.
 
-## 7. Seguridad
-Puntos que la documentación enfatiza:
-- Debe haber una persona que pueda negar la ejecución de herramientas.
-- Un servidor local con HTTP debe validar la cabecera `Origin` y conviene que escuche solo en `127.0.0.1`.
-- Para servidores remotos, la autorización usa OAuth 2.1. El servidor nunca debe aceptar tokens emitidos para otro servicio.
-- Las anotaciones de una herramienta no son confiables si el servidor no lo es.
-- Las `instructions` de un servidor son una sugerencia; los límites reales se imponen en el código.
+## 8. Transportes: cómo viajan los mensajes
 
-## 8. Cómo se conecta con lo demás de este repo
-- Construir un servidor: `../fastmcp/`.
+**stdio (entrada y salida estándar).** El host lanza tu servidor como un subproceso y se hablan por los canales estándar del proceso, un JSON por línea. Es lo más simple y lo que usa Claude Code para servidores locales. **Regla de oro:** el servidor no puede escribir nada que no sea un mensaje MCP en stdout. Un `print("depurando")` olvidado **rompe la conexión**, porque el cliente intenta leerlo como mensaje. Para logs se usa stderr.
+
+**HTTP en streaming.** El servidor expone un único endpoint (por ejemplo `/mcp`); cada mensaje es un POST, y el cliente debe aceptar `application/json` y `text/event-stream`. Es el transporte para servidores remotos y el que necesitás para **n8n, que no habla stdio**. Un servidor local por HTTP debería escuchar solo en `127.0.0.1`.
+
+**HTTP+SSE** (de 2024-11-05) está deprecado: no lo uses en proyectos nuevos.
+
+Cuál elegir: **stdio** si lo lanza un agente en tu misma máquina; **HTTP** si lo va a llamar n8n, otra máquina o varios clientes a la vez.
+
+## 9. Seguridad: el servidor es código que actúa por vos
+Un servidor MCP no es un documento: es un programa. Puntos que la documentación enfatiza:
+- **Una persona debe poder negar** la ejecución de una herramienta. Por eso los hosts piden aprobación.
+- Un servidor local por HTTP debe **validar la cabecera `Origin`**, para que una página web cualquiera no pueda hablarle.
+- Para servidores remotos, la autorización usa **OAuth 2.1**, y el servidor nunca debe aceptar tokens emitidos para otro servicio.
+- Las **anotaciones** de una herramienta ("solo lectura") son una pista, **no una garantía**, si el servidor no es confiable.
+- Las `instructions` de un servidor son una sugerencia al modelo; los límites reales se imponen en el código.
+
+Criterio práctico: instalar un servidor MCP ajeno es como instalar un programa. Preguntate quién lo escribió, qué puede hacer y si tiene acceso a datos que no querés exponer.
+
+## 10. Cuándo MCP y cuándo no
+- **Sí:** una capacidad que querés usar desde varios programas, o que un agente debe descubrir y combinar con otras.
+- **Quizá no:** una acción puntual que un script resuelve sin que ningún agente intervenga; ahí un script o un nodo de n8n alcanza.
+- **Alternativa para agentes de código:** una skill con un script (ver `../../agentes/skills-agents-md/`) es más simple si solo la usa un agente y no hace falta un proceso aparte.
+
+## 11. Cómo se conecta con el resto del repo
+- Construir un servidor: `../fastmcp/` (Python) y `../mcp-typescript-sdk/` (TypeScript).
 - Probarlo sin un agente: `../mcp-inspector/`.
-- Usarlo desde Claude Code: `agentes/claude-code/conceptos.md`.
-- Consumirlo o exponerlo desde n8n: `automatizacion/n8n/conceptos.md`, sección 8.
+- Agregarle interfaz: `../mcp-apps/`.
+- Usarlo desde Claude Code: `../../agentes/claude-code/conceptos.md`.
+- Consumirlo o exponerlo desde n8n: `../../automatizacion/n8n/conceptos.md`, sección 9.
+- Comparar con la comunicación entre agentes: `../a2a/`.
+
+## Siguiente paso
+Corré `ejemplos/dialogo-jsonrpc/` y mirá cada mensaje. Después, `practica.md`.

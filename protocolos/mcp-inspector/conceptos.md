@@ -1,5 +1,28 @@
 # Conceptos del MCP Inspector
 
+## 0. El escenario
+Escribiste un servidor MCP con una herramienta `stock`. Lo conectaste a un agente, le preguntaste "¿cuántas sillas hay?" y contestó cualquier cosa. ¿Es culpa del servidor, de la descripción de la herramienta, del modelo o de la conexión? Con el agente de por medio no se puede saber: el modelo decide si llama la herramienta, con qué argumentos, y cómo interpreta el resultado.
+
+El MCP Inspector es un **cliente MCP manual**: te deja hacer vos las mismas llamadas que haría el agente, con los argumentos que vos elijas, y ver la respuesta cruda. Si el servidor falla ahí, el problema es del servidor; si anda ahí y falla con el agente, el problema es cómo el agente lo usa (casi siempre, la descripción).
+
+## 0.1 Cómo funciona por dentro
+El Inspector hace el mismo baile que cualquier cliente MCP (ver `../mcp/`):
+```text
+Inspector ──initialize──────────────► servidor      (acuerdan versión y capacidades)
+Inspector ──notifications/initialized►
+Inspector ──tools/list──────────────► servidor      (¿qué herramientas hay?)
+Inspector ──tools/call {stock, sku}─► servidor      (usala con esto)
+Inspector ◄──resultado───────────────
+```
+Lo único distinto es que cada paso lo disparás vos desde una interfaz (o desde la línea de comandos) y ves el JSON completo de ida y de vuelta.
+
+## 0.2 Un recorrido típico
+1. Levantás el servidor del ejemplo y le apuntás el Inspector.
+2. **Listás las herramientas.** Ves exactamente lo que vería el modelo: nombre, descripción, esquema de argumentos. Si la descripción es vaga ("hace cosas con productos"), ya encontraste por qué el agente se confunde.
+3. **Llamás una herramienta con argumentos válidos** y ves el resultado crudo: contenido, dato estructurado y si hubo error.
+4. **La llamás mal a propósito** (una cantidad negativa, un campo faltante) y mirás cómo responde: un buen servidor devuelve un error claro, uno malo se cae o devuelve basura.
+5. Recién ahí lo conectás al agente.
+
 ## 1. Separar "servidor" de "agente"
 Un agente agrega una variable difícil de controlar: el modelo. El Inspector la elimina. Hace lo mismo que cualquier cliente (initialize, tools/list, tools/call) pero con argumentos escritos por vos.
 

@@ -1,24 +1,28 @@
 # API de Gemini
 
-API de modelos de Google, con nivel gratuito.
+Interfaz programática para los modelos de Google, con un **nivel gratuito**. Es el modelo de reemplazo natural para un sistema que no puede depender de una sola suscripción.
 
-- **Categoría:** Modelos e IA especializada
-- **Licencia:** _pendiente_
+- **Categoría:** Modelos (servicio)
+- **SDK de Python:** `google-genai`
 
 ## Fuentes oficiales
-- Documentación: https://ai.google.dev/gemini-api/docs
-- Changelog / releases: _pendiente_
+- Primeros pasos: https://aistudio.google.com/docs/get-started
+- Clave de API: https://aistudio.google.com/docs/api-key
+- Generación de texto: https://aistudio.google.com/docs/text-generation
+- Llamado a funciones: https://aistudio.google.com/docs/function-calling
+- Salida estructurada: https://aistudio.google.com/docs/structured-output
+- Embeddings: https://aistudio.google.com/docs/embeddings
+- Modelos: https://aistudio.google.com/docs/models
+- Límites: https://aistudio.google.com/docs/rate-limits
+- Precios y nivel gratuito: https://aistudio.google.com/docs/pricing
+- Compatibilidad con OpenAI: https://aistudio.google.com/docs/openai
 
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+(Las rutas antiguas `ai.google.dev/gemini-api/docs/...` redirigen a estas.)
 
 ## Qué es y para qué sirve
-_Pendiente._
+Hace lo mismo que `../claude-api/`: recibe una conversación y devuelve texto, con herramientas y salida estructurada. Dos razones para tenerla en tu repertorio: el nivel gratuito, y que se puede usar con el mismo código que otros proveedores mediante la **ruta compatible con OpenAI**.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
-
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/cliente-compatible-openai/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

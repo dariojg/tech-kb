@@ -1,5 +1,28 @@
 # Conceptos de opencode
 
+## 0. El escenario
+Pagás una suscripción de un modelo, pero un día querés probar otro modelo, uno gratuito, o uno local con Ollama, sin cambiar de herramienta ni rehacer tu configuración. O querés que tus reglas y tus agentes funcionen igual con cualquier proveedor. opencode es un **agente de código de terminal e independiente del proveedor**: el modelo es un parámetro, y lo demás (reglas, permisos, agentes, comandos, MCP) es tuyo y viaja con el proyecto.
+
+## 0.1 Cómo funciona por dentro
+```text
+ carpeta del proyecto
+ ├─ opencode.json          ─► proveedor y modelo, permisos, servidores MCP
+ ├─ AGENTS.md              ─► reglas que el agente lee siempre
+ └─ .opencode/
+     ├─ agents/revisor.md  ─► agentes propios (rol, herramientas permitidas)
+     └─ commands/revisar.md─► comandos propios (/revisar)
+                │
+                ▼  opencode lee todo al arrancar, arma el contexto y llama al modelo elegido
+```
+Es el mismo esquema de agente que en el resto del repo (ver `../../fundamentos/agente-y-harness/`): un **modelo** dentro de un **harness** (el armazón de reglas, permisos y herramientas). La diferencia es que acá el harness es explícito y está en archivos legibles que podés versionar.
+
+## 0.2 Un recorrido típico
+1. Instalás opencode y conectás un proveedor.
+2. Abrís el proyecto de ejemplo (`ejemplos/proyecto-con-agente/`): ya trae reglas, un agente revisor y un comando.
+3. Verificás cómo quedó configurado con `opencode debug config`.
+4. Ejecutás el comando `/revisar` y mirás cómo el agente respeta los permisos.
+5. Cambiás de modelo en `opencode.json` sin tocar nada más.
+
 ## 1. El modelo es un parámetro
 En Claude Code el modelo viene con el producto. En opencode es un valor de configuración con el formato `proveedor/modelo`:
 ```json

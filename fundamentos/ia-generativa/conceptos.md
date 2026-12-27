@@ -6,27 +6,7 @@ Objetivo de este documento: que al terminar puedas explicar con tus palabras qu�
 
 La expresión "inteligencia artificial" se usa para cosas muy distintas, y por eso conviene empezar con un mapa. Cada término de este esquema es un caso particular del que lo rodea:
 
-```text
-┌──────────────────────────────────────────────────────────────┐
-│ INTELIGENCIA ARTIFICIAL: sistemas que hacen tareas que       │
-│ requerirían inteligencia humana                              │
-│  ┌────────────────────────────────────────────────────────┐  │
-│  │ APRENDIZAJE AUTOMÁTICO: el sistema aprende reglas      │  │
-│  │ a partir de ejemplos, no se las escribe un humano      │  │
-│  │  ┌──────────────────────────────────────────────────┐  │  │
-│  │  │ APRENDIZAJE PROFUNDO: redes neuronales de muchas │  │  │
-│  │  │ capas                                            │  │  │
-│  │  │  ┌────────────────────────────────────────────┐  │  │  │
-│  │  │  │ IA GENERATIVA: modelos que producen        │  │  │  │
-│  │  │  │ contenido nuevo (texto, imagen, audio…)    │  │  │  │
-│  │  │  │   ┌──────────────────────────────────────┐ │  │  │  │
-│  │  │  │   │ LLM: generativa para texto           │ │  │  │  │
-│  │  │  │   └──────────────────────────────────────┘ │  │  │  │
-│  │  │  └────────────────────────────────────────────┘  │  │  │
-│  │  └──────────────────────────────────────────────────┘  │  │
-│  └────────────────────────────────────────────────────────┘  │
-└──────────────────────────────────────────────────────────────┘
-```
+![Cajas anidadas: la inteligencia artificial contiene al aprendizaje automático, que contiene al aprendizaje profundo, que contiene a la IA generativa, que contiene a los LLM](diagramas/mapa.png)
 
 "IA" es el círculo más grande y más vago. Un LLM (modelo de lenguaje grande, por *Large Language Model*) es el círculo más chico: un tipo de IA generativa, que a su vez es un tipo de aprendizaje profundo, que a su vez es un tipo de aprendizaje automático. Cuando hoy alguien dice "la IA" en una conversación cotidiana, casi siempre se refiere a ese círculo más chico.
 

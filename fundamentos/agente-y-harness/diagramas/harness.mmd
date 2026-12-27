@@ -1,0 +1,12 @@
+flowchart TB
+  O(["Tu objetivo"]) --> H
+  H["<b>HARNESS</b><br/>todo lo que rodea al modelo<br/><br/>1. Armar el contexto (qué ve el modelo)<br/>2. Ofrecer herramientas<br/>3. Ejecutar lo que el modelo pide<br/>4. Aplicar permisos y reglas<br/>5. Repetir el bucle<br/>6. Recordar (memoria fuera del modelo)"]
+  H <-->|"pide / responde"| M["<b>MODELO</b><br/>la red neuronal entrenada"]
+  H -->|"ejecuta"| W(["Mundo real<br/>archivos, correo, datos"])
+  W -->|"resultados"| H
+  classDef h fill:#e8f0fb,stroke:#12355b,color:#12202e,text-align:left
+  classDef m fill:#fff4d6,stroke:#c58b00,color:#12202e
+  classDef w fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  class H h
+  class M m
+  class O,W w

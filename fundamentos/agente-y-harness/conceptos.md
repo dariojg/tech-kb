@@ -1,58 +1,46 @@
-# Agente y harness · Conceptos
+# Agente y harness: conceptos
+
+"Agente" es una de las palabras más usadas y menos precisas del campo. Este documento fija qué significa, separa tres términos que se confunden (modelo, harness y agente), explica el bucle que hace funcionar a un agente y ayuda a decidir cuánta autonomía darle y cuándo no hace falta un agente en absoluto.
 
 ## 1. Tres palabras que se confunden
 
 | Término | Qué es | Analogía |
 |---|---|---|
-| **Modelo** | la red neuronal entrenada; recibe texto y devuelve texto | el cerebro de una persona |
-| **Harness** | el programa que rodea al modelo | la persona con su oficina, herramientas, reglas y cuaderno |
-| **Agente** | modelo + harness funcionando en bucle hacia un objetivo | la persona *trabajando* en una tarea |
+| **Modelo** | La red neuronal entrenada: recibe texto y devuelve texto | El cerebro de una persona |
+| **Harness** | El programa que rodea al modelo | La persona con su oficina, sus herramientas, sus reglas y su cuaderno |
+| **Agente** | El modelo y el harness funcionando en un bucle hacia un objetivo | La persona *trabajando* en una tarea |
 
-El modelo **por sí solo** no puede tocar nada, no recuerda, y responde una sola vez. Todo lo que hace de un chat un **agente** (leer archivos, ejecutar cosas, corregirse, seguir hasta terminar) lo aporta el harness.
+El modelo **por sí solo** no puede tocar nada, no recuerda y responde una única vez. Todo lo que hace de un chat un **agente** (leer archivos, ejecutar cosas, corregirse, seguir hasta terminar) lo aporta el harness.
 
-> *Harness* significa literalmente "arnés": lo que sujeta al caballo para que trabaje con un carro. El modelo aporta la fuerza; el harness, la dirección y las correas.
+*Harness* significa literalmente "arnés", lo que sujeta al caballo para que tire de un carro. El modelo aporta la fuerza y el harness aporta la dirección y las correas.
 
-## 2. Qué hace un harness (las seis funciones)
+## 2. Qué hace un harness
 
-```text
-                    ┌─────────────── HARNESS ───────────────┐
- tu objetivo ─────▶ │ 1. ARMAR EL CONTEXTO (qué ve el modelo)│
-                    │ 2. OFRECER HERRAMIENTAS                │
-                    │ 3. EJECUTAR lo que el modelo pide      │ ──▶ mundo real
-                    │ 4. APLICAR PERMISOS y reglas           │ ◀── resultados
-                    │ 5. REPETIR el bucle                    │
-                    │ 6. RECORDAR (memoria fuera del modelo) │
-                    └───────────────▲────────────────────────┘
-                                    │ pide / responde
-                                  MODELO
-```
+Un harness cumple seis funciones:
 
-1. **Armar el contexto.** El modelo no tiene memoria: el harness decide qué texto le muestra en cada vuelta (instrucciones, historial, archivos, resultados) y lo recorta o resume cuando se llena.
-2. **Ofrecer herramientas.** Describe al modelo qué puede pedir (*Uso de herramientas (tool use)*).
+![El harness recibe el objetivo, conversa con el modelo y ejecuta lo que el modelo pide sobre el mundo real, de donde recibe los resultados](diagramas/harness.png)
+
+1. **Armar el contexto.** El modelo no tiene memoria, así que el harness decide qué texto le muestra en cada vuelta (instrucciones, historial, archivos, resultados), y lo recorta o lo resume cuando se llena.
+2. **Ofrecer herramientas.** Le describe al modelo qué puede pedir (el tema *Uso de herramientas* lo explica).
 3. **Ejecutar.** Cuando el modelo pide una herramienta, el harness la corre de verdad.
 4. **Aplicar permisos.** Decide qué se ejecuta solo, qué requiere aprobación y qué se bloquea. **El modelo no puede saltearse esto**, porque no es él quien ejecuta.
-5. **Repetir el bucle.** Devuelve el resultado al modelo y vuelve a empezar hasta que el modelo responde sin pedir más herramientas, o se alcanza un límite.
-6. **Recordar.** Guarda notas e instrucciones persistentes en archivos y las reinyecta en sesiones futuras.
+5. **Repetir el bucle.** Devuelve el resultado al modelo y empieza otra vuelta, hasta que el modelo responde sin pedir más herramientas o se alcanza un límite.
+6. **Recordar.** Guarda notas e instrucciones persistentes en archivos y las vuelve a poner en el contexto en sesiones futuras.
 
 ## 3. El bucle del agente
 
-```text
-repetir:
-    1. el harness arma el contexto y se lo manda al modelo
-    2. el modelo responde: (a) un texto final, o (b) un pedido de herramienta
-    3. si es (a) → terminar y entregar
-    4. si es (b) → el harness verifica permisos
-         ├─ no permitido → le informa al modelo "bloqueado"
-         └─ permitido    → ejecuta y obtiene el resultado
-    5. el resultado se agrega al contexto
-hasta terminar o llegar al límite de pasos
-```
-Las tres fases típicas que atraviesa: **reunir información → actuar → verificar el resultado**, y vuelta a empezar si algo falló.
+El corazón de un agente es un ciclo que se repite:
+
+![Bucle del agente: se arma el contexto, el modelo responde con un texto final o con un pedido de herramienta; si hay pedido, el harness verifica permisos, ejecuta o bloquea, agrega el resultado al contexto y vuelve a empezar](diagramas/bucle.png)
+
+El ciclo atraviesa tres fases típicas: **reunir información, actuar y verificar el resultado**. Si algo falló, vuelve a empezar.
 
 ### Verlo funcionando
+
 ```bash
 python3 ejemplos/mini_agente.py
 ```
+
 ```text
 [paso 1] MODELO pide: leer_archivo({"ruta": "/tmp/….txt"})
           HARNESS: ejecuta -> 51 caracteres
@@ -61,69 +49,79 @@ python3 ejemplos/mini_agente.py
 [paso 3] MODELO responde: Leí el archivo. Intenté borrarlo pero el harness me lo impidió.
 El archivo sigue existiendo: True
 ```
-El "modelo" del ejemplo es falso (reglas fijas), pero el harness es real: **pidió borrar, el harness lo bloqueó, y el archivo sigue ahí.** Esa frontera entre *pedir* y *hacer* es la idea central del tema.
+
+El "modelo" del ejemplo es falso, con reglas fijas, pero el harness es real: el modelo pidió borrar, el harness lo bloqueó y el archivo sigue ahí. Esa frontera entre *pedir* y *hacer* es la idea central del tema.
 
 ## 4. Anatomía de un harness real
 
+Un harness completo tiene más piezas que las seis funciones básicas:
+
 | Pieza | Qué es | Para qué sirve |
 |---|---|---|
-| **Prompt del sistema** | instrucciones base del agente | rol, reglas, tono, formato |
-| **Herramientas** | funciones que el modelo puede pedir | leer, escribir, buscar, ejecutar, consultar |
-| **Gestión del contexto** | recortar, resumir, cargar bajo demanda | no llenar la ventana |
-| **Permisos** | reglas sobre qué se ejecuta solo | seguridad y control |
-| **Memoria persistente** | archivos de instrucciones y notas | que sobreviva entre sesiones |
-| **Ganchos (hooks)** | código propio en momentos fijos | garantías determinísticas |
-| **Subagentes** | agentes con contexto propio | tareas largas sin ensuciar el principal |
-| **Límites** | máximo de pasos, tiempo, costo | evitar bucles y gastos |
-| **Registro** | qué se pidió y qué se hizo | auditar y depurar |
+| **Prompt del sistema** | Las instrucciones base del agente | Definir el rol, las reglas, el tono y el formato |
+| **Herramientas** | Las funciones que el modelo puede pedir | Leer, escribir, buscar, ejecutar, consultar |
+| **Gestión del contexto** | Recortar, resumir, cargar bajo demanda | No llenar la ventana |
+| **Permisos** | Reglas sobre qué se ejecuta solo | Dar seguridad y control |
+| **Memoria persistente** | Archivos de instrucciones y de notas | Que el conocimiento sobreviva entre sesiones |
+| **Ganchos (hooks)** | Código propio que corre en momentos fijos | Ofrecer garantías determinísticas |
+| **Subagentes** | Agentes con contexto propio | Hacer tareas largas sin ensuciar el agente principal |
+| **Límites** | Máximo de pasos, de tiempo y de costo | Evitar bucles sin fin y gastos |
+| **Registro** | Qué se pidió y qué se hizo | Auditar y depurar |
 
-En los conceptos de *Claude Code* cada una de estas piezas aparece con configuración real: permisos, hooks, skills, subagentes, CLAUDE.md y modo no interactivo.
+Los conceptos de *Claude Code* muestran cada una de estas piezas con configuración real: permisos, hooks, skills, subagentes, archivos de instrucciones y modo no interactivo.
 
 ## 5. Por qué el harness pesa tanto
-El **mismo modelo** puede rendir de forma muy distinta según el harness:
-- Si el harness **le muestra mal el contexto** (archivos equivocados, historial recortado sin criterio), el modelo razona sobre información pobre.
-- Si **sus descripciones de herramientas son ambiguas**, las usa mal (*Uso de herramientas (tool use)*).
-- Si **no verifica los resultados**, errores chicos se acumulan.
-- Si **no tiene límites**, puede dar vueltas sin fin y gastar.
 
-Por eso, cuando un agente falla, hay que preguntarse **dos** cosas: ¿razonó mal el modelo?, o ¿le faltó algo al harness (información, una herramienta, una verificación)? En la práctica, muchas mejoras vienen de mejorar el harness sin tocar el modelo.
+El **mismo modelo** puede rendir de forma muy distinta según el harness que lo rodee:
+
+- Si el harness le muestra mal el contexto (archivos equivocados, historial recortado sin criterio), el modelo razona sobre información pobre.
+- Si las descripciones de las herramientas son ambiguas, el modelo las usa mal.
+- Si el harness no verifica los resultados, los errores chicos se acumulan.
+- Si no hay límites, el agente puede dar vueltas sin fin y gastar de más.
+
+Por eso, cuando un agente falla, hay que hacerse dos preguntas. La primera es si el modelo razonó mal. La segunda es si al harness le faltó algo: información, una herramienta o una verificación. En la práctica, muchas mejoras vienen de mejorar el harness sin tocar el modelo.
 
 ## 6. Autonomía: cuánto dejarle hacer solo
-No es todo o nada. Un agente se ubica en un espectro:
+
+La autonomía no es una cuestión de todo o nada. Un agente se ubica en un espectro:
 
 | Nivel | Ejemplo | Quién decide |
 |---|---|---|
-| **Sugiere** | propone un plan o un texto | la persona hace todo |
-| **Actúa con aprobación** | pide permiso antes de cada acción | la persona aprueba |
-| **Actúa dentro de límites** | corre solo lo permitido, pregunta por lo demás | reglas previas |
-| **Autónomo** | ejecuta de principio a fin | el agente, con supervisión posterior |
+| **Sugiere** | Propone un plan o un texto | La persona hace todo |
+| **Actúa con aprobación** | Pide permiso antes de cada acción | La persona aprueba cada paso |
+| **Actúa dentro de límites** | Corre solo lo permitido y pregunta por lo demás | Unas reglas definidas de antemano |
+| **Es autónomo** | Ejecuta de principio a fin | El agente, con supervisión posterior |
 
-Cómo elegir el nivel: según **el riesgo** (¿qué pasa si se equivoca?), **la reversibilidad** (¿se puede deshacer?) y **el costo del error**. Lo reversible y barato se automatiza; lo irreversible o caro conserva a una persona en el medio.
+El nivel se elige según tres factores: **el riesgo** (qué pasa si se equivoca), **la reversibilidad** (si se puede deshacer) y **el costo del error**. Lo reversible y barato se puede automatizar. Lo irreversible o caro conserva a una persona en el medio.
 
-## 7. Workflow o agente: no todo necesita autonomía
-Distinción útil (Anthropic, *Building effective agents*):
+## 7. Flujo o agente: no todo necesita autonomía
 
-- **Flujo (*workflow*):** los pasos están **definidos de antemano** en código (primero A, luego B, luego C). Predecible, barato, fácil de depurar.
-- **Agente:** el **modelo decide** los pasos en cada vuelta. Flexible, pero más caro, más lento y menos predecible.
+Una distinción útil, que propone Anthropic en *Building effective agents*, es la que separa un flujo de un agente:
 
-Recomendación: **empezá por lo más simple.** Un solo pedido bien escrito; si no alcanza, una cadena fija de pedidos; recién después, un agente. Usar un agente donde alcanzaba un flujo agrega costo y fallas sin beneficio.
+- Un **flujo** (*workflow*) tiene los pasos **definidos de antemano** en código: primero A, luego B, luego C. Es predecible, barato y fácil de depurar.
+- Un **agente** deja que **el modelo decida** los pasos en cada vuelta. Es flexible, pero más caro, más lento y menos predecible.
 
-Patrones frecuentes de flujo: encadenar pasos; enrutar según el tipo de pedido; repartir en paralelo y reunir; un modelo genera y otro critica; un orquestador reparte tareas a especialistas.
+La recomendación es **empezar por lo más simple**: un solo pedido bien escrito. Si no alcanza, una cadena fija de pedidos. Recién después, un agente. Usar un agente donde alcanzaba con un flujo agrega costo y fallas sin ningún beneficio.
 
-## 8. Un agente en una frase, un harness en tres líneas
-- **Agente** = modelo + herramientas + bucle + objetivo.
-- **Harness** = todo lo que no es el modelo: contexto, herramientas, permisos, memoria, límites.
-- **La inteligencia está repartida:** el modelo razona, el harness organiza y protege.
+Los patrones de flujo más frecuentes son encadenar pasos, enrutar según el tipo de pedido, repartir el trabajo en paralelo y reunir los resultados, hacer que un modelo genere y otro critique, y usar un orquestador que reparte tareas a especialistas.
 
-## 9. Lo que tenés que recordar
-1. **El modelo pide, el harness ejecuta.** En esa frontera viven los permisos.
-2. **El bucle** (contexto → pedido → ejecución → resultado → contexto) es el corazón de un agente.
-3. **El harness decide qué ve el modelo:** buena parte del rendimiento depende de eso.
-4. **Los límites son obligatorios:** máximo de pasos, permisos, aprobación humana para lo sensible.
-5. **Probá primero la solución más simple:** flujo antes que agente.
+## 8. En una frase cada uno
+
+- Un **agente** es un modelo, más herramientas, más un bucle, más un objetivo.
+- Un **harness** es todo lo que no es el modelo: contexto, herramientas, permisos, memoria y límites.
+- La inteligencia del sistema está repartida: el modelo razona y el harness organiza y protege.
+
+## 9. Qué conviene recordar
+
+1. El modelo pide y el harness ejecuta. En esa frontera viven los permisos.
+2. El bucle (contexto, pedido, ejecución, resultado, contexto) es el corazón de un agente.
+3. El harness decide qué ve el modelo, y buena parte del rendimiento depende de eso.
+4. Los límites son obligatorios: máximo de pasos, permisos y aprobación humana para lo sensible.
+5. Conviene probar primero la solución más simple: un flujo antes que un agente.
 
 ## Para seguir
-Para ver un harness real y configurable: *Claude Code*. Para el debate sobre hasta dónde pueden llegar estos sistemas: *IA general (AGI)*.
+
+Para ver un harness real y configurable, el tema *Claude Code*. Para el debate sobre hasta dónde pueden llegar estos sistemas, el tema *IA general*.
 
 ## Ver también
 - [Contexto](../contexto/README.md)

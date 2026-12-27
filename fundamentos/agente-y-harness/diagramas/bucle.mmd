@@ -1,0 +1,17 @@
+flowchart TB
+  A["1. El harness arma el contexto<br/>y se lo manda al modelo"] --> B{"2. ¿Qué responde<br/>el modelo?"}
+  B -->|"Un texto final"| F(["Terminar y entregar"])
+  B -->|"Un pedido de herramienta"| C{"3. ¿El harness lo<br/>permite?"}
+  C -->|"No"| D["Le informa al modelo:<br/>«bloqueado»"]
+  C -->|"Sí"| E["Ejecuta y obtiene<br/>el resultado"]
+  D --> G["4. El resultado se agrega<br/>al contexto"]
+  E --> G
+  G -->|"se repite, hasta terminar<br/>o llegar al límite de pasos"| A
+  classDef a fill:#e8f0fb,stroke:#12355b,color:#12202e
+  classDef q fill:#fff4d6,stroke:#c58b00,color:#12202e
+  classDef e fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  classDef n fill:#fdf1f0,stroke:#b4443b,color:#12202e
+  class A,E,G a
+  class B,C q
+  class F e
+  class D n

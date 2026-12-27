@@ -95,4 +95,4 @@ Regla práctica: **si la tarea depende de letras individuales o de aritmética e
 Para textos en inglés, una regla común es que **un token son unas 3-4 letras, o unas tres cuartas partes de una palabra**. Para español suele haber **más tokens por palabra**. Usalo solo para estimar presupuestos grosso modo; para decisiones que importan, **medí con el tokenizador del proveedor** (ver `referencia.md`).
 
 ## 8. Para seguir
-Ya sabés con qué unidades trabaja el modelo. Ahora: cuántas unidades caben en lo que "ve" a la vez, y qué pasa cuando se llena. Siguiente: `../contexto/`.
+Ya sabés con qué unidades trabaja el modelo. Ahora: cómo se representa el significado de cada una con números. Siguiente: `../embeddings/`.

@@ -1,0 +1,11 @@
+flowchart TB
+  A["<b>1. Darle la información en el contexto</b><br/>y exigirle que se ciña a ella (RAG)"]
+  B["<b>2. Darle herramientas</b><br/>calculadora, buscador, base de datos"]
+  C["<b>3. Permitirle decir «no sé»</b>"]
+  D["<b>4. Pedir la fuente</b> de cada afirmación"]
+  E["<b>5. Bajar la temperatura</b> en tareas factuales"]
+  F["<b>6. Verificar con una segunda pasada</b>"]
+  G["<b>7. Revisión humana</b> en lo que importa"]
+  A --> B --> C --> D --> E --> F --> G
+  classDef c fill:#e6f4ea,stroke:#2e7d4f,color:#12202e
+  class A,B,C,D,E,F,G c

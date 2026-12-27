@@ -1,28 +1,28 @@
 # Conceptos de Google Sheets en n8n
 
-## 0. El escenario
+## 1. El problema que resuelve
 Tu sistema registra cada pedido, cada ejecución de un agente, cada evaluación. ¿Dónde? Una base de datos requiere instalar, configurar y aprender a consultar. Una **hoja de cálculo** ya la sabe usar todo el equipo: la abren, filtran, corrigen una celda, agregan un comentario. Para un sistema con personas en el medio es una forma de memoria **visible y editable por humanos**.
 
 El flujo escribe en la hoja y la persona revisa o corrige en la misma hoja. No hay un panel para construir.
 
-## 0.1 Cómo funciona por dentro
+## 2. Cómo funciona por dentro
 ```text
 nodo Google Sheets ─ credencial (permiso) ─► API de Google Sheets ─► tu hoja
   "agregá una fila: nombre=Ana, cantidad=3"        │ busca las columnas por el nombre de la fila 1
                                                     ▼ escribe los valores en la primera fila libre
 ```
 - La **primera fila son los nombres de columna**: n8n las usa para saber en qué columna va cada dato.
-- Para actuar sobre tu hoja, n8n necesita **permiso**, y esa es la parte más trabajosa: una credencial de Google (ver sección 4).
+- Para actuar sobre tu hoja, n8n necesita **permiso**, y esa es la parte más trabajosa: una credencial de Google (ver sección 7).
 - Cada operación es una llamada a la API de Google; con muchos items, son muchas llamadas, con sus límites.
 
-## 0.2 Un recorrido típico
+## 3. Un recorrido típico
 1. Creás una hoja con la pestaña `pedidos` y los encabezados `nombre | cantidad | fecha`.
 2. Configurás la credencial de Google en n8n.
 3. Importás el flujo de ejemplo, reemplazás el identificador de tu hoja y lo publicás.
 4. Completás el formulario: aparece una fila nueva.
 5. Cambiás a "Append or Update" con una columna clave y comprobás que reenviar el mismo nombre no duplica la fila.
 
-## 1. Qué operaciones hay
+## 4. Qué operaciones hay
 El nodo trabaja con dos recursos: el **documento** (crear, borrar) y la **hoja dentro del documento**:
 
 | Operación | Qué hace |
@@ -35,21 +35,21 @@ El nodo trabaja con dos recursos: el **documento** (crear, borrar) y la **hoja d
 
 La diferencia entre las tres de escritura es lo que más confunde: **Append or Update** es el "upsert" que evita duplicados, y necesita una **columna clave** para decidir si la fila existe.
 
-## 2. La primera fila son los encabezados
+## 5. La primera fila son los encabezados
 n8n trata la primera fila como nombres de columna. Al mapear datos, el nombre de columna es el nombre del campo. Dos modos de mapeo:
 - **Manual:** elegís qué valor va a cada columna con expresiones (como en el ejemplo).
 - **Automático:** los nombres de los campos de entrada deben coincidir con los de las columnas.
 
 Si el flujo trae un campo que no existe como columna, por defecto **se crea una columna nueva**; podés ignorarlo o dar error.
 
-## 3. Cómo se elige el documento y la hoja
+## 6. Cómo se elige el documento y la hoja
 Por lista (desde tu cuenta), por URL o por **ID**. El ID está en la dirección:
 ```text
 https://docs.google.com/spreadsheets/d/<ESTE_ES_EL_ID>/edit#gid=0
 ```
 La hoja se elige por lista, URL, `gid` o nombre. El ejemplo usa el ID del documento y el nombre de la hoja (`pedidos`).
 
-## 4. Autenticación: la parte difícil
+## 7. Autenticación: la parte difícil
 Hay dos caminos.
 
 ### OAuth2 (recomendado por la documentación)
@@ -69,19 +69,27 @@ Una "cuenta robot" con su propio correo y una clave JSON. No hay pantalla de con
 
 Elegir: OAuth2 para empezar (usás tu propia hoja); cuenta de servicio para un flujo que va a correr sin que nadie esté.
 
-## 5. Tu hoja como base de datos: tres hábitos
+## 8. Tu hoja como base de datos: tres hábitos
 - **Una fila, un hecho.** Una fila por pedido, no pedidos en columnas.
 - **Una columna clave** (un ID) si vas a actualizar.
 - **Una pestaña de registro** donde el flujo solo agrega, y otra donde la persona trabaja: así no se pisan.
 
-## 6. Límites a tener presentes
+## 9. Límites a tener presentes
 - La hoja es lenta y limitada comparada con una base de datos real; sirve para decenas o cientos de filas por ejecución, no para millones.
 - Las cuotas de la API de Google existen y se aplican por proyecto.
 - `Use Append` es más rápido, pero puede desalinear datos si hay huecos en la hoja.
 - Una hoja compartida es un secreto: quien la ve, ve los datos.
 
-## 7. Como registro de evaluaciones
+## 10. Como registro de evaluaciones
 En el diseño de la materia, la evaluación del sistema se hace con un flujo y una hoja: cada ejecución agrega una fila (fecha, consigna, resultado, puntaje) y la hoja muestra la evolución. La página de evaluaciones nativas de n8n no aclara si están disponibles en la edición gratuita; una hoja es una alternativa que no depende de eso.
+
+## Decisiones y trampas de diseño
+- **Dos pestañas, dos roles.** Una pestaña de **registro** donde el flujo solo agrega, y otra donde la **persona trabaja** (corrige, aprueba, comenta). Si ambos escriben en la misma, se pisan.
+- **Append o Update.** Registrar eventos (cada ejecución es una fila nueva) es Append. Mantener una fila por cosa (un cliente, un pedido) y actualizarla es Append or Update con una columna clave. Elegir mal duplica o pierde datos.
+- **La hoja no es una base de datos.** Sirve para decenas o cientos de filas por ejecución y para que personas la miren. Para volumen o consultas complejas, cambiá de herramienta.
+- **La credencial es lo difícil.** Casi todo el tiempo perdido con este nodo es la autenticación de Google. OAuth2 con tu cuenta para empezar; cuenta de servicio para flujos que corren sin que nadie esté. La app OAuth en modo de prueba pierde la autorización a los siete días.
+- **La hoja es un secreto compartido.** Quien tiene acceso ve los datos: no pongas ahí lo que no quieras que vea todo el equipo.
+- **Los encabezados no se tocan.** Renombrar una columna en la hoja rompe el mapeo del flujo.
 
 ## Siguiente paso
 `ejemplos/registro-de-pedidos/`.

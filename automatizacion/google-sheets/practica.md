@@ -2,7 +2,7 @@
 
 ## Ejercicios
 **1.** Creá una hoja `pedidos` con encabezados `nombre | cantidad | fecha` y copiá su ID.
-**2.** Configurá la credencial OAuth2 siguiendo la sección 4 de `conceptos.md`. Anotá cada paso que te trabó.
+**2.** Configurá la credencial OAuth2 siguiendo la sección 7 de `conceptos.md`. Anotá cada paso que te trabó.
 <details><summary>Pista</summary>Revisá que la URL de redirección que registraste en Google sea idéntica a la de n8n.</details>
 **3.** Importá `registro-en-hoja.json`, asignale la credencial y probá el formulario.
 **4.** Cambiá a **Append or Update Row** con `nombre` como clave. Enviá dos veces el mismo nombre: ¿cuántas filas hay?

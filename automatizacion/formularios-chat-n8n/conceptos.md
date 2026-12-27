@@ -1,9 +1,9 @@
 # Conceptos de formularios y chat en n8n
 
-## 0. El escenario
+## 1. El problema que resuelve
 Hiciste un flujo que calcula un pedido y lo registra. Pero lo único que lo activa es que vos aprietes un botón. Para que sea útil, **otra persona** tiene que poder usarlo: un cliente completa un pedido, una compañera le habla al asistente. Podrías construir una página web y una ventana de chat; en cambio, n8n las genera por vos con dos nodos disparadores que traen la interfaz incluida.
 
-## 0.1 Cómo funciona por dentro
+## 2. Cómo funciona por dentro
 ```text
 persona ─► página que n8n sirve (/form/pedido  ó  /webhook/<id>/chat)
               │  la persona envía los datos
@@ -15,19 +15,19 @@ persona ─► página que n8n sirve (/form/pedido  ó  /webhook/<id>/chat)
 ```
 Por dentro, ambos son **webhooks**: direcciones HTTP que esperan una llamada (ver `../n8n/conceptos.md`). La diferencia es que n8n les agrega una página web (el formulario) o un protocolo de conversación (el chat), de modo que no tengas que escribir ninguno de los dos. Por eso heredan lo mismo que el Webhook: URL de prueba y de producción, y la necesidad de publicar el flujo.
 
-## 0.2 Un recorrido típico
+## 3. Un recorrido típico
 1. Importás y publicás `formulario-pedido.json`.
 2. Abrís `http://localhost:5688/form/pedido` en el navegador y completás nombre y cantidad.
 3. n8n arranca una ejecución: un nodo calcula el total y otro registra `Ana;3;4500`.
 4. Lo mismo desde la terminal con `curl`, para ver qué viaja realmente.
 5. Importás y publicás el chat de eco y le hablás: la respuesta es el campo `output` del último nodo.
 
-## 1. Un disparador que además tiene cara
+## 4. Un disparador que además tiene cara
 Un Webhook espera que un programa lo llame. Estos dos nodos son webhooks con una **interfaz incluida**:
 - **Form Trigger:** genera una página con los campos que definas; al enviarla, arranca el flujo con los datos.
 - **Chat Trigger:** genera una ventana de chat; cada mensaje arranca una ejecución.
 
-## 2. Form Trigger
+## 5. Form Trigger
 ### Campos
 Cada campo tiene una **etiqueta** (lo que ve la persona), un **nombre de campo** (la clave que verás en `$json`), un **tipo** y si es obligatorio. Tipos: texto, área de texto, número, correo, fecha, desplegable, casillas, botones de opción, archivo, campo oculto, contraseña y HTML propio.
 
@@ -54,7 +54,7 @@ Ninguna, **Basic Auth** (usuario y contraseña de una credencial) o **n8n User A
 ### Datos precargados
 Una consulta como `?nombre=Ana` precarga campos; solo en la URL de producción.
 
-## 3. Chat Trigger
+## 6. Chat Trigger
 ### Dos modos
 - **Chat alojado:** n8n sirve la interfaz.
 - **Chat incrustado:** vos ponés el widget `@n8n/chat` o tu propia interfaz en otra página, apuntando a la URL del chat.
@@ -78,14 +78,22 @@ El nodo devuelve al chat el campo llamado **`output`** (o `text`) del último no
 `sessionId` identifica la conversación. "Cargar sesión previa" requiere un nodo de memoria; sin memoria, cada mensaje se procesa sin el historial. El nodo de memoria y el agente deben compartir configuración de sesión.
 
 ### Chat + agente
-Normalmente el Chat Trigger va conectado a un **AI Agent** (ver `../n8n/conceptos.md`, sección 5). En el ejemplo se reemplazó el agente por un nodo simple para no depender de un modelo: lo que importa acá es el circuito de entrada y salida.
+Normalmente el Chat Trigger va conectado a un **AI Agent** (ver `../n8n/conceptos.md`, sección 6). En el ejemplo se reemplazó el agente por un nodo simple para no depender de un modelo: lo que importa acá es el circuito de entrada y salida.
 
-## 4. Seguridad: lo que cambia al exponer
+## 7. Seguridad: lo que cambia al exponer
 Un flujo disparado por una persona **ya no es tuyo solamente**. Pensá:
 - ¿Quién puede enviar? Autenticación o enlace secreto.
 - ¿Qué puede provocar? Un formulario que termina en un nodo que ejecuta comandos con datos de la persona es una **inyección** en potencia. En el ejemplo, el nombre se pasa a un comando de shell: es aceptable en una prueba local y peligroso con el público.
 - ¿Cuánto cuesta? Un agente con un modelo de pago detrás de un chat público es un riesgo de gasto.
 - Si lo exponés fuera de tu red, ver `../../interfaces/cloudflare-tunnel/`.
+
+## Decisiones y trampas de diseño
+- **Cuándo responder.** Un formulario que responde "gracias" al enviar es simple y robusto. Si hacés que espere el resultado del flujo, la persona queda mirando una pantalla: sirve solo si el flujo es rápido y no falla seguido.
+- **Probar con la URL de producción.** La URL de prueba solo existe mientras escuchás en el editor. Si compartís esa dirección, "se rompe" al cerrar el editor.
+- **Qué llega al flujo es dato de un tercero.** Lo que una persona escribe en un campo es **entrada no confiable**: nunca lo pases a un comando de shell sin pensar. El ejemplo lo hace para mostrar el mecanismo; con público real, se guarda en una hoja o un archivo con un nodo que no interprete texto.
+- **Chat público y costo.** Cada mensaje es una ejecución y, con un modelo de pago detrás, una llamada que cuesta. Mantené el chat privado mientras construís y pensá límites antes de publicarlo.
+- **Memoria de la conversación.** `sessionId` identifica la charla, pero sin un nodo de memoria cada mensaje se procesa sin historial. Un asistente que "no se acuerda" casi siempre no tiene memoria conectada.
+- **Autenticación.** Un formulario sin autenticación es público. Agregá Basic o limitá por otra vía si lo que dispara importa.
 
 ## Siguiente paso
 `ejemplos/pedido-y-chat/`.

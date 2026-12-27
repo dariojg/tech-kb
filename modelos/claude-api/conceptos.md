@@ -1,5 +1,24 @@
 # Conceptos de la API de Claude
 
+## 0. El escenario
+Claude Code usa Claude por vos, con su propia interfaz. Pero a veces querés llamar al modelo **desde tu propio programa o flujo**: que un script clasifique 300 correos, que n8n resuma un documento, que tu herramienta use un modelo como una pieza más. Para eso está la API: enviás mensajes por HTTP y recibís la respuesta. Se paga por uso, por separado de cualquier suscripción de chat.
+
+Decisión de diseño que importa en esta materia: la API es la forma de usar un modelo **dentro de un sistema**, y su costo crece con el volumen. Por eso se estima con cuidado (ver sección 10).
+
+## 0.1 Cómo funciona por dentro
+```text
+tu programa ──POST /v1/messages (modelo + mensajes + herramientas + clave)──► API
+tu programa ◄────────── respuesta: bloques de contenido + motivo de parada + tokens usados ──┘
+```
+La API **no recuerda nada** entre llamadas: en cada una enviás toda la conversación. Si el modelo quiere usar una herramienta, la respuesta termina con el motivo `tool_use`; tu programa ejecuta la herramienta y envía el resultado en una nueva llamada, y así hasta que el modelo responde con texto. Ese ciclo es el **bucle de herramientas** (ver `ejemplos/bucle-de-herramientas/`, y la teoría en `../../fundamentos/tool-use/`).
+
+## 0.2 Un recorrido típico
+1. Creás una clave y la guardás en una variable de entorno.
+2. Enviás un mensaje simple y leés el texto y el conteo de tokens.
+3. Agregás una herramienta y escribís el bucle: pedido → ejecución → resultado → respuesta final ("Hay 12 sillas.").
+4. Medís cuántos tokens consume y calculás el costo.
+5. Aplicás caché de prompts si repetís un bloque grande.
+
 ## 1. Una llamada sin memoria
 Cada pedido a `POST /v1/messages` es independiente: el servidor **no recuerda** nada (ver `fundamentos/contexto/`). Vos mandás la conversación entera cada vez.
 

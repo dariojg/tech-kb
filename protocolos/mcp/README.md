@@ -17,7 +17,9 @@ Sin un estándar, conectar M aplicaciones con N herramientas exige M×N integrac
 MCP solo define cómo intercambiar contexto; no define cómo la aplicación usa el modelo.
 
 ## Orden de lectura
-1. `conceptos.md`
-2. `ejemplos/dialogo-jsonrpc/README.md` (los mensajes crudos)
-3. `../fastmcp/` para construir un servidor
-4. `practica.md`, `referencia.md`, `problemas.md`
+
+1. `quickstart.md` (instalar y hacer andar el hola mundo)
+2. `conceptos.md`
+3. `ejemplos/dialogo-jsonrpc/README.md` (los mensajes crudos)
+4. `../fastmcp/` para construir un servidor
+5. `practica.md`, `referencia.md`, `problemas.md`

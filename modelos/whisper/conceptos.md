@@ -18,10 +18,10 @@ espectrograma: una "foto" de qué frecuencias suenan en cada instante
    ▼
 segmentos con texto, inicio y fin, y el idioma detectado
 ```
-Por dentro es un modelo del tipo **codificador-decodificador** (ver *Transformers*). La idea central: la parte de generar texto es igual que en un modelo de lenguaje, solo que lo que la guía no es un prompt sino el audio.
+Por dentro es un modelo del tipo **codificador-decodificador** (ver el tema *Transformers*). La idea central: la parte de generar texto es igual que en un modelo de lenguaje, solo que lo que la guía no es un prompt sino el audio.
 
 Dos consecuencias importantes de esto:
-- **Puede inventar texto.** Es un modelo generativo: ante silencio, ruido o música puede escribir palabras que nadie dijo (ver *Alucinaciones y límites*). Siempre revisá.
+- **Puede inventar texto.** Es un modelo generativo: ante silencio, ruido o música puede escribir palabras que nadie dijo (ver el tema *Alucinaciones y límites*). Siempre revisá.
 - **Decide la puntuación y las mayúsculas.** No son parte del audio; las infiere. Por eso dos modelos pueden dar el mismo texto con puntuación distinta.
 
 ## 3. Tamaños: la decisión principal
@@ -62,7 +62,7 @@ segmentos, info = modelo.transcribe("frase.wav", language="es")
 `compute_type="int8"` cuantiza los pesos (ver cuantización en los conceptos de *Ollama*): corre en CPU con menos memoria y algo menos de precisión.
 
 ## 6. Un recorrido concreto
-1. Se sintetizó la frase `"Hola. Este es un sistema inteligente que habla en español."` con Kokoro (*Kokoro*).
+1. Se sintetizó la frase `"Hola. Este es un sistema inteligente que habla en español."` con Kokoro.
 2. Se transcribió con `tiny` y con `base`:
 ```text
 idioma: es (probabilidad 1.00) | duracion 3.4 s

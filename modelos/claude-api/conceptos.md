@@ -6,7 +6,7 @@ Claude Code y los chats usan Claude por vos, con su propia interfaz. Pero a vece
 Para eso está la API: tu programa envía mensajes por HTTP y recibe la respuesta. Se paga **por uso** (por tokens), separado de cualquier suscripción de chat. Eso cambia la lógica: la API es la forma de usar un modelo **dentro de un sistema**, y su costo crece con el volumen, así que hay que estimarlo (sección 11).
 
 ## 2. Cómo funciona por dentro: una llamada sin memoria
-Cada pedido a `POST /v1/messages` es independiente: el servidor **no recuerda nada** de llamadas anteriores (ver *Contexto*). Si querés una conversación, enviás **la conversación entera** cada vez.
+Cada pedido a `POST /v1/messages` es independiente: el servidor **no recuerda nada** de llamadas anteriores (ver el tema *Contexto*). Si querés una conversación, enviás **la conversación entera** cada vez.
 
 ```text
 llamada 1:  [usuario: "Me llamo Ana"]                         → "Hola, Ana"
@@ -95,7 +95,7 @@ Cómo pensarlo: la primera llamada procesa el prefijo y lo guarda; las siguiente
 Cuándo vale la pena: un asistente con instrucciones largas y muchas consultas seguidas, o un documento grande sobre el que hacés varias preguntas.
 
 ## 7. Contar tokens antes de enviar
-`POST /v1/messages/count_tokens` con el mismo cuerpo devuelve `{"input_tokens": 14}`. Es una estimación, tiene límites propios y no usa caché. Sirve para estimar el costo antes de gastar. Los modelos nuevos usan un tokenizador que genera más tokens para el mismo texto, así que **recontá al cambiar de modelo** (ver *Tokens y tokenización*).
+`POST /v1/messages/count_tokens` con el mismo cuerpo devuelve `{"input_tokens": 14}`. Es una estimación, tiene límites propios y no usa caché. Sirve para estimar el costo antes de gastar. Los modelos nuevos usan un tokenizador que genera más tokens para el mismo texto, así que **recontá al cambiar de modelo**.
 
 ## 8. Salidas estructuradas
 Con `output_config.format` de tipo `json_schema`, el modelo devuelve un JSON que cumple tu esquema, dentro de un bloque de texto. Es lo que hace confiable usar un modelo como un paso de un flujo: en lugar de interpretar prosa, leés campos (`{"categoria": "queja"}`).

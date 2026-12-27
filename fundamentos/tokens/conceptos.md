@@ -70,7 +70,7 @@ El tokenizador se **entrena junto con el modelo y es parte de él**. Consecuenci
 Los proveedores **cobran por token** (los de entrada y los de salida suelen tener precio distinto). Un texto que se parte en más tokens cuesta más y es más lento de procesar. Los precios cambian: consultá siempre la página de precios del proveedor.
 
 ### Límites
-La **ventana de contexto** se mide en tokens (ver *Contexto*). Lo que entra en ella depende de cuántos tokens ocupa tu texto, no de cuántas palabras.
+La **ventana de contexto** se mide en tokens. Lo que entra en ella depende de cuántos tokens ocupa tu texto, no de cuántas palabras.
 
 ### Idioma
 Los tokenizadores se entrenaron con más texto de unos idiomas que de otros. En general, **idiomas menos representados necesitan más tokens por la misma cantidad de palabras**. Un texto en español suele usar más tokens que su equivalente en inglés en muchos tokenizadores; la diferencia exacta depende del modelo y hay que **medirla**, no suponerla.

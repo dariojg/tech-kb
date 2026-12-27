@@ -82,7 +82,7 @@ a `sendMessage`. El texto admite de 1 a 4096 caracteres. `parse_mode` activa for
 Al tocar, el bot recibe un `Update` con `callback_query` (con `data`). Hay que responder con `answerCallbackQuery` para que el cliente deje de mostrar el indicador de progreso. Es la base de **"aprobar desde el celular"**.
 
 ## 10. Con n8n
-El nodo **Telegram Trigger** usa un webhook: n8n registra su URL en Telegram, así que **necesita una URL HTTPS pública** (la documentación de n8n no lo dice expresamente; se deduce de la regla de Telegram). Con n8n local, ver *Cloudflare Tunnel*. Eventos disponibles: mensaje, mensaje editado, consulta de callback, publicación de canal, consulta en línea, entre otros. Opciones: restringir a ciertos `chat_id` o `user_id`, algo muy recomendable para que **solo vos** puedas dar órdenes al bot. La credencial es el token de BotFather.
+El nodo **Telegram Trigger** usa un webhook: n8n registra su URL en Telegram, así que **necesita una URL HTTPS pública** (la documentación de n8n no lo dice expresamente; se deduce de la regla de Telegram). Con n8n local, ver el tema *Cloudflare Tunnel*. Eventos disponibles: mensaje, mensaje editado, consulta de callback, publicación de canal, consulta en línea, entre otros. Opciones: restringir a ciertos `chat_id` o `user_id`, algo muy recomendable para que **solo vos** puedas dar órdenes al bot. La credencial es el token de BotFather.
 
 ## 11. Seguridad
 - **Un bot es público por defecto:** cualquiera que lo encuentre puede escribirle. Restringí por `user_id`.

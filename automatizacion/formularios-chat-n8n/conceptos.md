@@ -85,7 +85,7 @@ Un flujo disparado por una persona **ya no es tuyo solamente**. Pensá:
 - ¿Quién puede enviar? Autenticación o enlace secreto.
 - ¿Qué puede provocar? Un formulario que termina en un nodo que ejecuta comandos con datos de la persona es una **inyección** en potencia. En el ejemplo, el nombre se pasa a un comando de shell: es aceptable en una prueba local y peligroso con el público.
 - ¿Cuánto cuesta? Un agente con un modelo de pago detrás de un chat público es un riesgo de gasto.
-- Si lo exponés fuera de tu red, ver *Cloudflare Tunnel*.
+- Si lo exponés fuera de tu red, ver el tema *Cloudflare Tunnel*.
 
 ## Decisiones y trampas de diseño
 - **Cuándo responder.** Un formulario que responde "gracias" al enviar es simple y robusto. Si hacés que espere el resultado del flujo, la persona queda mirando una pantalla: sirve solo si el flujo es rápido y no falla seguido.

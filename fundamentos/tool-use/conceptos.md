@@ -53,7 +53,7 @@ Cada herramienta se describe con tres cosas: **nombre**, **descripción** y **es
   }
 }
 ```
-**La descripción es lo más importante:** es lo único que el modelo lee para decidir **cuándo y cómo** usar la herramienta. Es *prompting* aplicado a una función (*Prompting*).
+**La descripción es lo más importante:** es lo único que el modelo lee para decidir **cuándo y cómo** usar la herramienta. Es *prompting* aplicado a una función.
 
 ### Lo que ve el modelo y lo que devuelve (forma típica)
 Cuando decide usar una herramienta, la respuesta incluye un bloque de este estilo:
@@ -78,7 +78,7 @@ Resuelve a la vez las debilidades que vimos antes:
 | No puede actuar | enviar un correo, crear un evento, editar un archivo |
 | No ve tu información | leer archivos, consultar tus sistemas |
 
-**RAG es un caso particular:** la búsqueda de fragmentos es una herramienta (*RAG*).
+**RAG es un caso particular:** la búsqueda de fragmentos es una herramienta.
 
 ## 6. Razonar y actuar: el patrón ReAct
 Combinar razonamiento con acciones funciona mejor que cada cosa por separado. El patrón **ReAct** (Yao et al.) alterna:
@@ -93,7 +93,7 @@ Respuesta:   Sí, hay 12 sillas disponibles.
 El pensamiento explícito ayuda al modelo a decidir la próxima acción (por la misma razón que el razonamiento paso a paso, *Prompting*), y cada observación entra al contexto para el paso siguiente.
 
 ## 7. Varias herramientas, varios pasos
-Con más de una herramienta y un bucle que se repite hasta que el modelo responde sin pedir ninguna, tenés un **agente** (*Agente y harness*). Con dos o tres herramientas ya se resuelven tareas de varios pasos:
+Con más de una herramienta y un bucle que se repite hasta que el modelo responde sin pedir ninguna, tenés un **agente**. Con dos o tres herramientas ya se resuelven tareas de varios pasos:
 ```text
 "Mandale a Ana el stock de sillas" →  buscar_stock → buscar_contacto → enviar_mail
 ```
@@ -104,7 +104,7 @@ Las herramientas se diseñan **para un modelo**, que las lee como un texto. Crit
 1. **Pocas y claras.** Muchas herramientas parecidas confunden la elección.
 2. **Nombres y descripciones precisos,** con cuándo usar y cuándo no.
 3. **Entradas simples y bien tipadas,** con descripciones por campo y ejemplos.
-4. **Salidas concisas y útiles:** el resultado entra al contexto (*Contexto*); devolver 50 000 líneas lo llena. Filtrar y resumir.
+4. **Salidas concisas y útiles:** el resultado entra al contexto; devolver 50 000 líneas lo llena. Filtrar y resumir.
 5. **Errores que expliquen:** un mensaje claro ("el producto 'siya' no existe; productos válidos: silla, mesa") permite que el modelo se corrija solo.
 6. **Mínimo privilegio:** que la herramienta solo pueda hacer lo necesario.
 7. **Acciones irreversibles con confirmación humana.**

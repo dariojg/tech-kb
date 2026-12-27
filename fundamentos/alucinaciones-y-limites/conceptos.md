@@ -10,7 +10,7 @@ Dos rasgos que la hacen peligrosa:
 ## 2. Por qué ocurre: tres causas que se combinan
 
 ### a) El modelo optimiza lo plausible, no lo verdadero
-Como vimos en *LLM*, en cada paso el modelo elige un token **probable**. Entrenarlo para predecir texto lo hace excelente en producir **texto que se parece al texto real**, y eso no es lo mismo que **texto verdadero**. Cuando no sabe, el siguiente token más plausible sigue siendo algo que **suena bien**.
+Como vimos en el tema *LLM*, en cada paso el modelo elige un token **probable**. Entrenarlo para predecir texto lo hace excelente en producir **texto que se parece al texto real**, y eso no es lo mismo que **texto verdadero**. Cuando no sabe, el siguiente token más plausible sigue siendo algo que **suena bien**.
 
 ### b) Siempre tiene que decir algo
 El modelo debe producir un token tras otro; no tiene un mecanismo confiable interno que diga "esto no lo sé, me detengo". Las etapas de ajuste (*Entrenamiento*) enseñan a veces a decir "no sé", pero la tendencia a completar sigue.
@@ -28,7 +28,7 @@ El saber está repartido en los pesos, no en una tabla de hechos (*LLM*). Para d
 | **Personas poco conocidas, lugares chicos, datos locales** | poca presencia en los datos |
 | **Preguntas con premisa falsa** ("¿en qué año ganó X el premio que nunca ganó?") | tiende a seguir la premisa |
 | **Cuando lo presionás** ("seguro que sí, pensalo bien") | puede ceder o inventar para complacer |
-| **Textos y contextos muy largos** | pierde información del medio (*Contexto*) |
+| **Textos y contextos muy largos** | pierde información del medio |
 
 ## 4. Cómo reducirlas (de más a menos efectivo)
 
@@ -57,7 +57,7 @@ La respuesta tenía una afirmación respaldada y dos inventadas; el chequeo las 
 ## 5. Otros límites sistemáticos
 
 ### Aritmética y conteo
-Los números largos y las letras se parten en tokens (*Tokens y tokenización*), y el modelo no calcula: predice. Para cuentas exactas, **usá una herramienta**.
+Los números largos y las letras se parten en tokens, y el modelo no calcula: predice. Para cuentas exactas, **usá una herramienta**.
 
 ### Razonamiento frágil
 Puede resolver problemas difíciles y fallar en variantes simples; es sensible a cómo está redactado el problema. Pedir razonamiento paso a paso ayuda (*Prompting*), pero no es garantía.

@@ -40,7 +40,7 @@ Un modelo se identifica como `nombre:etiqueta`, por ejemplo `llama3.2:latest`. L
 
 **`/api/generate`:** un prompt suelto, una respuesta.
 
-**`/api/chat`:** una lista de mensajes con roles (`system`, `user`, `assistant`, `tool`). Es el que se usa casi siempre, porque refleja cómo funciona una conversación (ver *Contexto*).
+**`/api/chat`:** una lista de mensajes con roles (`system`, `user`, `assistant`, `tool`). Es el que se usa casi siempre, porque refleja cómo funciona una conversación (ver el tema *Contexto*).
 
 ```bash
 curl http://localhost:11434/api/chat -d '{
@@ -61,7 +61,7 @@ Van en `options`: `temperature`, `top_k`, `top_p`, `seed`, `num_predict`, `num_c
 Para tareas de extracción o clasificación, `temperature: 0` hace la respuesta más predecible; para escritura creativa, un valor mayor.
 
 ## 5. Contexto: la trampa del tamaño
-`num_ctx` es cuántos tokens entran en la conversación (ver *Contexto*). Lo que no cabe, **se descarta sin avisar**: el modelo "se olvida" del principio de tu texto y responde como si no existiera. Es la causa más común de "el modelo local no entendió mi documento".
+`num_ctx` es cuántos tokens entran en la conversación (ver el tema *Contexto*). Lo que no cabe, **se descarta sin avisar**: el modelo "se olvida" del principio de tu texto y responde como si no existiera. Es la causa más común de "el modelo local no entendió mi documento".
 
 La documentación indica que el valor por defecto depende de la memoria de video: con menos de 24 GiB da 4000 tokens aproximadamente. Para agentes y herramientas recomienda al menos 64000. La página de preguntas frecuentes menciona 4096, lo que no coincide: **verificá con `ollama ps`**, que muestra el contexto real que está usando.
 
@@ -115,7 +115,7 @@ Por defecto solo es local. Con `OLLAMA_HOST=0.0.0.0:11434` escucha en toda la re
 - **Mezcla (lo habitual en un sistema bien diseñado):** el modelo local para lo simple y frecuente, el de la nube para lo difícil y raro. Es una decisión de **costo y privacidad por tarea**, no una elección para todo el sistema.
 
 ## Siguiente paso
-Corré `ejemplos/api-python/` y hacé `practica.md`. Para usarlo desde un flujo, ver *n8n*.
+Corré `ejemplos/api-python/` y hacé `practica.md`. Para usarlo desde un flujo, ver el tema *n8n*.
 
 ## Ver también
 - [Contexto](../../fundamentos/contexto/README.md)

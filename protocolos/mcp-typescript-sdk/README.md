@@ -13,7 +13,7 @@ Biblioteca oficial para crear servidores y clientes MCP en TypeScript/Node.
 - Tutorial del sitio: https://modelcontextprotocol.io/docs/develop/build-server
 
 ## Qué es y para qué sirve
-Es la alternativa a FastMCP (*FastMCP*) cuando el resto del proyecto está en Node. Hace lo mismo: describís herramientas con un esquema y el SDK maneja el protocolo.
+Es la alternativa a FastMCP cuando el resto del proyecto está en Node. Hace lo mismo: describís herramientas con un esquema y el SDK maneja el protocolo.
 
 ## Orden de lectura
 

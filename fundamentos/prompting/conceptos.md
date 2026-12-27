@@ -12,7 +12,7 @@ Por eso **un buen prompt no es magia: es reducir la ambigüedad** hasta que lo q
 
 ## 2. Los roles de una conversación
 
-Las APIs organizan el contexto en mensajes con rol (*Contexto*):
+Las APIs organizan el contexto en mensajes con rol:
 
 | Rol | Para qué |
 |---|---|
@@ -63,7 +63,7 @@ Clasificá el comentario que está entre <comentario> y </comentario>.
 …texto del cliente…
 </comentario>
 ```
-Además de ordenar, ayuda a evitar que un texto pegado se confunda con instrucciones (relacionado con la inyección de instrucciones, ver *Alucinaciones y límites*).
+Además de ordenar, ayuda a evitar que un texto pegado se confunda con instrucciones (relacionado con la inyección de instrucciones, ver el tema *Alucinaciones y límites*).
 
 ### c) Ejemplos (few-shot)
 Mostrar **2 o 3 pares entrada → salida** es la forma más potente de fijar formato y criterio. El modelo infiere el patrón (así se descubrió en GPT-3). El ejemplo ejecutable lo muestra como mensajes de chat:
@@ -98,14 +98,14 @@ Una tarea grande en un solo pedido suele salir peor que **varios pedidos encaden
 3. Mirá **dónde falla** y agregá la pieza que lo evita (una regla, un ejemplo).
 4. Repetí. Guardá las versiones que funcionan.
 
-Un prompt que funcionó una vez **no demuestra nada**: por la variación del muestreo (*Muestreo*) puede fallar la siguiente. Probá varias veces.
+Un prompt que funcionó una vez **no demuestra nada**: por la variación del muestreo puede fallar la siguiente. Probá varias veces.
 
 ## 6. Qué NO funciona (o funciona poco)
 - **Frases mágicas** ("tomate una respiración profunda") sin sustancia: el efecto es inestable y depende del modelo.
 - **Pedir "sé creativo"** sin criterios: da lo más promedio de la creatividad.
 - **Amenazas o halagos:** no hay base sólida y pueden empeorar el tono.
 - **Una lista enorme de reglas contradictorias:** el modelo no puede cumplir todo; priorizá.
-- **Asumir que "ya sabe" tu contexto:** no lo sabe salvo que lo pongas (*Contexto*).
+- **Asumir que "ya sabe" tu contexto:** no lo sabe salvo que lo pongas.
 
 ## 7. Una plantilla para empezar
 ```text

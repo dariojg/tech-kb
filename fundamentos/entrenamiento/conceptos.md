@@ -80,7 +80,7 @@ Optimizar lo que "le gusta a la gente" puede producir **complacencia**: tendenci
 | achicar el modelo necesario (un modelo chico especializado) | reemplazar un buen prompt |
 
 ## 6. El corte de conocimiento
-El entrenamiento termina en una fecha: la **fecha de corte**. Lo que pasó después **no está en los pesos**. Además, el modelo sabe mejor lo que aparece mucho en los datos y peor lo escaso o reciente. Por eso conviene **darle en el contexto** lo reciente o lo específico (ver *Contexto* y *RAG*).
+El entrenamiento termina en una fecha: la **fecha de corte**. Lo que pasó después **no está en los pesos**. Además, el modelo sabe mejor lo que aparece mucho en los datos y peor lo escaso o reciente. Por eso conviene **darle en el contexto** lo reciente o lo específico (ver el tema *Contexto* y *RAG*).
 
 ## 7. Árbol de decisión: ¿prompt, RAG o fine-tuning?
 
@@ -97,7 +97,7 @@ Regla de oro: **probá en este orden: prompt → RAG → fine-tuning.** Cada pas
 
 ## 8. Datos: la parte menos visible
 La calidad del modelo depende de sus datos:
-- **Qué texto entró** determina qué sabe y qué sesgos tiene (ver *Alucinaciones y límites*).
+- **Qué texto entró** determina qué sabe y qué sesgos tiene (ver el tema *Alucinaciones y límites*).
 - **Derechos y consentimiento:** el uso de obras protegidas para entrenar es un tema legal y ético abierto, con litigios en curso.
 - **Contaminación de evaluaciones:** si los exámenes con que se mide al modelo estaban en sus datos de entrenamiento, los resultados se inflan.
 - **Datos sintéticos:** parte del entrenamiento actual usa texto generado por otros modelos.

@@ -6,7 +6,7 @@ Usás un agente de código con un modelo de un proveedor. Un día querés probar
 opencode es un agente de código de terminal e **independiente del proveedor**: el modelo es un parámetro, y todo lo demás (reglas del proyecto, permisos, agentes propios, comandos, servidores MCP, skills) vive en archivos de tu proyecto y viaja con él. Es una decisión de **soberanía**: tu forma de trabajar no depende de una empresa.
 
 ## 2. Cómo funciona por dentro
-Un agente de código es un **modelo** dentro de un **harness** (ver *Agente y harness*): el armazón que le da herramientas (leer y editar archivos, ejecutar comandos), reglas y permisos. En opencode el harness es explícito, está en archivos legibles y versionables:
+Un agente de código es un **modelo** dentro de un **harness**: el armazón que le da herramientas (leer y editar archivos, ejecutar comandos), reglas y permisos. En opencode el harness es explícito, está en archivos legibles y versionables:
 
 ```text
  tu proyecto
@@ -49,7 +49,7 @@ Prioridad: sistema, luego proyecto, luego global. Dentro de los textos se pueden
 Criterio: lo que es del proyecto (reglas, agentes, permisos) va en la carpeta del proyecto y se versiona; lo personal (tu proveedor preferido) va en la configuración global.
 
 ## 6. Reglas del proyecto: AGENTS.md
-`AGENTS.md` en la raíz (o en subcarpetas) le da al agente las instrucciones del proyecto: cómo responder, qué no tocar, qué comandos usar. Si en una carpeta no hay `AGENTS.md`, opencode lee `CLAUDE.md`; y sin uno global, lee `~/.claude/CLAUDE.md`. Así un mismo proyecto sirve para ambas herramientas. Más sobre el formato y su diferencia con una skill en *Skills y AGENTS.md*.
+`AGENTS.md` en la raíz (o en subcarpetas) le da al agente las instrucciones del proyecto: cómo responder, qué no tocar, qué comandos usar. Si en una carpeta no hay `AGENTS.md`, opencode lee `CLAUDE.md`; y sin uno global, lee `~/.claude/CLAUDE.md`. Así un mismo proyecto sirve para ambas herramientas. Más sobre el formato y su diferencia con una skill en el tema *Skills y AGENTS.md*.
 
 ## 7. Permisos: una lista de reglas
 Un agente que edita archivos y ejecuta comandos necesita límites. En la V2, los permisos son una **lista ordenada** de reglas con `action`, `resource` y `effect` (`allow` permite, `ask` pregunta, `deny` prohíbe). **Gana la última regla que coincide**; si ninguna coincide, pregunta.
@@ -119,11 +119,11 @@ opencode run --model anthropic/claude-sonnet-5-5 "Refactorizá parseToken"
 Por defecto opencode usa **un servidor compartido en segundo plano** por usuario. `--standalone` usa uno privado. Esto importa: el comando puede responder con el estado de ese servicio, no con el de la carpeta donde estás parado. En la prueba, `mcp list` no mostró un servidor declarado en el proyecto por esa razón (ver `problemas.md`). `opencode service status|start|stop` lo administra.
 
 ## 12. Skills
-`.opencode/skills/<id>/SKILL.md`; también lee `.claude/skills` y `.agents/skills`. El mismo formato sirve en ambas herramientas (ver *Skills y AGENTS.md*).
+`.opencode/skills/<id>/SKILL.md`; también lee `.claude/skills` y `.agents/skills`. El mismo formato sirve en ambas herramientas (ver el tema *Skills y AGENTS.md*).
 
 ## 13. Cuándo opencode y cuándo Claude Code
 - **opencode:** querés independencia del proveedor, un plan B con modelos gratuitos o locales, o configuración 100% en archivos tuyos.
-- **Claude Code:** querés la integración más profunda con los modelos de Anthropic y sus funciones propias (hooks, subagentes, modo plan, etc.; ver *Claude Code*).
+- **Claude Code:** querés la integración más profunda con los modelos de Anthropic y sus funciones propias (hooks, subagentes, modo plan, etc.; ver el tema *Claude Code*).
 - **Ambos:** el `AGENTS.md`, las skills y los servidores MCP funcionan en las dos, así que invertir en ellos no te ata a ninguna.
 
 ## Siguiente paso

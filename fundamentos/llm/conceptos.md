@@ -1,6 +1,6 @@
 # LLM · Conceptos
 
-> Antes de leer esto conviene conocer las redes neuronales (*Redes neuronales*): un LLM es una, y los "parámetros" y el "entrenamiento" son los que ahí se explican.
+> Antes de leer esto conviene conocer las redes neuronales: un LLM es una, y los "parámetros" y el "entrenamiento" son los que ahí se explican.
 
 ## 1. La idea central: predecir lo que viene
 
@@ -16,7 +16,7 @@ El modelo calcula una distribución de probabilidad sobre TODO su vocabulario:
    " la"         → 0.8 %
    … miles de opciones más con probabilidades diminutas …
 ```
-Importante: el modelo **no devuelve "la respuesta"**. Devuelve **probabilidades**. Después, otro paso (el *muestreo*, ver *Muestreo*) elige uno.
+Importante: el modelo **no devuelve "la respuesta"**. Devuelve **probabilidades**. Después, otro paso (el *muestreo*) elige uno.
 
 ## 2. Generar es repetir ese paso (autorregresión)
 
@@ -107,7 +107,7 @@ Qué implica:
 
 Durante el **preentrenamiento** se le muestran cantidades enormes de texto y se le pide siempre lo mismo: **adivinar el siguiente token**. Cada vez que se equivoca, se ajustan un poco los parámetros para que la próxima vez acierte más. Repetido billones de veces, aprende gramática, hechos, estilos, y patrones de razonamiento, **porque todo eso ayuda a predecir mejor**.
 
-Después viene un entrenamiento adicional para que **siga instrucciones y converse** en lugar de solo continuar texto (ver *Entrenamiento*). Eso es lo que convierte un "predictor de texto" en un asistente.
+Después viene un entrenamiento adicional para que **siga instrucciones y converse** en lugar de solo continuar texto. Eso es lo que convierte un "predictor de texto" en un asistente.
 
 ## 7. Qué sabe y qué no: dos fuentes de información
 
@@ -116,16 +116,16 @@ Al responder, el modelo usa dos fuentes:
 | Fuente | Qué es | Límite |
 |---|---|---|
 | **Conocimiento en los parámetros** | lo aprendido en el entrenamiento | tiene **fecha de corte**; puede estar desactualizado o incompleto; es difuso |
-| **El contexto** | el texto que le das en este pedido | solo lo que entra en la ventana (ver *Contexto*) |
+| **El contexto** | el texto que le das en este pedido | solo lo que entra en la ventana |
 
 Regla práctica: **si necesitás un dato preciso o reciente, ponelo en el contexto**; no confíes en que "lo sabe".
 
 ## 8. Por qué alucina (la explicación corta)
 
-El modelo está entrenado para producir **texto plausible**, no **texto verdadero**. Si le preguntás por algo que no sabe, **igual tiene que producir algún token siguiente**, y lo más plausible suele ser algo que *suena* bien. No hay en su interior un detector fiable de "esto no lo sé". Por eso inventa citas, números o nombres con total aplomo. Se profundiza en *Alucinaciones y límites*.
+El modelo está entrenado para producir **texto plausible**, no **texto verdadero**. Si le preguntás por algo que no sabe, **igual tiene que producir algún token siguiente**, y lo más plausible suele ser algo que *suena* bien. No hay en su interior un detector fiable de "esto no lo sé". Por eso inventa citas, números o nombres con total aplomo. Se profundiza en el tema *Alucinaciones y límites*.
 
 ## 9. Determinismo: por qué responde distinto cada vez
-Como el último paso **elige un token entre probabilidades**, dos ejecuciones del mismo pedido pueden elegir caminos distintos. Con la configuración adecuada (temperatura baja) se vuelve mucho más repetible, pero rara vez es 100 % determinista. Se ve en *Muestreo*.
+Como el último paso **elige un token entre probabilidades**, dos ejecuciones del mismo pedido pueden elegir caminos distintos. Con la configuración adecuada (temperatura baja) se vuelve mucho más repetible, pero rara vez es 100 % determinista. Se ve en el tema *Muestreo*.
 
 ## 10. Ver todo esto funcionando
 El ejemplo `ejemplos/mini_modelo.py` implementa la idea con el modelo más simple posible: **solo mira la palabra anterior**. Un LLM hace lo mismo con miles de tokens de contexto y miles de millones de parámetros.
@@ -149,7 +149,7 @@ Lo que muestra: (1) el modelo devuelve **probabilidades**, no una respuesta; (2)
 
 1. **Es un predictor de texto plausible:** pedile cosas verificables y verificá.
 2. **El contexto es todo lo que tiene en el momento:** dale la información que necesita.
-3. **Cada palabra de tu pedido influye:** el prompt orienta qué continuación es más probable (ver *Prompting*).
+3. **Cada palabra de tu pedido influye:** el prompt orienta qué continuación es más probable (ver el tema *Prompting*).
 4. **No es determinista:** para tareas donde importa la repetibilidad, bajá la temperatura y validá la salida.
 5. **No sabe lo que no vio:** datos privados, recientes o muy específicos hay que aportarlos.
 

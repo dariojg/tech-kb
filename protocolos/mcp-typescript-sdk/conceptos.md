@@ -3,7 +3,7 @@
 ## 1. El problema que resuelve
 Tu proyecto ya está en TypeScript, o tu equipo no usa Python, y querés exponer una función tuya (consultar un inventario, buscar un cliente) para que un agente la use. El formato para hacerlo es un servidor MCP (ver *MCP (Model Context Protocol)*), pero hablar el protocolo a mano exige manejar mensajes JSON-RPC, el handshake, la lista de herramientas y la validación de argumentos.
 
-El SDK oficial de TypeScript es la biblioteca que se ocupa del protocolo para que vos escribas solo la función. Es el equivalente de FastMCP (*FastMCP*) para TypeScript; el protocolo es el mismo y un cliente no distingue en qué lenguaje está hecho un servidor.
+El SDK oficial de TypeScript es la biblioteca que se ocupa del protocolo para que vos escribas solo la función. Es el equivalente de FastMCP para TypeScript; el protocolo es el mismo y un cliente no distingue en qué lenguaje está hecho un servidor.
 
 ## 2. Cómo funciona por dentro
 ```text
@@ -67,7 +67,7 @@ const { tools } = await client.listTools();
 const r = await client.callTool({ name: 'stock', arguments: { sku: 'silla' } });
 await client.close();   // en un finally
 ```
-`connect` lanza el servidor y hace el handshake. Cerrar en un `finally` evita dejar procesos huérfanos. Es la forma de **probar tus herramientas con código**, sin un modelo de por medio, igual que el cliente en memoria de FastMCP. También podés usar el MCP Inspector (*MCP Inspector*).
+`connect` lanza el servidor y hace el handshake. Cerrar en un `finally` evita dejar procesos huérfanos. Es la forma de **probar tus herramientas con código**, sin un modelo de por medio, igual que el cliente en memoria de FastMCP. También podés usar el MCP Inspector.
 
 ## 7. Módulos ES y versión de Node
 El SDK es solo ES modules: el `package.json` lleva `"type": "module"`. La guía de primer servidor pide Node 20 o superior; el tutorial del sitio pide Node 24. Se probó con Node 26. Un error de "cannot use import" casi siempre es falta de `"type": "module"`.

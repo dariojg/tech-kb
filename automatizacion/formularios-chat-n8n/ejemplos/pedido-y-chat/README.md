@@ -43,7 +43,7 @@ Resultado: `{"output":"Recibi: hola equipo (sesion sesion-1)"}`.
 
 ## Variaciones
 - Cambiá el nodo "Armar respuesta" por un AI Agent con un modelo local (`modelos/ollama/`).
-- En el formulario, reemplazá Execute Command por el nodo de Google Sheets (*Google Sheets en n8n*).
+- En el formulario, reemplazá Execute Command por el nodo de Google Sheets.
 - Agregá autenticación Basic al formulario y probá con `curl -u`.
 
 ## Ver también

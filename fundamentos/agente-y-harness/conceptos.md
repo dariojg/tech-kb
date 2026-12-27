@@ -27,7 +27,7 @@ El modelo **por sí solo** no puede tocar nada, no recuerda, y responde una sola
                                   MODELO
 ```
 
-1. **Armar el contexto.** El modelo no tiene memoria (*Contexto*): el harness decide qué texto le muestra en cada vuelta (instrucciones, historial, archivos, resultados) y lo recorta o resume cuando se llena.
+1. **Armar el contexto.** El modelo no tiene memoria: el harness decide qué texto le muestra en cada vuelta (instrucciones, historial, archivos, resultados) y lo recorta o resume cuando se llena.
 2. **Ofrecer herramientas.** Describe al modelo qué puede pedir (*Uso de herramientas (tool use)*).
 3. **Ejecutar.** Cuando el modelo pide una herramienta, el harness la corre de verdad.
 4. **Aplicar permisos.** Decide qué se ejecuta solo, qué requiere aprobación y qué se bloquea. **El modelo no puede saltearse esto**, porque no es él quien ejecuta.

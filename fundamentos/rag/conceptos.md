@@ -2,8 +2,8 @@
 
 ## 1. El problema
 Querés que un modelo conteste preguntas sobre **tus** documentos: el manual de tu empresa, tus notas, un contrato. Tres obstáculos:
-1. **No los conoce:** no estaban en su entrenamiento (*Entrenamiento*).
-2. **No entran todos en el contexto:** tenés cientos de páginas (*Contexto*).
+1. **No los conoce:** no estaban en su entrenamiento.
+2. **No entran todos en el contexto:** tenés cientos de páginas.
 3. **Pegar todo es caro y empeora la respuesta** ("perdido en el medio").
 
 ## 2. La idea

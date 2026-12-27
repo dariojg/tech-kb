@@ -119,7 +119,7 @@ Criterio práctico: instalar un servidor MCP ajeno es como instalar un programa.
 ## 10. Cuándo MCP y cuándo no
 - **Sí:** una capacidad que querés usar desde varios programas, o que un agente debe descubrir y combinar con otras.
 - **Quizá no:** una acción puntual que un script resuelve sin que ningún agente intervenga; ahí un script o un nodo de n8n alcanza.
-- **Alternativa para agentes de código:** una skill con un script (ver *Skills y AGENTS.md*) es más simple si solo la usa un agente y no hace falta un proceso aparte.
+- **Alternativa para agentes de código:** una skill con un script es más simple si solo la usa un agente y no hace falta un proceso aparte.
 
 ## 11. Cómo se conecta con el resto del repo
 - Construir un servidor: *FastMCP* (Python) y *SDK de TypeScript para MCP* (TypeScript).

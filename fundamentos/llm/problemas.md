@@ -6,7 +6,7 @@
 | "Entiende como una persona" | Aprendió patrones estadísticos muy ricos, pero no hay garantía de comprensión humana; se lo evalúa por lo que hace |
 | "Es solo autocompletar" | La tarea de entrenamiento es esa, pero para cumplirla aprende estructuras complejas; subestimarlo es tan erróneo como sobreestimarlo |
 | "Si lo dice con seguridad, es cierto" | El tono seguro no indica verdad; la confianza del texto no mide su exactitud |
-| "Recuerda nuestras charlas anteriores" | Por sí mismo no; solo ve lo que viene en el contexto actual (ver *Contexto*) |
+| "Recuerda nuestras charlas anteriores" | Por sí mismo no; solo ve lo que viene en el contexto actual |
 | "Siempre da la misma respuesta" | Elige entre probabilidades; hay variación salvo que se la reduzca |
 | "Más grande siempre es mejor" | Suele mejorar, pero con costos y no para toda tarea; un modelo chico bien orientado puede alcanzar |
 | "Puedo corregirle un dato y queda corregido" | Corregir en la conversación solo cambia el contexto; los parámetros no se modifican |

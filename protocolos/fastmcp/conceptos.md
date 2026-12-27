@@ -135,7 +135,7 @@ Para el modo HTTP consultá `claude mcp add --help`. Una vez agregado, Claude Co
 Un servidor stdio vive lo que dura la sesión del cliente. En el ejemplo, `STOCK` es un diccionario en memoria: **se reinicia cuando se reinicia el servidor**. Si el estado importa (un inventario real), guardalo en un archivo o una base de datos, y pensá qué pasa si dos clientes llaman a la vez.
 
 ## 12. Cuándo FastMCP y cuándo el SDK de TypeScript
-Si el resto de tu proyecto está en Python, FastMCP: el esquema sale de los tipos y es poco código. Si está en TypeScript, el SDK oficial (*SDK de TypeScript para MCP*), donde el esquema se escribe explícitamente con Zod. El protocolo es el mismo; un cliente no distingue en qué lenguaje está hecho el servidor.
+Si el resto de tu proyecto está en Python, FastMCP: el esquema sale de los tipos y es poco código. Si está en TypeScript, el SDK oficial, donde el esquema se escribe explícitamente con Zod. El protocolo es el mismo; un cliente no distingue en qué lenguaje está hecho el servidor.
 
 ## Siguiente paso
 Corré `ejemplos/servidor-inventario/` y probalo con *MCP Inspector*.

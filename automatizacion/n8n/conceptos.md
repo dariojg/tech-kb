@@ -94,7 +94,7 @@ Una expresión puede mezclarse con texto fijo: `echo "{{ $json.texto }} tiene {{
 | Manual Trigger | Probar el flujo a mano. |
 | Schedule Trigger | Disparar por horario (cada lunes, cada hora). |
 | Webhook | Que otro programa dispare el flujo con una llamada HTTP. |
-| Form Trigger / Chat Trigger | Una persona dispara el flujo con un formulario o un chat (ver *Formularios y chat con n8n*). |
+| Form Trigger / Chat Trigger | Una persona dispara el flujo con un formulario o un chat. |
 | Edit Fields (Set) | Agregar, renombrar o calcular campos. |
 | IF / Switch | Bifurcar según una condición. |
 | Code | Un poco de JavaScript cuando los nodos no alcanzan. |
@@ -115,7 +115,7 @@ Corre un comando en el shell de la máquina donde está n8n. Solo existe en inst
 Por qué es el nodo clave de este repositorio: permite que n8n llame a otros programas de tu máquina (por ejemplo `claude -p` o un script propio), que es cómo un flujo delega trabajo complejo a un agente. Y por qué está desactivado por defecto: ejecuta comandos con el poder de tu usuario, así que nunca debe recibir texto armado por un tercero sin cuidado (ver el riesgo de inyección en los conceptos de *Formularios y chat con n8n*).
 
 ### AI Agent
-Recibe un **modelo de chat** y **al menos una herramienta**. Para cada consigna, el agente decide qué herramienta llamar, observa el resultado y repite hasta terminar, con un máximo de iteraciones (10 por defecto) para que no gire sin fin. La memoria **no persiste entre sesiones** por defecto. La idea general de agente está en *Agente y harness*.
+Recibe un **modelo de chat** y **al menos una herramienta**. Para cada consigna, el agente decide qué herramienta llamar, observa el resultado y repite hasta terminar, con un máximo de iteraciones (10 por defecto) para que no gire sin fin. La memoria **no persiste entre sesiones** por defecto. La idea general de agente está en el tema *Agente y harness*.
 
 ## 7. Persona en el medio
 Un flujo automático puede equivocarse. Para las decisiones que no querés delegar, hay dos formas documentadas de incluir a una persona:

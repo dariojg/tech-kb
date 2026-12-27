@@ -42,7 +42,7 @@ Cada mensaje tiene un **rol**: `system` (reglas), `user` (vos) y `assistant` (el
 
 ## 3. La ventana de contexto
 
-El contexto tiene un **tamaño máximo**, medido en **tokens** (ver *Tokens y tokenización*). Se llama **ventana de contexto**. Su tamaño depende del modelo y varía mucho entre modelos y con el tiempo: consultalo en la documentación del que uses.
+El contexto tiene un **tamaño máximo**, medido en **tokens**. Se llama **ventana de contexto**. Su tamaño depende del modelo y varía mucho entre modelos y con el tiempo: consultalo en la documentación del que uses.
 
 Dos reglas importantes:
 1. **Entrada y salida comparten la misma ventana.** Si el modelo puede ver 100 unidades y tu pedido ocupa 90, solo le quedan 10 para responder.
@@ -86,9 +86,9 @@ Regla práctica: **el mejor contexto no es el más grande, es el más relevante.
 | **Resumir** | reemplazar lo viejo por un resumen | conversaciones largas con una línea de trabajo |
 | **Recortar** | sacar lo que ya no hace falta | historial con partes irrelevantes |
 | **Poner lo importante al principio y al final** | ordenar el contexto | documentos largos |
-| **RAG** | traer solo los fragmentos relevantes desde afuera (ver *RAG*) | mucho material, una pregunta puntual |
+| **RAG** | traer solo los fragmentos relevantes desde afuera | mucho material, una pregunta puntual |
 | **Memoria externa** | guardar notas en archivos y releerlas cuando hagan falta | conocimiento que debe sobrevivir entre sesiones |
-| **Delegar a otro agente** | una tarea con su propio contexto devuelve solo el resumen | tareas que generarían mucho material intermedio (ver *Claude Code*) |
+| **Delegar a otro agente** | una tarea con su propio contexto devuelve solo el resumen | tareas que generarían mucho material intermedio (ver el tema *Claude Code*) |
 
 ## 7. Cómo se relaciona con lo que sabe el modelo
 

@@ -41,10 +41,10 @@ Lo útil de ese enfoque: **AGI deja de ser un umbral binario** y pasa a ser una 
 - Rendimiento alto o experto en muchos exámenes y tareas definidas.
 - Capacidad de usar herramientas y encadenar pasos (*Agente y harness*).
 
-**Y todavía tienen límites claros** (varios ya vistos en *Alucinaciones y límites*):
+**Y todavía tienen límites claros** (varios ya vistos en el tema *Alucinaciones y límites*):
 - **Fiabilidad irregular:** brillantes en una tarea y torpes en una variante simple.
 - **Alucinaciones** y falta de calibración sobre lo que saben.
-- **Aprendizaje:** no aprenden de la experiencia durante el uso; su conocimiento se fija en el entrenamiento (*Entrenamiento*) y lo "nuevo" vive solo en el contexto.
+- **Aprendizaje:** no aprenden de la experiencia durante el uso; su conocimiento se fija en el entrenamiento y lo "nuevo" vive solo en el contexto.
 - **Autonomía larga y confiable:** en tareas extensas se pierden, acumulan errores o se desvían.
 - **Eficiencia al aprender:** necesitan cantidades de datos enormes comparadas con una persona.
 - **Comprensión del mundo físico y causal:** menos sólida que su soltura con el lenguaje.
@@ -62,7 +62,7 @@ Lo útil de ese enfoque: **AGI deja de ser un umbral binario** y pasa a ser una 
 
 | Posición | Idea | Argumento típico |
 |---|---|---|
-| **Escalar alcanza** | más datos, cómputo y mejoras de entrenamiento llevan a AGI | las leyes de escala han sido sorprendentemente regulares (*Entrenamiento*) |
+| **Escalar alcanza** | más datos, cómputo y mejoras de entrenamiento llevan a AGI | las leyes de escala han sido sorprendentemente regulares |
 | **Hace falta algo más** | los LLM solos no alcanzan: faltan modelos del mundo, memoria, planificación, aprendizaje continuo | los límites de la sección 3 persisten al crecer |
 | **Es el concepto el que está mal** | "inteligencia general" no es una cosa única medible | la inteligencia humana tampoco es un solo número; los sistemas son distintos de nosotros |
 | **"Loros estocásticos"** | los modelos recombinan patrones sin comprensión | (Bender et al.) pone el foco en daños presentes más que en AGI |

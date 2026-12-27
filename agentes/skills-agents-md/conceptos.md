@@ -1,7 +1,7 @@
 # Conceptos de AGENTS.md y skills
 
 ## 1. El problema que resuelve
-Le explicaste a tu agente cómo querés que redacte una ficha de problema: qué secciones, qué tono, qué revisar. Al día siguiente, en una conversación nueva, no se acuerda. El agente **empieza cada conversación sin memoria de la anterior** (ver *Contexto*).
+Le explicaste a tu agente cómo querés que redacte una ficha de problema: qué secciones, qué tono, qué revisar. Al día siguiente, en una conversación nueva, no se acuerda. El agente **empieza cada conversación sin memoria de la anterior** (ver el tema *Contexto*).
 
 Pegar las instrucciones cada vez es tedioso. Y si lo resolvés pegando *todo* lo que podría hacer falta en cada conversación, llenás el contexto con cosas que no se usan ahora, lo que sube el costo y empeora las respuestas. Hay dos herramientas para esto, que resuelven problemas distintos:
 

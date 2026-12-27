@@ -58,7 +58,7 @@ Un **modelo** es, en el fondo, **una función matemática con muchos números aj
 
 Analogía: un estudiante que hace miles de ejercicios con respuestas y se corrige cada vez; al final del curso "sabe", y en el examen ya no se corrige más. Entrenamiento = estudiar. Inferencia = rendir el examen.
 
-Dato clave: **el conocimiento del modelo está repartido en sus parámetros**, no guardado en una base de datos de hechos que pueda consultar. Esto explica muchas de sus rarezas (se ve en *LLM* y en *Entrenamiento*).
+Dato clave: **el conocimiento del modelo está repartido en sus parámetros**, no guardado en una base de datos de hechos que pueda consultar. Esto explica muchas de sus rarezas (se ve en el tema *LLM* y en el tema *Entrenamiento*).
 
 ## 4. Qué significa "generativa"
 
@@ -96,9 +96,9 @@ Hitos útiles de recordar: el transformer (2017), GPT-3 (2020, mostró que un mo
 Esta lista evita errores caros:
 - **No es una base de datos.** No busca un dato guardado; produce una respuesta plausible desde sus parámetros.
 - **No es un buscador.** No consulta internet a menos que el sistema que lo rodea le dé esa herramienta.
-- **No tiene memoria entre conversaciones** por sí mismo (se ve en *Contexto*).
+- **No tiene memoria entre conversaciones** por sí mismo (se ve en el tema *Contexto*).
 - **No es una persona ni "entiende" como una.** Pero tampoco es "solo autocompletar" en el sentido trivial: para predecir bien, aprende estructuras de lenguaje, hechos y razonamientos parciales. La verdad está en el medio, y se lo evalúa por lo que hace, no por una definición.
-- **No garantiza que lo que dice sea verdad.** Optimiza que suene plausible (se ve en *Alucinaciones y límites*).
+- **No garantiza que lo que dice sea verdad.** Optimiza que suene plausible (se ve en el tema *Alucinaciones y límites*).
 
 ## 8. Vocabulario mínimo (para poder leer sobre el tema)
 
@@ -112,7 +112,7 @@ Esta lista evita errores caros:
 | **Red neuronal** | tipo de modelo hecho de capas de operaciones simples |
 | **Transformer** | la arquitectura de red detrás de los LLM actuales |
 | **LLM** | *Large Language Model*: modelo de lenguaje con muchísimos parámetros |
-| **Token** | el fragmento de texto con el que trabaja un LLM (ver *Tokens y tokenización*) |
+| **Token** | el fragmento de texto con el que trabaja un LLM |
 | **Prompt** | el texto de entrada que le das al modelo |
 | **Dataset** | el conjunto de datos de entrenamiento |
 | **Multimodal** | que maneja más de un tipo de dato (texto, imagen, audio) |

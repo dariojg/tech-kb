@@ -5,7 +5,7 @@ Una red neuronal solo procesa números (*Redes neuronales*). Lo que hicimos con 
 
 | Modalidad | Cómo se convierte en números |
 |---|---|
-| **Texto** | tokens → IDs → embeddings (*Tokens y tokenización*) |
+| **Texto** | tokens → IDs → embeddings |
 | **Imagen** | una grilla de píxeles; cada píxel tiene valores de color |
 | **Audio** | una secuencia de valores de presión sonora en el tiempo, o su espectrograma |
 | **Video** | una secuencia de imágenes (y audio) |
@@ -58,7 +58,7 @@ Un asistente al que le subís una foto y le preguntás "¿qué dice este cartel?
 3. El modelo de lenguaje responde en texto.
 
 Consecuencias prácticas:
-- Una imagen **ocupa contexto** (*Contexto*), a menudo el equivalente a cientos o miles de tokens: consultá cómo la cuenta tu proveedor.
+- Una imagen **ocupa contexto**, a menudo el equivalente a cientos o miles de tokens: consultá cómo la cuenta tu proveedor.
 - Puede **fallar en detalles finos** (texto muy chico, contar objetos, relaciones espaciales precisas), igual que el texto falla contando letras.
 - **Puede alucinar** lo que "ve" (*Alucinaciones y límites*): verificá lo importante.
 
@@ -103,7 +103,7 @@ Como cada paso se puede **orientar con un texto** (vía vectores del estilo de C
 1. **Una imagen son tokens de contexto:** cuestan y compiten con el texto.
 2. **Verificá lo que dice que ve,** sobre todo detalles y texto en imágenes.
 3. **La misma semilla y el mismo pedido dan resultados repetibles** en difusión; cambiar un detalle cambia mucho.
-4. **El pedido de imagen es prompting** (*Prompting*): sujeto, estilo, composición, luz, formato.
+4. **El pedido de imagen es prompting**: sujeto, estilo, composición, luz, formato.
 5. **Cuestiones legales y éticas:** datos de entrenamiento y derechos de autor, imitación de estilos y personas, **deepfakes**, procedencia del contenido. No son detalles: son parte de usar estas herramientas con criterio.
 
 ## Para seguir

@@ -73,13 +73,13 @@ En modelos reales funciona de forma aproximada y ruidosa, no exacta.
 | Uso | Cómo funciona |
 |---|---|
 | **Búsqueda semántica** | convertís los documentos y la consulta en vectores; devolvés los documentos más cercanos. Encuentra "restablecer la clave" cuando buscás "olvidé mi contraseña" aunque no compartan palabras |
-| **RAG** | la búsqueda semántica trae los fragmentos relevantes para ponerlos en el contexto (ver *RAG*) |
+| **RAG** | la búsqueda semántica trae los fragmentos relevantes para ponerlos en el contexto |
 | **Agrupar y clasificar** | puntos cercanos forman grupos temáticos |
 | **Recomendar** | "lo más cercano a lo que te gustó" |
 | **Detectar duplicados** | dos textos casi iguales tienen vectores casi iguales |
 
 ## 7. Los embeddings dentro del LLM
-Cuando un LLM procesa texto (*LLM*), el **primer paso después de tokenizar** es convertir cada token en su embedding. Todo el cálculo posterior (atención, capas) opera sobre esos vectores. Además existen **modelos de embeddings** dedicados, más chicos, que solo producen vectores para buscar y comparar; no generan texto.
+Cuando un LLM procesa texto, el **primer paso después de tokenizar** es convertir cada token en su embedding. Todo el cálculo posterior (atención, capas) opera sobre esos vectores. Además existen **modelos de embeddings** dedicados, más chicos, que solo producen vectores para buscar y comparar; no generan texto.
 
 ## 8. Bases de datos de vectores
 Si tenés miles o millones de vectores, comparar cada uno con la consulta es lento. Las **bases de vectores** (FAISS, pgvector, y servicios dedicados) usan índices que encuentran los **vecinos más cercanos de forma aproximada y rápida**. Para pocos documentos, una lista y un bucle alcanzan.

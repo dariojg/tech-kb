@@ -79,6 +79,9 @@ La idea matemática: un modelo generativo aprende **cómo se distribuyen los dat
 
 Cada una tiene su propio mecanismo, pero comparten lo de arriba: parámetros, entrenamiento con muchos datos, e inferencia que muestrea.
 
+### Estrecha o general
+Todos los sistemas de IA que existen hoy son **IA estrecha**: hacen bien una tarea o un conjunto de tareas. Los modelos de lenguaje actuales son notablemente amplios, pero con límites claros. La **IA general** (AGI), un sistema que iguala a un humano en la amplitud de tareas cognitivas, es un concepto discutido y sin definición única: se trata en `../ia-general/`.
+
 ## 6. Por qué ahora (y no hace 20 años)
 
 Tres cosas coincidieron:
@@ -115,4 +118,4 @@ Esta lista evita errores caros:
 | **Multimodal** | que maneja más de un tipo de dato (texto, imagen, audio) |
 
 ## 9. Cómo seguir
-Ahora que tenés el mapa, el siguiente paso es abrir la caja del círculo más chico: `../llm/`, cómo funciona un modelo de lenguaje por dentro.
+Ahora que tenés el mapa, el siguiente paso es ver con qué están hechos los modelos: `../redes-neuronales/`. Después, el círculo más chico: `../llm/`.

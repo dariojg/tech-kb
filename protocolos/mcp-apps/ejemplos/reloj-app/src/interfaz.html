@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Reloj</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 16px; }
+    #hora { font-size: 2rem; margin: 8px 0; }
+    button { padding: 6px 14px; }
+  </style>
+</head>
+<body>
+  <p>Hora del servidor</p>
+  <div id="hora">--:--:--</div>
+  <button id="actualizar">Actualizar</button>
+
+  <script>
+    // Sin SDK: JSON-RPC 2.0 por postMessage con la aplicacion anfitriona.
+    let n = 0;
+    const pendientes = new Map();
+
+    function pedir(method, params) {
+      const id = ++n;
+      return new Promise((resolve) => {
+        pendientes.set(id, resolve);
+        window.parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+      });
+    }
+
+    function mostrar(resultado) {
+      const t = resultado?.content?.find((c) => c.type === "text")?.text;
+      document.getElementById("hora").textContent = t ?? "[sin dato]";
+    }
+
+    window.addEventListener("message", (e) => {
+      const m = e.data;
+      if (m?.id && pendientes.has(m.id)) { pendientes.get(m.id)(m.result); pendientes.delete(m.id); }
+      // la anfitriona avisa el resultado de la herramienta que abrio esta vista
+      if (m?.method === "ui/notifications/tool-result") mostrar(m.params);
+    });
+
+    document.getElementById("actualizar").addEventListener("click", async () => {
+      mostrar(await pedir("tools/call", { name: "hora", arguments: {} }));
+    });
+
+    pedir("ui/initialize", {
+      protocolVersion: "2026-01-26",
+      appInfo: { name: "reloj", version: "1.0.0" },
+      appCapabilities: {}
+    }).then(() => window.parent.postMessage({ jsonrpc: "2.0", method: "ui/notifications/initialized" }, "*"));
+  </script>
+</body>
+</html>

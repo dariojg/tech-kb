@@ -1,0 +1,14 @@
+{
+  "name": "reloj-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "servidor": "tsx src/servidor.ts", "probar": "tsx src/probar.ts" },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": { "tsx": "^4.0.0", "typescript": "^5.0.0" }
+}

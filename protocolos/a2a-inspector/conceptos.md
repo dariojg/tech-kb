@@ -37,6 +37,3 @@ Todas: `a2a-inspector --help`.
 - Las peticiones editadas se envían tal cual: pueden ser inválidas a propósito.
 - El modo `--hosted` es para servicios compartidos y exige que le pongas control de acceso.
 - Dentro de Docker, `localhost` es el contenedor: usá `host.docker.internal`.
-
-## 6. Qué se verificó y qué no
-Se instaló con `go install`, arrancó, imprimió la URL con token y rechazó con 401 una petición sin token. La interfaz gráfica no se recorrió.

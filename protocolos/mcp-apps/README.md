@@ -1,24 +1,22 @@
 # MCP Apps
 
-Extensión de MCP para devolver interfaces interactivas.
+Extensión de MCP para que una herramienta devuelva una **interfaz interactiva** (HTML) que la aplicación muestra dentro de la conversación.
 
-- **Categoría:** Protocolos (MCP, A2A)
-- **Licencia:** _pendiente_
+- **Categoría:** Protocolos
+- **Identificador de la extensión:** `io.modelcontextprotocol/ui`
+- **Paquete:** `@modelcontextprotocol/ext-apps` (versión usada: 2.2.0)
 
 ## Fuentes oficiales
-- Sitio: https://modelcontextprotocol.io
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Resumen: https://modelcontextprotocol.io/extensions/apps/overview
+- Guía para construir una app: https://modelcontextprotocol.io/extensions/apps/build
+- Repositorio y especificación: https://github.com/modelcontextprotocol/ext-apps
 
 ## Qué es y para qué sirve
-_Pendiente._
+Una herramienta normal devuelve texto. A veces el texto no alcanza: un selector de fechas, un gráfico, un formulario de aprobación. MCP Apps permite que el servidor entregue esa interfaz, y que la persona interactúe con ella sin salir del chat.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
+Para tu diseño de sistemas es la pieza que da **interfaz a un agente**: la persona decide con botones y no con prompts.
 
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/reloj-app/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

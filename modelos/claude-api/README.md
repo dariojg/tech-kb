@@ -1,24 +1,27 @@
 # API de Claude
 
-API de modelos de Anthropic (incluye Haiku).
+Interfaz programática para usar los modelos de Anthropic desde tus propios programas, flujos y agentes.
 
-- **Categoría:** Modelos e IA especializada
-- **Licencia:** _pendiente_
+- **Categoría:** Modelos (servicio)
+- **SDK de Python:** paquete `anthropic` (2.25.0 en las pruebas)
 
 ## Fuentes oficiales
-- Documentación: https://docs.claude.com
-- Changelog / releases: _pendiente_
-
-URLs cargadas de memoria: abrirlas y confirmarlas antes de citarlas.
+- Visión general de la API: https://platform.claude.com/docs/en/api/overview
+- Mensajes: https://platform.claude.com/docs/en/api/messages
+- Uso de herramientas: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+- Caché de prompts: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- Conteo de tokens: https://platform.claude.com/docs/en/build-with-claude/token-counting
+- Modelos: https://platform.claude.com/docs/en/about-claude/models/overview
+- Límites de uso: https://platform.claude.com/docs/en/api/rate-limits
+- Salidas estructuradas: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+- Precios: https://platform.claude.com/docs/en/about-claude/pricing
 
 ## Qué es y para qué sirve
-_Pendiente._
+Es lo que está debajo de cualquier agente: una llamada HTTP que recibe mensajes y devuelve la respuesta del modelo. Usarla directamente te da control sobre el modelo, el contexto, las herramientas y el **costo**.
 
-## Alternativas y cuándo conviene cada una
-_Pendiente._
+**No es lo mismo que la suscripción.** La suscripción a Claude (y a Claude Code) y la API son productos distintos, con facturación distinta. Un flujo de n8n que llama a la API consume crédito de API aunque tengas suscripción. Ver `agentes/claude-code/problemas.md`.
 
-## Contenido de esta carpeta
-- `conceptos.md`: modelo mental, vocabulario, cómo funciona por dentro.
-- `referencia.md`: instalación, comandos, configuración, API.
-- `problemas.md`: errores conocidos y soluciones.
-- `ejemplos/`: código y configuraciones que corren, cada uno con su README.
+## Orden de lectura
+1. `conceptos.md`
+2. `ejemplos/bucle-de-herramientas/README.md`
+3. `practica.md`, `referencia.md`, `problemas.md`

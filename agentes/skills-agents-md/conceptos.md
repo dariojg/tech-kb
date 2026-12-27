@@ -1,5 +1,27 @@
 # Conceptos de skills y AGENTS.md
 
+## 0. El escenario
+Le explicaste a tu agente cómo querés que redacte una ficha de problema: qué secciones, qué tono, qué revisar. Al día siguiente, en una conversación nueva, no se acuerda. Pegar las instrucciones cada vez es tedioso y, si hay muchas, llena el contexto con cosas que no hacen falta ahora. Hay dos herramientas para eso, y resuelven problemas distintos: **AGENTS.md** (lo que el agente debe saber siempre sobre tu proyecto) y las **skills** (capacidades que el agente carga solo cuando las necesita).
+
+## 0.1 Cómo funciona por dentro
+```text
+Al arrancar, el agente lee:
+  · AGENTS.md completo                          ← siempre en el contexto
+  · de cada skill, solo nombre y descripción    ← poquito
+
+Cuando tu pedido coincide con la descripción de una skill:
+  · carga el SKILL.md completo                  ← recién entonces
+  · si hace falta, lee archivos de references/ o corre scripts/
+```
+Esa carga por etapas se llama **divulgación progresiva**. Permite tener muchas skills instaladas sin que ocupen espacio en la conversación: el agente solo "ve el índice" hasta que una skill es relevante. Por eso la **descripción** es la parte más importante de una skill: es lo único que el agente lee para decidir si la usa.
+
+## 0.2 Un recorrido típico
+Con el ejemplo `ejemplos/skill-ficha-de-problema/`:
+1. La skill tiene un `SKILL.md` con nombre, descripción e instrucciones, un archivo de formato en `references/` y un script `revisar.py`.
+2. La validás con el validador de skills.
+3. Le pedís al agente "revisá esta ficha": coincide con la descripción, carga la skill y corre el script para comprobar que están todas las secciones.
+4. Probás con una ficha completa y con una incompleta y verificás que el script distingue ambas.
+
 ## 1. Dos problemas distintos
 | | AGENTS.md | Skill |
 |---|---|---|

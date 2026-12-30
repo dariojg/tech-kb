@@ -1,6 +1,6 @@
 # tech-kb
 
-Base de conocimiento personal: una carpeta por tecnología, con el detalle a fondo, links a las fuentes oficiales y ejemplos que corren.
+Base de conocimiento personal: una carpeta por tecnología, con el detalle a fondo, links a las fuentes oficiales, ejemplos que corren, etc.
 
 ## Cómo se usa para estudiar
 Los temas de `fundamentos/` son conceptuales: se leen con `conceptos.md` y se ven funcionando con `ejemplos/`. Cada herramienta se estudia en este orden: `quickstart.md` (instalar y hacer andar el hola mundo) → `conceptos.md` (entender) → `ejemplos/` (ver funcionando) → `practica.md` (hacerlo vos y autoevaluarte) → `referencia.md` y `problemas.md` (consulta).
